@@ -7,13 +7,13 @@ from datetime import datetime
 from http.server import BaseHTTPRequestHandler
 
 SESSION_DICT = {
-    "H1_REG": {"day": "Hari Ke-1", "date": "2026-12-06", "time": "14:00 - 16:00", "title": "Hari 1: Check-in, ID Card & Kamar (14:00 - 16:00)"},
-    "H1_S1": {"day": "Hari Ke-1", "date": "2026-12-06", "time": "16:00", "title": "Hari 1 - Sesi 1: Pembukaan (16:00)"},
-    "H1_S2": {"day": "Hari Ke-1", "date": "2026-12-06", "time": "19:30", "title": "Hari 1 - Sesi 2: Materi Malam (19:30)"},
-    "H2_S1": {"day": "Hari Ke-2", "date": "2026-12-07", "time": "08:00", "title": "Hari 2 - Sesi 1: Pagi (08:00)"},
-    "H2_S2": {"day": "Hari Ke-2", "date": "2026-12-07", "time": "13:00", "title": "Hari 2 - Sesi 2: Siang (13:00)"},
-    "H2_S3": {"day": "Hari Ke-2", "date": "2026-12-07", "time": "16:00", "title": "Hari 2 - Sesi 3: Sore (16:00)"},
-    "H2_S4": {"day": "Hari Ke-2", "date": "2026-12-07", "time": "19:30", "title": "Hari 2 - Sesi 4: Malam (19:30)"}
+    "H1_REG": {"day": "Hari Ke-1", "date": "2026-12-06", "time": "12:00 - 17:00", "title": "Hari 1: Check-in, SPPD & Kamar (12:00 - 17:00)"},
+    "H1_S1": {"day": "Hari Ke-1", "date": "2026-12-06", "time": "19:15 - 20:00", "title": "Hari 1 - Sesi 1: Upacara Pembukaan RAKORDA 2 (19:15)"},
+    "H1_S2": {"day": "Hari Ke-1", "date": "2026-12-06", "time": "20:00 - 21:00", "title": "Hari 1 - Sesi 2: Pleno I Kebijakan BSANP (20:00)"},
+    "H2_S1": {"day": "Hari Ke-2", "date": "2026-12-07", "time": "08:10 - 09:45", "title": "Hari 2 - Sesi 1: Pleno II Hasil Akreditasi 2026 (08:10)"},
+    "H2_S2": {"day": "Hari Ke-2", "date": "2026-12-07", "time": "10:00 - 12:00", "title": "Hari 2 - Sesi 2: Pleno III & IV Panel BBPMP & Disdik (10:00)"},
+    "H2_S3": {"day": "Hari Ke-2", "date": "2026-12-07", "time": "13:00 - 17:00", "title": "Hari 2 - Sesi 3: Kerja Kelompok / Desk Wilayah RTL (13:00)"},
+    "H2_S4": {"day": "Hari Ke-2", "date": "2026-12-07", "time": "19:30 - 21:30", "title": "Hari 2 - Sesi 4: Malam Anugerah & Apresiasi (19:30)"}
 }
 
 DEFAULT_PARTICIPANTS = [
@@ -2357,18 +2357,26 @@ class handler(BaseHTTPRequestHandler):
             self.send_json({"total": len(res), "participants": res})
 
         elif path == "/api/stats":
+            session_counts = {
+                s_id: len([a for a in ATTENDANCE_CACHE if a.get("session_id") == s_id])
+                for s_id in SESSION_DICT.keys()
+            }
+            total_attendees = len(set([a.get("participant_id") for a in ATTENDANCE_CACHE]))
+            hadir_lengkap = len([p for p in DEFAULT_PARTICIPANTS if len(set([a.get("session_id") for a in ATTENDANCE_CACHE if a.get("participant_id") == p["id"]])) == len(SESSION_DICT)])
+
             self.send_json({
                 "total_peserta": len(DEFAULT_PARTICIPANTS),
                 "total_registrasi": len(DEFAULT_PARTICIPANTS),
-                "h1_reg": len([a for a in ATTENDANCE_CACHE if a.get("session_id") == "H1_REG"]),
-                "h1_s1": len([a for a in ATTENDANCE_CACHE if a.get("session_id") == "H1_S1"]),
-                "h1_s2": len([a for a in ATTENDANCE_CACHE if a.get("session_id") == "H1_S2"]),
-                "h2_s1": len([a for a in ATTENDANCE_CACHE if a.get("session_id") == "H2_S1"]),
-                "h2_s2": len([a for a in ATTENDANCE_CACHE if a.get("session_id") == "H2_S2"]),
-                "h2_s3": len([a for a in ATTENDANCE_CACHE if a.get("session_id") == "H2_S3"]),
-                "h2_s4": len([a for a in ATTENDANCE_CACHE if a.get("session_id") == "H2_S4"]),
-                "hadir_lengkap": 0,
-                "tidak_hadir": len(DEFAULT_PARTICIPANTS),
+                "session_counts": session_counts,
+                "h1_reg": session_counts.get("H1_REG", 0),
+                "h1_s1": session_counts.get("H1_S1", 0),
+                "h1_s2": session_counts.get("H1_S2", 0),
+                "h2_s1": session_counts.get("H2_S1", 0),
+                "h2_s2": session_counts.get("H2_S2", 0),
+                "h2_s3": session_counts.get("H2_S3", 0),
+                "h2_s4": session_counts.get("H2_S4", 0),
+                "hadir_lengkap": hadir_lengkap,
+                "tidak_hadir": len(DEFAULT_PARTICIPANTS) - total_attendees,
                 "recent_scans": ATTENDANCE_CACHE[-10:][::-1]
             })
 
@@ -2442,6 +2450,58 @@ class handler(BaseHTTPRequestHandler):
                 "session_name": record["session_name"],
                 "participant": participant
             })
+
+        elif path == "/api/attendance/reset":
+            session_id = body.get("session_id", "ALL").strip()
+            participant_id = body.get("participant_id")
+            global ATTENDANCE_CACHE
+
+            if participant_id:
+                if session_id and session_id != "ALL":
+                    ATTENDANCE_CACHE = [a for a in ATTENDANCE_CACHE if not (a.get("participant_id") == participant_id and a.get("session_id") == session_id)]
+                else:
+                    ATTENDANCE_CACHE = [a for a in ATTENDANCE_CACHE if a.get("participant_id") != participant_id]
+                msg = "Presensi peserta berhasil dihapus."
+            elif session_id == "ALL":
+                deleted_count = len(ATTENDANCE_CACHE)
+                ATTENDANCE_CACHE = []
+                msg = f"Seluruh data presensi ({deleted_count} rekaman) berhasil dihapus."
+            else:
+                before = len(ATTENDANCE_CACHE)
+                ATTENDANCE_CACHE = [a for a in ATTENDANCE_CACHE if a.get("session_id") != session_id]
+                deleted_count = before - len(ATTENDANCE_CACHE)
+                session_title = SESSION_DICT.get(session_id, {}).get("title", session_id)
+                msg = f"Data presensi untuk {session_title} ({deleted_count} rekaman) berhasil dihapus."
+
+            self.send_json({"success": True, "message": msg})
+
+        elif path == "/api/attendance/manual":
+            participant_id = body.get("participant_id")
+            session_id = body.get("session_id", "H1_REG")
+            action = body.get("action", "toggle")
+            scanned_by = body.get("scanned_by", "Admin Manual")
+
+            existing = [a for a in ATTENDANCE_CACHE if a.get("participant_id") == participant_id and a.get("session_id") == session_id]
+
+            if existing and action in ["toggle", "remove"]:
+                ATTENDANCE_CACHE = [a for a in ATTENDANCE_CACHE if not (a.get("participant_id") == participant_id and a.get("session_id") == session_id)]
+                self.send_json({"success": True, "action": "removed", "message": "Presensi berhasil dihapus"})
+            elif not existing and action in ["toggle", "add"]:
+                participant = next((p for p in DEFAULT_PARTICIPANTS if p["id"] == participant_id), None)
+                now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                session_name = SESSION_DICT.get(session_id, {}).get("title", session_id)
+                ATTENDANCE_CACHE.append({
+                    "participant_id": participant_id,
+                    "session_id": session_id,
+                    "session_name": session_name,
+                    "event_date": SESSION_DICT.get(session_id, {}).get("date", "2026-12-06"),
+                    "scanned_at": now_str,
+                    "scanned_by": scanned_by,
+                    "participant": participant
+                })
+                self.send_json({"success": True, "action": "added", "message": f"Presensi {session_name} berhasil dicatat"})
+            else:
+                self.send_json({"success": True, "message": "No change"})
 
         else:
             self.send_json({"error": "Endpoint not found"}, status_code=404)

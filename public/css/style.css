@@ -1332,3 +1332,30 @@ body {
   .session-pills-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
 }
+
+/* WHATSAPP ACTION BUTTONS */
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.btn-wa:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+.btn-wa.hadir {
+  background: #16a34a;
+  color: #ffffff;
+}
+.btn-wa.absen {
+  background: #d97706;
+  color: #ffffff;
+}

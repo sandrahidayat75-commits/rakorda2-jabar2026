@@ -289,7 +289,7 @@
         </div>
         <div class="section-actions">
           <span style="font-size:0.85rem; font-weight:800; color:var(--primary-burgundy);" id="active-session-label">
-            Aktif: Hari 1 - Sesi 1: Pembukaan (16:00)
+            Aktif: Hari 1: Check-in, SPPD & Kamar (12:00 – 17:00)
           </span>
         </div>
       </div>
@@ -306,16 +306,16 @@
             </div>
             <div class="session-pills-grid" style="margin-bottom:8px;">
               <button class="session-pill active" onclick="setScanSession('H1_REG', this)">
-                <span>🏨 Check-in, ID Card & Kamar</span>
-                <span class="sp-time">14:00 - 16:00 WIB</span>
+                <span>🏨 Check-in, SPPD & Kamar</span>
+                <span class="sp-time">12:00 – 17:00 WIB</span>
               </button>
               <button class="session-pill" onclick="setScanSession('H1_S1', this)">
-                <span>🎤 Sesi 1: Pembukaan</span>
-                <span class="sp-time">Pukul 16:00 WIB</span>
+                <span>🎤 Sesi 1: Upacara Pembukaan</span>
+                <span class="sp-time">19:15 – 20:00 WIB</span>
               </button>
               <button class="session-pill" onclick="setScanSession('H1_S2', this)">
-                <span>🌙 Sesi 2: Materi Malam</span>
-                <span class="sp-time">Pukul 19:30 WIB</span>
+                <span>🌙 Sesi 2: Pleno I Kebijakan BSANP</span>
+                <span class="sp-time">20:00 – 21:00 WIB</span>
               </button>
             </div>
 
@@ -324,20 +324,20 @@
             </div>
             <div class="session-pills-grid">
               <button class="session-pill" onclick="setScanSession('H2_S1', this)">
-                <span>☀️ Sesi 1: Pagi</span>
-                <span class="sp-time">Pukul 08:00 WIB</span>
+                <span>☀️ Sesi 1: Pleno II (Hasil 2026)</span>
+                <span class="sp-time">08:10 – 09:45 WIB</span>
               </button>
               <button class="session-pill" onclick="setScanSession('H2_S2', this)">
-                <span>🍽️ Sesi 2: Siang</span>
-                <span class="sp-time">Pukul 13:00 WIB</span>
+                <span>👥 Sesi 2: Pleno Panel III & IV</span>
+                <span class="sp-time">10:00 – 12:00 WIB</span>
               </button>
               <button class="session-pill" onclick="setScanSession('H2_S3', this)">
-                <span>☕ Sesi 3: Sore</span>
-                <span class="sp-time">Pukul 16:00 WIB</span>
+                <span>📝 Sesi 3: Desk Wilayah / RTL</span>
+                <span class="sp-time">13:00 – 17:00 WIB</span>
               </button>
               <button class="session-pill" onclick="setScanSession('H2_S4', this)">
-                <span>🏆 Sesi 4: Malam</span>
-                <span class="sp-time">Pukul 19:30 WIB</span>
+                <span>🏆 Sesi 4: Malam Anugerah</span>
+                <span class="sp-time">19:30 – 21:30 WIB</span>
               </button>
             </div>
 
@@ -437,6 +437,11 @@
               </div>
               <canvas id="sp-qr-canvas" width="60" height="60" style="width:60px; height:60px; background:white; border-radius:4px; padding:2px; border:1px solid #d4af37;"></canvas>
             </div>
+
+            <!-- TOMBOL WA KONFIRMASI HADIR LANGSUNG DARI SCANNER -->
+            <button id="btn-sp-send-wa" class="btn btn-success" style="width:100%; margin-top:10px; background:#15803d; color:#fff; font-weight:800; font-size:0.88rem; display:flex; align-items:center; justify-content:center; gap:8px; padding:9px 12px; border-radius:8px; border:none; cursor:pointer;" onclick="sendWhatsAppFromScanner()">
+              <span>📲</span> <span>Kirim Konfirmasi Hadir via WhatsApp</span>
+            </button>
           </div>
         </div>
       </div>
@@ -523,9 +528,11 @@
           <p>Tabel rekapitulasi kehadiran Hari 1 (16:00, 19:30) dan Hari 2 (08:00, 13:00, 16:00, 19:30).</p>
         </div>
         <div class="section-actions">
+          <button class="btn btn-success btn-sm" style="background:#15803d; color:#fff;" onclick="openWhatsAppBroadcastModal()" title="Kirim chat WhatsApp ke peserta yang hadir atau belum hadir">💬 Broadcast WhatsApp</button>
+          <button class="btn btn-primary btn-sm" onclick="printSessionRecap()" title="Cetak daftar hadir resmi sesi tertentu tanpa kolom tanda tangan">🖨️ Cetak Rekap Sesi (Tanpa TTD)</button>
           <button class="btn btn-gold btn-sm" onclick="exportReportExcel()">📥 Download Rekap Excel (.xls)</button>
           <a href="/api/attendance/export_log_excel" class="btn btn-secondary btn-sm" download title="Unduh log pemindaian lengkap format Excel">📑 Log Presensi (.xls)</a>
-          <button class="btn btn-secondary btn-sm" onclick="printReport()">🖨️ Cetak / PDF</button>
+          <button class="btn btn-secondary btn-sm" onclick="printReport()">🖨️ Cetak Rekap Lengkap</button>
           <button class="btn btn-danger btn-sm admin-only" onclick="openResetAttendanceModal()" title="Hapus rekaman presensi">🗑️ Hapus Presensi</button>
         </div>
       </div>
@@ -559,19 +566,23 @@
         <div style="display:flex; gap:8px;">
           <select id="report-cat-filter" class="filter-select">
             <option value="">Semua Kategori</option>
-            <option value="Peserta Rakorda">Peserta Rakorda</option>
-            <option value="Anggota BAN-PDM">Anggota BAN-PDM</option>
-            <option value="Sekretariat">Sekretariat</option>
+            <option value="Anggota BAN-PDM">Anggota BAN-PDM (11)</option>
+            <option value="Sekretariat">Sekretariat (16)</option>
+            <option value="Ormit">Ormit (19)</option>
+            <option value="Dinas Pendidikan">Dinas Pendidikan (66)</option>
+            <option value="Kemenag">Kemenag (71)</option>
+            <option value="Satuan Pendidikan">Satuan Pendidikan</option>
+            <option value="BBPMP / BBGTK">BBPMP / BBGTK</option>
           </select>
           <select id="report-session-filter" class="filter-select">
             <option value="">Semua Sesi</option>
-            <option value="h1_reg">H1 Check-in: 14:00 (ID Card & Kamar)</option>
-            <option value="h1_s1">H1 Sesi 1: 16:00 (Pembukaan)</option>
-            <option value="h1_s2">H1 Sesi 2: 19:30 (Malam)</option>
-            <option value="h2_s1">H2 Sesi 1: 08:00 (Pagi)</option>
-            <option value="h2_s2">H2 Sesi 2: 13:00 (Siang)</option>
-            <option value="h2_s3">H2 Sesi 3: 16:00 (Sore)</option>
-            <option value="h2_s4">H2 Sesi 4: 19:30 (Malam)</option>
+            <option value="h1_reg">Hari 1: Check-in, SPPD & Kamar (12:00 – 17:00)</option>
+            <option value="h1_s1">Hari 1 - Sesi 1: Upacara Pembukaan (19:15 – 20:00)</option>
+            <option value="h1_s2">Hari 1 - Sesi 2: Pleno I Kebijakan BSANP (20:00 – 21:00)</option>
+            <option value="h2_s1">Hari 2 - Sesi 1: Pleno II Hasil Akreditasi 2026 (08:10 – 09:45)</option>
+            <option value="h2_s2">Hari 2 - Sesi 2: Pleno III & IV Panel BBPMP & Disdik (10:00 – 12:00)</option>
+            <option value="h2_s3">Hari 2 - Sesi 3: Kerja Kelompok / Desk Wilayah RTL (13:00 – 17:00)</option>
+            <option value="h2_s4">Hari 2 - Sesi 4: Malam Anugerah & Apresiasi (19:30 – 21:30)</option>
           </select>
         </div>
       </div>
@@ -595,10 +606,11 @@
               <th style="text-align:center;">H2-4 (19:30)</th>
               <th style="text-align:center;">TOTAL SESI</th>
               <th style="text-align:center;">STATUS</th>
+              <th style="text-align:center; width:100px;">KIRIM WA</th>
             </tr>
           </thead>
           <tbody id="report-table-body">
-            <tr><td colspan="14" style="text-align:center; padding:20px;">Memuat laporan sesi...</td></tr>
+            <tr><td colspan="15" style="text-align:center; padding:20px;">Memuat laporan sesi...</td></tr>
           </tbody>
         </table>
       </div>
@@ -673,12 +685,13 @@
           <label class="form-label">Pilih Target Presensi Yang Ingin Dihapus:</label>
           <select id="reset-attendance-scope" class="form-select" style="font-weight:700;">
             <option value="ALL">🔴 Hapus SELURUH Sesi (Reset Semua Presensi)</option>
-            <option value="H1_S1">Hari 1 - Sesi 1: Pembukaan (16:00)</option>
-            <option value="H1_S2">Hari 1 - Sesi 2: Materi Malam (19:30)</option>
-            <option value="H2_S1">Hari 2 - Sesi 1: Pagi (08:00)</option>
-            <option value="H2_S2">Hari 2 - Sesi 2: Siang (13:00)</option>
-            <option value="H2_S3">Hari 2 - Sesi 3: Sore (16:00)</option>
-            <option value="H2_S4">Hari 2 - Sesi 4: Malam (19:30)</option>
+            <option value="H1_REG">Hari 1: Check-in, SPPD & Kamar (12:00 – 17:00)</option>
+            <option value="H1_S1">Hari 1 - Sesi 1: Upacara Pembukaan (19:15 – 20:00)</option>
+            <option value="H1_S2">Hari 1 - Sesi 2: Pleno I Kebijakan BSANP (20:00 – 21:00)</option>
+            <option value="H2_S1">Hari 2 - Sesi 1: Pleno II Hasil Akreditasi 2026 (08:10 – 09:45)</option>
+            <option value="H2_S2">Hari 2 - Sesi 2: Pleno III & IV Panel BBPMP & Disdik (10:00 – 12:00)</option>
+            <option value="H2_S3">Hari 2 - Sesi 3: Kerja Kelompok / Desk Wilayah RTL (13:00 – 17:00)</option>
+            <option value="H2_S4">Hari 2 - Sesi 4: Malam Anugerah & Apresiasi (19:30 – 21:30)</option>
           </select>
         </div>
 
@@ -1111,6 +1124,70 @@
     </div>
   </div>
 
+  <!-- MODAL: BROADCAST WHATSAPP SESI -->
+  <div class="modal-backdrop" id="modal-wa-broadcast" style="display:none;">
+    <div class="modal-card modal-lg" style="max-width:760px; max-height:90vh; display:flex; flex-direction:column;">
+      <div class="modal-header" style="background:#15803d; color:#ffffff;">
+        <h3 style="color:#ffffff; display:flex; align-items:center; gap:8px;">
+          <span>💬</span> <span>Broadcast WhatsApp Sesi RAKORDA II</span>
+        </h3>
+        <button class="modal-close-btn" style="color:#ffffff;" onclick="closeWhatsAppBroadcastModal()">&times;</button>
+      </div>
+
+      <div class="modal-body" style="padding:16px 20px; overflow-y:auto; flex:1;">
+        <!-- PILIH SESI -->
+        <div style="margin-bottom:14px; background:#f0fdf4; border:1px solid #bbf7d0; padding:12px 14px; border-radius:8px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <label style="font-size:0.82rem; font-weight:800; color:#166534; display:block; margin-bottom:4px;">PILIH SESI KEGIATAN:</label>
+            <select id="wa-broadcast-session-select" class="filter-select" style="min-width:280px; font-weight:700;" onchange="renderBroadcastModalContent()">
+              <option value="H1_REG">Hari 1: Check-in, SPPD & Kamar (12:00 – 17:00)</option>
+              <option value="H1_S1">Hari 1 - Sesi 1: Upacara Pembukaan (19:15 – 20:00)</option>
+              <option value="H1_S2">Hari 1 - Sesi 2: Pleno I Kebijakan BSANP (20:00 – 21:00)</option>
+              <option value="H2_S1">Hari 2 - Sesi 1: Pleno II Hasil Akreditasi 2026 (08:10 – 09:45)</option>
+              <option value="H2_S2">Hari 2 - Sesi 2: Pleno III & IV Panel BBPMP & Disdik (10:00 – 12:00)</option>
+              <option value="H2_S3">Hari 2 - Sesi 3: Kerja Kelompok / Desk Wilayah RTL (13:00 – 17:00)</option>
+              <option value="H2_S4">Hari 2 - Sesi 4: Malam Anugerah & Apresiasi (19:30 – 21:30)</option>
+            </select>
+          </div>
+          <div style="font-size:0.8rem; color:#15803d; max-width:280px; line-height:1.3;">
+            Teks pesan akan otomatis disesuaikan secara resmi, sopan, dan memuat informasi rundown selanjutnya!
+          </div>
+        </div>
+
+        <!-- TAB TARGET: HADIR vs BELUM HADIR -->
+        <div style="display:flex; gap:10px; margin-bottom:14px; border-bottom:2px solid #e2e8f0; padding-bottom:8px;">
+          <button id="tab-btn-wa-hadir" class="btn btn-sm active" style="background:#16a34a; color:#fff; font-weight:800; border-radius:6px; padding:8px 16px; border:none; cursor:pointer;" onclick="switchBroadcastTab('hadir')">
+            🟢 Ke Peserta yang HADIR (<span id="badge-count-hadir">0</span>)
+          </button>
+          <button id="tab-btn-wa-absen" class="btn btn-sm" style="background:#f1f5f9; color:#475569; font-weight:800; border-radius:6px; padding:8px 16px; border:1px solid #cbd5e1; cursor:pointer;" onclick="switchBroadcastTab('absen')">
+            🟠 Ke Peserta yang BELUM HADIR (<span id="badge-count-absen">0</span>)
+          </button>
+        </div>
+
+        <!-- PREVIEW PESAN -->
+        <div style="margin-bottom:14px;">
+          <label style="font-size:0.8rem; font-weight:800; color:#475569; display:block; margin-bottom:4px;">PRATINJAU PESAN WHATSAPP RESMI:</label>
+          <pre id="wa-message-preview" style="background:#1e293b; color:#f8fafc; padding:12px 14px; border-radius:8px; font-family:'Segoe UI', system-ui, sans-serif; font-size:0.8rem; white-space:pre-wrap; line-height:1.45; max-height:140px; overflow-y:auto; border-left:4px solid #16a34a; margin:0;"></pre>
+        </div>
+
+        <!-- SEARCH INPUT -->
+        <div style="margin-bottom:10px;">
+          <input type="text" id="wa-search-input" placeholder="🔍 Cari nama peserta atau instansi..." style="width:100%; padding:8px 12px; font-size:0.85rem; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box;" oninput="filterBroadcastParticipants()">
+        </div>
+
+        <!-- DAFTAR PESERTA -->
+        <div style="border:1px solid #e2e8f0; border-radius:8px; max-height:260px; overflow-y:auto; background:#fff;" id="wa-participant-list-items">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="modal-footer" style="padding:12px 20px; background:#f8fafc; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:0.8rem; color:#64748b;">Klik <strong>"Buka Chat WA"</strong> di setiap peserta untuk langsung mengirim pesan via WhatsApp.</span>
+        <button type="button" class="btn btn-secondary" onclick="closeWhatsAppBroadcastModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST CONTAINER -->
   <div id="toast-container"></div>
 
@@ -1119,6 +1196,7 @@
   <script src="/js/app.js"></script>
   <script src="/js/scanner.js"></script>
   <script src="/js/card-cert.js"></script>
+  <script src="/js/whatsapp.js"></script>
   <script src="/js/report.js"></script>
 </body>
 </html>

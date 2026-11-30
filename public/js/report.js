@@ -1,8 +1,8 @@
 /**
  * Report Module - RAKORDA II JABAR 2026
- * Attendance report broken down by the 6 scanning sessions
- * Hari 1: 16:00, 19:30
- * Hari 2: 08:00, 13:00, 16:00, 19:30
+ * Attendance report broken down by the scanning sessions
+ * Hari 1: 14:00 (Check-in), 16:00 (Pembukaan), 19:30 (Malam)
+ * Hari 2: 08:00 (Pagi), 13:00 (Siang), 16:00 (Sore), 19:30 (Malam)
  * Hari 3: Tidak di-scan
  */
 
@@ -38,8 +38,10 @@ function renderReportTable(rows) {
   const tbody = document.getElementById('report-table-body');
   if (!tbody) return;
 
+  const sessionFilter = document.getElementById('report-session-filter')?.value || '';
+
   if (rows.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; padding:30px; color:#64748b;">Tidak ada data presensi yang sesuai kriteria.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="15" style="text-align:center; padding:30px; color:#64748b;">Tidak ada data presensi yang sesuai kriteria.</td></tr>`;
     return;
   }
 
@@ -65,6 +67,19 @@ function renderReportTable(rows) {
       statusBadge = `<span class="status-badge absen">TIDAK HADIR</span>`;
     }
 
+    // Tombol WhatsApp Hadir / Pengingat Sesuai Status
+    let isAttendedSession = false;
+    let sKey = sessionFilter ? sessionFilter.toLowerCase() : 'h1_reg';
+    if (sessionFilter) {
+      isAttendedSession = !!r[sKey];
+    } else {
+      isAttendedSession = r.total_sesi > 0;
+    }
+
+    const waActionBtn = isAttendedSession 
+      ? `<button class="btn btn-xs" style="background:#16a34a; color:#fff; font-size:0.75rem; font-weight:800; padding:4px 8px; border-radius:6px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;" onclick="sendParticipantWhatsApp('${r.id}', 'HADIR', '${sKey}')" title="Kirim WA Ucapan Terima Kasih & Info Rundown">📲 WA Hadir</button>`
+      : `<button class="btn btn-xs" style="background:#d97706; color:#fff; font-size:0.75rem; font-weight:800; padding:4px 8px; border-radius:6px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;" onclick="sendParticipantWhatsApp('${r.id}', 'ABSEN', '${sKey}')" title="Kirim WA Pengingat Kehadiran">📲 WA Ingatkan</button>`;
+
     return `
       <tr>
         <td style="font-weight:700; text-align:center;">${index + 1}</td>
@@ -81,6 +96,7 @@ function renderReportTable(rows) {
         <td style="text-align:center;">${h2_4}</td>
         <td style="text-align:center; font-weight:900; font-size:1rem; color:#6b1426;">${r.total_sesi}/7</td>
         <td style="text-align:center;">${statusBadge}</td>
+        <td style="text-align:center;">${waActionBtn}</td>
       </tr>
     `;
   }).join('');
@@ -108,7 +124,8 @@ function updateReportSummary(rows) {
 // Export Excel Functionality (Native Excel .xls with Burgundy & Gold Styling)
 window.exportReportExcel = function() {
   if (!reportData || reportData.length === 0) {
-    showToast("Tidak ada data untuk diekspor", "warning");
+    if (window.showToast) showToast("Tidak ada data untuk diekspor", "warning");
+    else alert("Tidak ada data untuk diekspor");
     return;
   }
 
@@ -164,7 +181,7 @@ window.exportReportExcel = function() {
 </head>
 <body>
 <div style="padding:10px 0 16px 0;">
-  <h2 style="color:#6B1426; margin:0 0 4px 0;">REKAPITULASI PRESENSI 6 SESI - RAKORDA II JABAR 2026</h2>
+  <h2 style="color:#6B1426; margin:0 0 4px 0;">REKAPITULASI PRESENSI - RAKORDA II JABAR 2026</h2>
   <div style="color:#475569; font-size:10.5pt;">BAN-PDM PROVINSI JAWA BARAT | 6, 7, dan 8 Desember 2026 | HARRIS Hotel Bandung</div>
 </div>
 <table border="1">
@@ -178,17 +195,210 @@ window.exportReportExcel = function() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `REKAP_PRESENSI_6_SESI_RAKORDA2026_${new Date().toISOString().slice(0,10)}.xls`;
+  a.download = `REKAP_PRESENSI_RAKORDA2026_${new Date().toISOString().slice(0,10)}.xls`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 
-  showToast("Laporan presensi 6 sesi berhasil diunduh dalam format Excel (.xls) rapi!", "success");
+  if (window.showToast) showToast("Laporan presensi berhasil diunduh dalam format Excel (.xls) rapi!", "success");
 };
 
+/**
+ * Cetak Laporan Global Rekap 7 Sesi
+ */
 window.printReport = function() {
   document.body.className = 'print-mode-report';
   window.print();
   document.body.className = '';
+};
+
+/**
+ * Cetak Rekap Peserta yang HADIR SAJA pada Sesi Tertentu
+ * PERMINTAAN: Format cetak resmi TANPA kolom tanda tangan.
+ */
+window.printSessionRecap = function() {
+  const sessionSelect = document.getElementById('report-session-filter');
+  let sessionKey = sessionSelect ? sessionSelect.value : '';
+  
+  if (!sessionKey) {
+    const choice = prompt(
+      "Pilih Sesi yang ingin dicetak rekap hadirnya:\n" +
+      "1. H1_REG (Hari 1: Check-in, SPPD & Kamar, 12:00 – 17:00)\n" +
+      "2. H1_S1 (Hari 1 - Sesi 1: Upacara Pembukaan, 19:15 – 20:00)\n" +
+      "3. H1_S2 (Hari 1 - Sesi 2: Pleno I Kebijakan BSANP, 20:00 – 21:00)\n" +
+      "4. H2_S1 (Hari 2 - Sesi 1: Pleno II Hasil 2026, 08:10 – 09:45)\n" +
+      "5. H2_S2 (Hari 2 - Sesi 2: Pleno Panel III & IV, 10:00 – 12:00)\n" +
+      "6. H2_S3 (Hari 2 - Sesi 3: Desk Wilayah / RTL, 13:00 – 17:00)\n" +
+      "7. H2_S4 (Hari 2 - Sesi 4: Malam Anugerah & Apresiasi, 19:30 – 21:30)\n\n" +
+      "Ketik nomor (1-7) atau kode sesi:", 
+      "1"
+    );
+    if (!choice) return;
+    const map = {
+      "1": "h1_reg", "2": "h1_s1", "3": "h1_s2",
+      "4": "h2_s1", "5": "h2_s2", "6": "h2_s3", "7": "h2_s4"
+    };
+    sessionKey = map[choice.trim()] || choice.trim().toLowerCase();
+  }
+
+  const sUpper = sessionKey.toUpperCase();
+  const sessionMeta = (window.SESSIONS_RUNDOWN && window.SESSIONS_RUNDOWN[sUpper]) || {
+    name: "Sesi RAKORDA II JABAR 2026",
+    time: "Sesuai Jadwal",
+    date: "6-8 Desember 2026"
+  };
+
+  // Ambil daftar peserta dari reportData atau allParticipants
+  const allRows = window.reportData && window.reportData.length > 0 
+    ? window.reportData 
+    : (window.allParticipants || []);
+  
+  // Filter HANYA peserta yang HADIR pada sesi ini
+  const attendees = allRows.filter(r => !!r[sessionKey.toLowerCase()]);
+
+  if (attendees.length === 0) {
+    if (window.showToast) window.showToast("Belum ada peserta yang tercatat hadir pada sesi ini.", "warning");
+    else alert("Belum ada peserta yang tercatat hadir pada sesi ini.");
+    return;
+  }
+
+  const printWindow = window.open('', '_blank');
+  if (!printWindow) {
+    alert("Popup diblokir browser. Mohon izinkan popup di browser Anda untuk mencetak rekap.");
+    return;
+  }
+
+  const rowsHtml = attendees.map((p, idx) => {
+    const rawTime = p[sessionKey.toLowerCase()] || '-';
+    const jamScan = rawTime.split(' ')[1] || rawTime;
+
+    return `
+      <tr>
+        <td style="text-align:center; padding:5px 4px; font-weight:bold;">${idx + 1}</td>
+        <td style="text-align:center; padding:5px 4px; font-family:monospace; font-weight:bold; color:#6b1426;">${p.nomor_peserta || '-'}</td>
+        <td style="padding:5px 8px; font-weight:bold; color:#0f172a;">${p.nama_lengkap || '-'}</td>
+        <td style="padding:5px 8px;">${p.instansi || '-'}</td>
+        <td style="padding:5px 8px;">${p.jabatan || '-'}</td>
+        <td style="text-align:center; padding:5px 4px; font-size:8.5pt;">${p.kategori || '-'}</td>
+        <td style="text-align:center; padding:5px 4px; font-weight:bold; color:#166534;">✓ ${jamScan}</td>
+        <td style="text-align:center; padding:5px 4px; font-weight:bold; color:#166534; background:#f0fdf4;">HADIR</td>
+      </tr>
+    `;
+  }).join('');
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="UTF-8">
+      <title>Rekap Kehadiran - ${sessionMeta.name}</title>
+      <style>
+        @page { size: A4 portrait; margin: 12mm 14mm 15mm 14mm; }
+        body { font-family: 'Times New Roman', Times, serif; color: #000; margin: 0; padding: 0; font-size: 9.5pt; line-height: 1.25; }
+        .kop-header { text-align: center; border-bottom: 2.5px solid #000; padding-bottom: 8px; margin-bottom: 10px; }
+        .kop-header h2 { margin: 0; font-size: 12.5pt; text-transform: uppercase; font-weight: bold; letter-spacing: 0.5px; }
+        .kop-header h3 { margin: 3px 0; font-size: 11pt; text-transform: uppercase; font-weight: bold; }
+        .kop-header p { margin: 2px 0 0; font-size: 8.5pt; font-style: italic; }
+        .title-box { text-align: center; margin: 10px 0 14px; }
+        .title-box h1 { margin: 0; font-size: 11.5pt; text-decoration: underline; font-weight: bold; text-transform: uppercase; }
+        .session-info-table { width: 100%; margin-bottom: 10px; font-size: 9pt; }
+        .session-info-table td { padding: 2px 3px; vertical-align: top; }
+        table.attendance-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+        table.attendance-table th, table.attendance-table td { border: 1px solid #000; font-size: 8.5pt; }
+        table.attendance-table th { background-color: #f1f5f9; padding: 5px 3px; text-align: center; font-weight: bold; text-transform: uppercase; }
+        .sign-section { margin-top: 24px; width: 100%; page-break-inside: avoid; }
+        .sign-table { width: 100%; text-align: center; font-size: 9.5pt; }
+        .sign-space { height: 55px; }
+        @media print {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="kop-header">
+        <h2>BADAN AKREDITASI NASIONAL PENDIDIKAN ANAK USIA DINI, PENDIDIKAN DASAR, DAN PENDIDIKAN MENENGAH (BAN-PDM)</h2>
+        <h3>PROVINSI JAWA BARAT</h3>
+        <p>Sekretariat: Jl. Dr. Rajiman No. 6 Bandung 40171 • Email: banpdm.jabar@kemdikbud.go.id</p>
+      </div>
+
+      <div class="title-box">
+        <h1>DAFTAR REKAPITULASI KEHADIRAN PESERTA RAKORDA II TAHUN 2026</h1>
+        <div style="font-size:9.5pt; font-weight:bold; margin-top:3px;">TEMA: TRANSFORMASI AKREDITASI MENUJU PENDIDIKAN BERMUTU DAN BERKEADILAN DI JAWA BARAT</div>
+      </div>
+
+      <table class="session-info-table">
+        <tr>
+          <td style="width:16%; font-weight:bold;">Sesi / Acara</td>
+          <td style="width:2%;">:</td>
+          <td style="width:52%; font-weight:bold; color:#6b1426;">${sessionMeta.name}</td>
+          <td style="width:14%; font-weight:bold;">Total Hadir</td>
+          <td style="width:2%;">:</td>
+          <td style="width:14%; font-weight:bold; color:#166534;">${attendees.length} Orang</td>
+        </tr>
+        <tr>
+          <td style="font-weight:bold;">Hari / Tanggal</td>
+          <td>:</td>
+          <td>${sessionMeta.date} (${sessionMeta.time})</td>
+          <td style="font-weight:bold;">Status Rekap</td>
+          <td>:</td>
+          <td style="font-weight:bold; color:#166534;">TERVALIDASI HADIR</td>
+        </tr>
+        <tr>
+          <td style="font-weight:bold;">Tempat</td>
+          <td>:</td>
+          <td colspan="4">Grand Ballroom HARRIS Hotel & Conventions Festival Citylink, Bandung</td>
+        </tr>
+      </table>
+
+      <!-- TABEL REKAP KEHADIRAN (TANPA KOLOM TANDA TANGAN) -->
+      <table class="attendance-table">
+        <thead>
+          <tr>
+            <th style="width:4%;">NO</th>
+            <th style="width:13%;">NO. PESERTA</th>
+            <th style="width:28%;">NAMA LENGKAP</th>
+            <th style="width:24%;">INSTANSI</th>
+            <th style="width:15%;">JABATAN</th>
+            <th style="width:8%;">WAKTU</th>
+            <th style="width:8%;">STATUS</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+        </tbody>
+      </table>
+
+      <!-- TANDA TANGAN PENGESAHAN KETUA & SEKRETARIS -->
+      <div class="sign-section">
+        <table class="sign-table">
+          <tr>
+            <td style="width:50%;">
+              Mengetahui,<br>
+              <strong>Ketua BAN-PDM Provinsi Jawa Barat</strong>
+              <div class="sign-space"></div>
+              <strong><u>Tata Sumitra Wirasasmita, S.Si., M.Mgt.</u></strong><br>
+              NIP. 19680512 199303 1 004
+            </td>
+            <td style="width:50%;">
+              Bandung, ${sessionMeta.date.split(',')[1] || 'Desember 2026'}<br>
+              <strong>Sekretaris BAN-PDM Provinsi Jawa Barat</strong>
+              <div class="sign-space"></div>
+              <strong><u>Dr. Sandra Taufik Hidayat, M.Ag.</u></strong><br>
+              NIP. 19740921 199903 2 002
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <script>
+        window.onload = function() {
+          setTimeout(function() { window.print(); }, 600);
+        };
+      </script>
+    </body>
+    </html>
+  `);
+  printWindow.document.close();
 };

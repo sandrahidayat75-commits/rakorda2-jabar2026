@@ -24,13 +24,13 @@ let lastScanTime = 0;
 let currentFacingMode = "environment";
 
 const SESSIONS_META = {
-  "H1_REG": { title: "Hari 1: Check-in, ID Card & Kamar", date: "6 Des 2026", time: "14:00 - 16:00" },
-  "H1_S1": { title: "Hari 1 - Sesi 1: Pembukaan", date: "6 Des 2026", time: "16:00" },
-  "H1_S2": { title: "Hari 1 - Sesi 2: Materi Malam", date: "6 Des 2026", time: "19:30" },
-  "H2_S1": { title: "Hari 2 - Sesi 1: Sesi Pagi", date: "7 Des 2026", time: "08:00" },
-  "H2_S2": { title: "Hari 2 - Sesi 2: Sesi Siang", date: "7 Des 2026", time: "13:00" },
-  "H2_S3": { title: "Hari 2 - Sesi 3: Sesi Sore", date: "7 Des 2026", time: "16:00" },
-  "H2_S4": { title: "Hari 2 - Sesi 4: Sesi Malam", date: "7 Des 2026", time: "19:30" }
+  "H1_REG": { title: "Hari 1: Check-in, SPPD & Kamar", date: "6 Des 2026", time: "12:00 – 17:00" },
+  "H1_S1": { title: "Hari 1 - Sesi 1: Upacara Pembukaan", date: "6 Des 2026", time: "19:15 – 20:00" },
+  "H1_S2": { title: "Hari 1 - Sesi 2: Pleno I Kebijakan BSANP", date: "6 Des 2026", time: "20:00 – 21:00" },
+  "H2_S1": { title: "Hari 2 - Sesi 1: Pleno II Hasil 2026", date: "7 Des 2026", time: "08:10 – 09:45" },
+  "H2_S2": { title: "Hari 2 - Sesi 2: Pleno Panel III & IV", date: "7 Des 2026", time: "10:00 – 12:00" },
+  "H2_S3": { title: "Hari 2 - Sesi 3: Desk Wilayah / RTL", date: "7 Des 2026", time: "13:00 – 17:00" },
+  "H2_S4": { title: "Hari 2 - Sesi 4: Malam Anugerah", date: "7 Des 2026", time: "19:30 – 21:30" }
 };
 
 function initAudio() {
@@ -371,6 +371,7 @@ function displayScanResult(result) {
 }
 
 function populateParticipantCard(p, timestamp, sessionName) {
+  window.lastScannedParticipant = p;
   const detailsCard = document.getElementById('scanned-participant-details');
   const noResultBox = document.getElementById('no-scan-placeholder');
   if (detailsCard) detailsCard.style.display = 'block';
