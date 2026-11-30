@@ -96,13 +96,18 @@ function getParticipantInitials(name) {
 }
 
 function generatePortraitCardHTML(p) {
-  const initials = getParticipantInitials(p.nama_lengkap);
-  const photoContent = p.foto_url 
-    ? `<img src="${p.foto_url}" class="card-portrait-photo" alt="${p.nama_lengkap}" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'card-photo-avatar\\'>${initials}</div>';">`
-    : `<div class="card-photo-avatar">${initials}</div>`;
+  const hasPhoto = !!(p.foto_url && String(p.foto_url).trim().length > 5);
+  const cardClass = hasPhoto ? 'id-card-cr80-portrait has-photo' : 'id-card-cr80-portrait no-photo';
+
+  const photoHtml = hasPhoto ? `
+    <!-- PARTICIPANT PHOTO CONTAINER (HANYA MUNCUL JIKA MELAMPIRKAN FOTO) -->
+    <div class="card-portrait-photo-container">
+      <img src="${p.foto_url}" class="card-portrait-photo" alt="${p.nama_lengkap}" onerror="this.parentElement.style.display='none'; const c = this.closest('.id-card-cr80-portrait'); if(c){ c.classList.remove('has-photo'); c.classList.add('no-photo'); }">
+    </div>
+  ` : '';
 
   return `
-    <div class="id-card-cr80-portrait" id="card-${p.id}">
+    <div class="${cardClass}" id="card-${p.id}">
       <!-- LANYARD PUNCH HOLE GUIDE -->
       <div class="card-lanyard-slot"></div>
 
@@ -111,22 +116,20 @@ function generatePortraitCardHTML(p) {
       <div class="card-ban-text-line">PROVINSI JAWA BARAT</div>
       <div class="card-gold-divider"></div>
 
-      <!-- PARTICIPANT PHOTO CONTAINER -->
-      <div class="card-portrait-photo-container">
-        ${photoContent}
-      </div>
+      <!-- AREA FOTO: HANYA TAMPIL JIKA PESERTA MELAMPIRKAN FOTO -->
+      ${photoHtml}
 
       <!-- PARTICIPANT INFORMATION -->
       <div class="card-portrait-body">
-        <div class="card-portrait-name" title="${p.nama_lengkap}">${p.nama_lengkap}</div>
-        <div class="card-portrait-instansi">${p.instansi}</div>
-        <div class="card-portrait-jabatan">${p.jabatan}</div>
         <div>
-          <span class="card-portrait-category">${p.kategori}</span>
+          <span class="card-portrait-category">${p.kategori || 'PESERTA'}</span>
         </div>
+        <div class="card-portrait-name" title="${p.nama_lengkap}">${p.nama_lengkap}</div>
+        <div class="card-portrait-jabatan">${p.jabatan || ''}</div>
+        <div class="card-portrait-instansi">${p.instansi || ''}</div>
       </div>
 
-      <!-- QR CODE SECTION -->
+      <!-- QR CODE SECTION (LEGA & TIDAK PERNAH TERPOTONG) -->
       <div class="card-portrait-qr-section">
         <canvas class="card-portrait-qr-canvas" width="140" height="140"></canvas>
         <div class="card-portrait-nomor">${p.nomor_peserta}</div>
