@@ -225,6 +225,8 @@ window.loadParticipantsTable = async function() {
     currentParticipantsList = data.participants || [];
     renderParticipantsRows(currentParticipantsList);
     document.getElementById('participants-total-badge').textContent = `Total: ${currentParticipantsList.length} Orang`;
+    const hc = document.getElementById('peserta-header-count');
+    if (hc) hc.textContent = currentParticipantsList.length;
   } catch (err) {
     console.error("Error loading participants:", err);
   }
@@ -571,6 +573,100 @@ window.exportParticipantsExcel = function() {
   URL.revokeObjectURL(url);
 
   showToast("Data peserta berhasil diekspor dalam format Excel (.xls) rapi!", "success");
+};
+
+// Download Excel Template (.xls) directly in browser (Zero-failure client-side generator)
+window.downloadParticipantTemplate = function() {
+  const headers = [
+    "NO",
+    "NAMA LENGKAP (BESERTA GELAR) *",
+    "ASAL INSTANSI / LEMBAGA *",
+    "JABATAN *",
+    "KATEGORI *",
+    "NOMOR WHATSAPP / HP",
+    "EMAIL AKTIF",
+    "UPLOAD PAS FOTO (URL/LINK DRIVE)"
+  ];
+  
+  const thHtml = headers.map(h => `<th style="background-color:#6B1426; color:#ffffff; font-weight:bold; font-size:10pt; border:1px solid #D4AF37; padding:10px 14px; text-align:center;">${h}</th>`).join("");
+  
+  const examples = [
+    { no: 1, nama: "Dr. H. Contoh Nama, M.Pd.", instansi: "Dinas Pendidikan Kab. Bandung", jabatan: "Kasi Kurikulum", kategori: "Dinas Pendidikan", hp: "081234567890", email: "contoh@bandungkab.go.id", foto: "https://drive.google.com/..." },
+    { no: 2, nama: "Drs. Ahmad Fauzi, M.Ag.", instansi: "Kemenag Kota Bandung", jabatan: "Kasi Penmad", kategori: "Kemenag", hp: "081234567891", email: "fauzi@kemenag.go.id", foto: "" },
+    { no: 3, nama: "Ade Dayat, S.H.", instansi: "FKSS Jawa Barat", jabatan: "Ketua Umum", kategori: "Ormit", hp: "081234567892", email: "ade@fkssjabar.or.id", foto: "" }
+  ];
+  
+  let trHtml = "";
+  examples.forEach(e => {
+    trHtml += `<tr style="background-color:#F8FAFC;">
+      <td style="border:1px solid #cbd5e1; padding:8px 10px; text-align:center; mso-number-format:'0';">${e.no}</td>
+      <td style="border:1px solid #cbd5e1; padding:8px 10px; font-weight:bold; mso-number-format:'\\@';">${e.nama}</td>
+      <td style="border:1px solid #cbd5e1; padding:8px 10px; mso-number-format:'\\@';">${e.instansi}</td>
+      <td style="border:1px solid #cbd5e1; padding:8px 10px; mso-number-format:'\\@';">${e.jabatan}</td>
+      <td style="border:1px solid #cbd5e1; padding:8px 10px; text-align:center; font-weight:bold; color:#16A34A; mso-number-format:'\\@';">${e.kategori}</td>
+      <td style="border:1px solid #cbd5e1; padding:8px 10px; text-align:center; mso-number-format:'\\@';">${e.hp}</td>
+      <td style="border:1px solid #cbd5e1; padding:8px 10px; mso-number-format:'\\@';">${e.email}</td>
+      <td style="border:1px solid #cbd5e1; padding:8px 10px; mso-number-format:'\\@';">${e.foto}</td>
+    </tr>`;
+  });
+  
+  for (let i = 4; i <= 25; i++) {
+    trHtml += `<tr>
+      <td style="border:1px solid #cbd5e1; padding:8px 10px; text-align:center; mso-number-format:'0';">${i}</td>
+      <td style="border:1px solid #cbd5e1; padding:8px 10px; mso-number-format:'\\@';"></td>
+      <td style="border:1px solid #cbd5e1; padding:8px 10px; mso-number-format:'\\@';"></td>
+      <td style="border:1px solid #cbd5e1; padding:8px 10px; mso-number-format:'\\@';"></td>
+      <td style="border:1px solid #cbd5e1; padding:8px 10px; mso-number-format:'\\@';"></td>
+      <td style="border:1px solid #cbd5e1; padding:8px 10px; mso-number-format:'\\@';"></td>
+      <td style="border:1px solid #cbd5e1; padding:8px 10px; mso-number-format:'\\@';"></td>
+      <td style="border:1px solid #cbd5e1; padding:8px 10px; mso-number-format:'\\@';"></td>
+    </tr>`;
+  }
+  
+  const excelDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv="Content-Type" content="application/vnd.ms-excel; charset=UTF-8">
+<!--[if gte mso 9]>
+<xml>
+ <x:ExcelWorkbook>
+  <x:ExcelWorksheets>
+   <x:ExcelWorksheet>
+    <x:Name>TEMPLATE_PESERTA_RAKORDA</x:Name>
+    <x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>
+   </x:ExcelWorksheet>
+  </x:ExcelWorksheets>
+ </x:ExcelWorkbook>
+</xml>
+<![endif]-->
+<style>
+  body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; }
+  table { border-collapse: collapse; width: 100%; }
+</style>
+</head>
+<body>
+<div style="padding:10px 0 16px 0;">
+  <h2 style="color:#6B1426; margin:0 0 4px 0;">TEMPLATE DATA PESERTA RAKORDA II JABAR 2026</h2>
+  <div style="color:#D4AF37; font-weight:bold; font-size:11pt;">BAN-PDM PROVINSI JAWA BARAT</div>
+  <div style="color:#475569; font-size:9.5pt; margin-top:2px;">Kegiatan: 6, 7, 8 Desember 2026 | HARRIS Hotel Bandung</div>
+  <div style="color:#64748b; font-size:9pt; margin-top:4px;">* Pilihan Kategori: <b>Ormit</b> (Organisasi Mitra), <b>Dinas Pendidikan</b>, <b>Kemenag</b>, <b>Anggota BAN-PDM</b>, atau <b>Sekretariat</b></div>
+</div>
+<table border="1">
+  <thead><tr>${thHtml}</tr></thead>
+  <tbody>${trHtml}</tbody>
+</table>
+</body>
+</html>`;
+
+  const blob = new Blob([excelDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'TEMPLATE_IMPORT_PESERTA_RAKORDA_2026.xls';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast("Template Excel (.xls) berhasil diunduh!", "success");
 };
 
 // -------------------------------------------------------------

@@ -98,8 +98,8 @@
             <span class="stat-label">Total Peserta</span>
             <span class="stat-icon">👥</span>
           </div>
-          <div class="stat-value" id="stat-total-peserta">277</div>
-          <div class="stat-desc">11 Anggota BAN • 16 Sekretariat</div>
+          <div class="stat-value" id="stat-total-peserta">188</div>
+          <div class="stat-desc">11 BAN • 16 Sekr • 19 Ormit • 142 Daerah</div>
         </div>
 
         <div class="stat-card c-blue">
@@ -107,7 +107,7 @@
             <span class="stat-label">Total Registrasi</span>
             <span class="stat-icon">📋</span>
           </div>
-          <div class="stat-value" id="stat-total-reg">277</div>
+          <div class="stat-value" id="stat-total-reg">188</div>
           <div class="stat-desc">Terdaftar dalam database</div>
         </div>
 
@@ -222,14 +222,15 @@
     <section id="tab-peserta" class="tab-pane">
       <div class="section-header">
         <div class="section-title">
-          <h2>👥 Data Peserta RAKORDA II (277 Orang)</h2>
-          <p id="participants-total-badge">Memuat data peserta...</p>
+          <h2>👥 Data Peserta RAKORDA II (<span id="peserta-header-count">188</span> Orang)</h2>
+          <p id="participants-total-badge">Total: 188 Orang</p>
         </div>
         <div class="section-actions">
           <button class="btn btn-gold btn-sm" onclick="openAddParticipantModal()">➕ Tambah Peserta</button>
           <button class="btn btn-primary btn-sm" onclick="openImportExcelModal()">📥 Import Excel / CSV</button>
           <button class="btn btn-secondary btn-sm" onclick="exportParticipantsExcel()">📤 Export Excel</button>
-          <a href="/api/template/excel" class="btn btn-secondary btn-sm" download>📑 Unduh Template Excel</a>
+          <button class="btn btn-secondary btn-sm" onclick="downloadParticipantTemplate()">📑 Unduh Template Excel (.xls)</button>
+          <a href="/DATA_PESERTA_RAKORDA_II_JABAR_2026_LENGKAP.xls" class="btn btn-secondary btn-sm" download="DATA_PESERTA_RAKORDA_II_JABAR_2026_LENGKAP.xls">📊 Unduh Data 188 Peserta (.xls)</a>
           <button class="btn btn-secondary btn-sm" onclick="openGoogleSyncModal()">🔄 Sync Google Sheets</button>
           <button class="btn btn-danger btn-sm" onclick="openResetParticipantsModal()" title="Hapus peserta kelipatan 50">⚠️ Reset Peserta (Kelipatan 50)</button>
         </div>
@@ -243,10 +244,14 @@
         </div>
         <div>
           <select id="filter-category" class="filter-select">
-            <option value="">Semua Kategori</option>
+            <option value="">Semua Kategori (188)</option>
             <option value="Anggota BAN-PDM">Anggota BAN-PDM (11)</option>
             <option value="Sekretariat">Sekretariat (16)</option>
-            <option value="Peserta Rakorda">Peserta Rakorda</option>
+            <option value="Ormit">Ormit (Organisasi Mitra) (19)</option>
+            <option value="Dinas Pendidikan">Dinas Pendidikan (66)</option>
+            <option value="Kemenag">Kemenag (71)</option>
+            <option value="Satuan Pendidikan">Satuan Pendidikan (3)</option>
+            <option value="BBPMP / BBGTK">BBPMP / BBGTK (2)</option>
           </select>
         </div>
       </div>
@@ -713,7 +718,7 @@
         </div>
 
         <div style="margin-top:16px;">
-          <a href="/api/template/excel" class="btn btn-secondary btn-sm" download>📑 Unduh Contoh Template Excel</a>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="downloadParticipantTemplate()">📑 Unduh Contoh Template Excel (.xls)</button>
         </div>
       </div>
       <div class="modal-footer">

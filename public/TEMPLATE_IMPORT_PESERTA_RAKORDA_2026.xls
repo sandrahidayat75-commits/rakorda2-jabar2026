@@ -1,0 +1,119 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!--[if gte mso 9]>
+<xml>
+ <x:ExcelWorkbook>
+  <x:ExcelWorksheets>
+   <x:ExcelWorksheet>
+    <x:Name>TEMPLATE_PESERTA_RAKORDA</x:Name>
+    <x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>
+   </x:ExcelWorksheet>
+  </x:ExcelWorksheets>
+ </x:ExcelWorkbook>
+</xml>
+<![endif]-->
+<style>
+  body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; }
+  table { border-collapse: collapse; }
+  th { background-color: #6B1426; color: #FFFFFF; font-weight: bold; border: 1px solid #D4AF37; padding: 10px 14px; text-align: center; }
+  td { border: 1px solid #CBD5E1; padding: 8px 12px; }
+  .note { background-color: #FEF3C7; color: #92400E; font-size: 9.5pt; font-style: italic; }
+  .example { background-color: #F8FAFC; color: #334155; }
+</style>
+</head>
+<body>
+<div style="padding:12px 0 16px 0;">
+  <h2 style="color:#6B1426; margin:0 0 4px 0;">TEMPLATE DATA PESERTA RAKORDA II JABAR 2026</h2>
+  <div style="color:#D4AF37; font-weight:bold; font-size:11pt;">BAN-PDM PROVINSI JAWA BARAT</div>
+  <div style="color:#64748B; font-size:9.5pt; margin-top:2px;">Kegiatan: 6, 7, 8 Desember 2026 | HARRIS Hotel Bandung</div>
+</div>
+<table border="1">
+  <thead>
+    <tr>
+      <th style="width:40px;">NO</th>
+      <th style="width:240px;">NAMA LENGKAP (BESERTA GELAR) *</th>
+      <th style="width:220px;">ASAL INSTANSI / LEMBAGA *</th>
+      <th style="width:160px;">JABATAN *</th>
+      <th style="width:150px;">KATEGORI PESERTA *</th>
+      <th style="width:130px;">NOMOR WHATSAPP / HP</th>
+      <th style="width:180px;">EMAIL AKTIF</th>
+      <th style="width:200px;">UPLOAD PAS FOTO (LINK DRIVE / URL)</th>
+      <th style="width:140px;">NO REKENING</th>
+      <th style="width:120px;">NAMA BANK</th>
+      <th style="width:150px;">NPWP</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="example">
+      <td align="center">1</td>
+      <td><b>Tata Sumitra Wirasasmita, S.Si., M.Mgt.</b></td>
+      <td>BAN-PDM Provinsi Jawa Barat</td>
+      <td>Ketua/Anggota</td>
+      <td>Anggota BAN-PDM</td>
+      <td align="center" style="mso-number-format:'\@';">081234567890</td>
+      <td>tata.sumitra@banpdm-jabar.or.id</td>
+      <td>https://drive.google.com/file/d/...</td>
+      <td style="mso-number-format:'\@';">1234567890</td>
+      <td>Bank BJB</td>
+      <td style="mso-number-format:'\@';">12.345.678.9-012.000</td>
+    </tr>
+    <tr class="example">
+      <td align="center">2</td>
+      <td><b>Dr. Sandra Taufik Hidayat, M.Ag.</b></td>
+      <td>BAN-PDM Provinsi Jawa Barat</td>
+      <td>Sekretaris/Anggota</td>
+      <td>Anggota BAN-PDM</td>
+      <td align="center" style="mso-number-format:'\@';">081234567891</td>
+      <td>sandra.taufik@banpdm-jabar.or.id</td>
+      <td>https://drive.google.com/file/d/...</td>
+      <td style="mso-number-format:'\@';">1234567891</td>
+      <td>Bank BJB</td>
+      <td style="mso-number-format:'\@';">12.345.678.9-012.001</td>
+    </tr>
+    <tr class="example">
+      <td align="center">3</td>
+      <td><b>Drs. H. Ahmad Fauzi, M.M.</b></td>
+      <td>Dinas Pendidikan Kab. Bandung</td>
+      <td>Pengawas Sekolah</td>
+      <td>Peserta Daerah</td>
+      <td align="center" style="mso-number-format:'\@';">081234567892</td>
+      <td>ahmad.fauzi@bandungkab.go.id</td>
+      <td>https://drive.google.com/file/d/...</td>
+      <td style="mso-number-format:'\@';">1234567892</td>
+      <td>Bank BJB</td>
+      <td style="mso-number-format:'\@';">12.345.678.9-012.002</td>
+    </tr>
+    <tr>
+      <td align="center">4</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td align="center">5</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+<div style="margin-top:14px; font-size:9pt; color:#64748B;">
+  <i>Catatan: Kolom bertanda bintang (*) adalah kolom wajib diisi. Pilihan kategori: <b>Anggota BAN-PDM</b>, <b>Sekretariat</b>, atau <b>Peserta Daerah</b>.</i>
+</div>
+</body>
+</html>
