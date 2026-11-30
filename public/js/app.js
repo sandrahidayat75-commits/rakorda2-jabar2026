@@ -221,14 +221,34 @@ window.loadParticipantsTable = async function() {
 
   try {
     const res = await fetch(`/api/participants?kategori=${encodeURIComponent(cat)}&search=${encodeURIComponent(search)}`);
+    if (!res.ok) throw new Error("API status " + res.status);
     const data = await res.json();
     currentParticipantsList = data.participants || [];
     renderParticipantsRows(currentParticipantsList);
-    document.getElementById('participants-total-badge').textContent = `Total: ${currentParticipantsList.length} Orang`;
+    const badge = document.getElementById('participants-total-badge');
+    if (badge) badge.textContent = `Total: ${currentParticipantsList.length} Orang`;
     const hc = document.getElementById('peserta-header-count');
     if (hc) hc.textContent = currentParticipantsList.length;
   } catch (err) {
-    console.error("Error loading participants:", err);
+    console.warn("Fallback to static cache due to:", err);
+    try {
+      const fbRes = await fetch('/participants_fallback.json');
+      const fbData = await fbRes.json();
+      let list = fbData.participants || [];
+      if (cat) list = list.filter(p => p.kategori === cat);
+      if (search) {
+        const q = search.toLowerCase();
+        list = list.filter(p => (p.nama_lengkap || '').toLowerCase().includes(q) || (p.instansi || '').toLowerCase().includes(q) || (p.nomor_peserta || '').toLowerCase().includes(q));
+      }
+      currentParticipantsList = list;
+      renderParticipantsRows(list);
+      const badge = document.getElementById('participants-total-badge');
+      if (badge) badge.textContent = `Total: ${list.length} Orang`;
+      const hc = document.getElementById('peserta-header-count');
+      if (hc) hc.textContent = list.length;
+    } catch(e2) {
+      console.error("All participant sources failed:", e2);
+    }
   }
 };
 

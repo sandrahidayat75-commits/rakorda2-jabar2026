@@ -2399,6 +2399,7 @@ class handler(BaseHTTPRequestHandler):
             self.send_json({"error": "Endpoint not found"}, status_code=404)
 
     def do_POST(self):
+        global ATTENDANCE_CACHE
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
         length = int(self.headers.get('content-length', 0))
@@ -2454,7 +2455,6 @@ class handler(BaseHTTPRequestHandler):
         elif path == "/api/attendance/reset":
             session_id = body.get("session_id", "ALL").strip()
             participant_id = body.get("participant_id")
-            global ATTENDANCE_CACHE
 
             if participant_id:
                 if session_id and session_id != "ALL":

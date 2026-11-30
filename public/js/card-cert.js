@@ -26,8 +26,17 @@ async function loadSettingsForCert() {
 
 async function loadParticipantsForCardCert() {
   try {
-    const res = await fetch('/api/participants');
-    const data = await res.json();
+    let data = null;
+    try {
+      const res = await fetch('/api/participants');
+      if (res.ok) data = await res.json();
+    } catch(e) {}
+
+    if (!data || !data.participants || data.participants.length === 0) {
+      const fbRes = await fetch('/participants_fallback.json');
+      data = await fbRes.json();
+    }
+
     allParticipants = data.participants || [];
 
     const cardSelect = document.getElementById('card-participant-select');
