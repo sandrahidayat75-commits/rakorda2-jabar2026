@@ -362,30 +362,9 @@ function buildCertQRText(p) {
 }
 
 window.generateBatikCertSVG = function(uid) {
-  const patId = `batik-kawung-${uid}`;
-
   return `
-    <!-- Latar Batik Kawung Sangat Soft (Watermark Halus) -->
-    <svg class="cert-batik-bg-layer" viewBox="0 0 1100 716" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="${patId}" width="64" height="64" patternUnits="userSpaceOnUse">
-          <g fill="none" stroke="#d4b264" stroke-width="0.85" opacity="0.18">
-            <ellipse cx="32" cy="16" rx="8" ry="15"/>
-            <ellipse cx="32" cy="48" rx="8" ry="15"/>
-            <ellipse cx="16" cy="32" rx="15" ry="8"/>
-            <ellipse cx="48" cy="32" rx="15" ry="8"/>
-          </g>
-          <circle cx="32" cy="32" r="1.6" fill="#6b1426" opacity="0.12"/>
-          <circle cx="0" cy="0" r="1.5" fill="#d4af37" opacity="0.18"/>
-          <circle cx="64" cy="0" r="1.5" fill="#d4af37" opacity="0.18"/>
-          <circle cx="0" cy="64" r="1.5" fill="#d4af37" opacity="0.18"/>
-          <circle cx="64" cy="64" r="1.5" fill="#d4af37" opacity="0.18"/>
-        </pattern>
-      </defs>
-      <rect x="0" y="0" width="1100" height="716" fill="url(#${patId})"/>
-    </svg>
-    <!-- Hiasan Motif Batik Emas Soft (Pojok Kanan Atas & Kiri Bawah sesuai gambar contoh) -->
-    <img src="/assets/cert-batik-ornament.png?v=1" class="cert-batik-ornament-img" alt="">
+    <!-- LAYOUT RESMI SERTIFIKAT RAKORDA II 2026 -->
+    <img src="/assets/cert-layout-official.jpg?v=1" class="cert-layout-bg-img" alt="">
   `;
 };
 
