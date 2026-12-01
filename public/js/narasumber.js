@@ -290,7 +290,7 @@ function buildNarasumberQRText(n) {
   const instansi = String(n.instansi || '-').substring(0, 44);
   const peran = String(n.peran || 'Narasumber').substring(0, 24);
   return [
-    `${peran.toUpperCase()} RAKORDA II JABAR 2026`,
+    `${peran.toUpperCase()} RAKORDA II BAN PDM JABAR 2026`,
     `QR: ${n.qr_code || n.kode}`,
     `No: ${n.kode || '-'}`,
     `Nama: ${nama}`,
@@ -363,7 +363,7 @@ function generateNarasumberCertHTML(n) {
             <canvas class="cert-qr-canvas" width="220" height="220"></canvas>
           </div>
           <div class="cert-verify-code">${n.kode}</div>
-          <div class="cert-verify-label">${peranLabel.toUpperCase()} RAKORDA II JABAR 2026</div>
+          <div class="cert-verify-label">${peranLabel.toUpperCase()} RAKORDA II BAN PDM JABAR 2026</div>
         </div>
 
         <div class="cert-sig-block">
@@ -413,7 +413,7 @@ window.printSingleNarasumberCert = function(id) {
       <script src="/js/qrcode.js"><\/script>
       <style>
         @page {
-          size: A4 landscape;
+          size: 330mm 215mm;
           margin: 0;
         }
         html, body {
@@ -421,16 +421,16 @@ window.printSingleNarasumberCert = function(id) {
           margin: 0 !important;
           padding: 0 !important;
           background: white !important;
-          width: 297mm !important;
+          width: 330mm !important;
           height: auto !important;
           min-height: auto !important;
         }
         .cert-f4-landscape {
           flex-shrink: 0 !important;
-          width: 297mm !important;
-          height: 210mm !important;
-          min-height: 210mm !important;
-          max-height: 210mm !important;
+          width: 330mm !important;
+          height: 215mm !important;
+          min-height: 215mm !important;
+          max-height: 215mm !important;
           margin: 0 !important;
           box-shadow: none !important;
           border: none !important;
@@ -492,7 +492,7 @@ window.printAllNarasumberCerts = function() {
       <script src="/js/qrcode.js"><\/script>
       <style>
         @page {
-          size: A4 landscape;
+          size: 330mm 215mm;
           margin: 0;
         }
         html, body {
@@ -500,16 +500,16 @@ window.printAllNarasumberCerts = function() {
           margin: 0 !important;
           padding: 0 !important;
           background: white !important;
-          width: 297mm !important;
+          width: 330mm !important;
           height: auto !important;
           min-height: auto !important;
         }
         .cert-f4-landscape {
           flex-shrink: 0 !important;
-          width: 297mm !important;
-          height: 210mm !important;
-          min-height: 210mm !important;
-          max-height: 210mm !important;
+          width: 330mm !important;
+          height: 215mm !important;
+          min-height: 215mm !important;
+          max-height: 215mm !important;
           margin: 0 !important;
           box-shadow: none !important;
           border: none !important;

@@ -457,12 +457,12 @@
     <section id="tab-cards" class="tab-pane">
       <div class="section-header">
         <div class="section-title">
-          <h2>🪪 Cetak Kartu Peserta (5,4 × 8,56 cm • 9 Kartu/A4) & Sertifikat Batik (A4)</h2>
-          <p>Kartu standar 5,4 × 8,56 cm (9 kartu per lembar A4) dengan QR besar mudah di-scan & Sertifikat A4 bermotif Batik tanpa garis pinggir.</p>
+          <h2>🪪 Cetak Kartu Peserta (5,4 × 8,56 cm • 9 Kartu/A4) & Sertifikat Batik (F4)</h2>
+          <p>Kartu standar 5,4 × 8,56 cm (9 kartu per lembar A4) dengan QR besar mudah di-scan & Sertifikat F4 tanpa pinggiran berlatar Motif Batik.</p>
         </div>
         <div class="section-actions">
           <button class="btn btn-gold btn-sm" onclick="document.getElementById('card-section-wrapper').scrollIntoView({behavior:'smooth'})">🪪 Kartu 5,4 × 8,56 cm (9/A4)</button>
-          <button class="btn btn-primary btn-sm" onclick="document.getElementById('cert-section-wrapper').scrollIntoView({behavior:'smooth'})">📜 Sertifikat Batik (A4)</button>
+          <button class="btn btn-primary btn-sm" onclick="document.getElementById('cert-section-wrapper').scrollIntoView({behavior:'smooth'})">📜 Sertifikat Batik (F4)</button>
         </div>
       </div>
 
@@ -495,13 +495,13 @@
         </div>
       </div>
 
-      <!-- PART 2: SERTIFIKAT (A4 LANDSCAPE: 29,7 cm x 21 cm - MOTIF BATIK TANPA GARIS PINGGIR) -->
+      <!-- PART 2: SERTIFIKAT (F4 LANDSCAPE: 33 cm x 21,5 cm - LATAR BATIK TANPA PINGGIRAN) -->
       <div class="card" id="cert-section-wrapper" style="margin-top:24px;">
         <div class="card-title">
-          <span>📜 2. SERTIFIKAT RESMI MOTIF BATIK (A4 Landscape: 29,7 × 21 cm • Tanpa Garis Pinggir • TTD & Cap Kosong)</span>
+          <span>📜 2. SERTIFIKAT RESMI LATAR BATIK (F4 Landscape: 33 × 21,5 cm • Tanpa Pinggiran • TTD & Cap Kosong)</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-gold btn-sm" onclick="printCurrentCertificate()">🖨️ Cetak Sertifikat Ini (A4)</button>
-            <button class="btn btn-primary btn-sm" style="background:#15803d; color:#fff;" onclick="printBatchCertificates('ALL')">📑 Cetak Seluruh Sertifikat A4 (Semua Peserta)</button>
+            <button class="btn btn-gold btn-sm" onclick="printCurrentCertificate()">🖨️ Cetak Sertifikat Ini (F4)</button>
+            <button class="btn btn-primary btn-sm" style="background:#15803d; color:#fff;" onclick="printBatchCertificates('ALL')">📑 Cetak Seluruh Sertifikat F4 (Semua Peserta)</button>
           </div>
         </div>
 
@@ -510,7 +510,7 @@
           <select id="cert-participant-select" class="form-select" style="max-width:360px;" onchange="onCertParticipantChange(this)">
             <option>Memuat daftar peserta...</option>
           </select>
-          <span style="font-size:0.8rem; font-weight:700; color:#475569;">Cetak per Kategori (A4):</span>
+          <span style="font-size:0.8rem; font-weight:700; color:#475569;">Cetak per Kategori (F4):</span>
           <button class="btn btn-secondary btn-sm" onclick="printBatchCertificates('Anggota BAN-PDM')">BAN-PDM (11)</button>
           <button class="btn btn-secondary btn-sm" onclick="printBatchCertificates('Sekretariat')">Sekretariat (16)</button>
           <button class="btn btn-secondary btn-sm" onclick="printBatchCertificates('Ormit')">Ormit (19)</button>
@@ -533,12 +533,12 @@
     <section id="tab-narasumber" class="tab-pane">
       <div class="section-header">
         <div class="section-title">
-          <h2>🎤 Data Narasumber & Cetak Sertifikat Narasumber (A4)</h2>
+          <h2>🎤 Data Narasumber & Cetak Sertifikat Narasumber (F4)</h2>
           <p>Masukkan data narasumber secara manual. Data tersimpan permanen di perangkat ini selama tidak dihapus.</p>
         </div>
         <div class="section-actions">
-          <button class="btn btn-gold btn-sm" onclick="printSingleNarasumberCert()">🖨️ Cetak Sertifikat Terpilih (A4)</button>
-          <button class="btn btn-primary btn-sm" onclick="printAllNarasumberCerts()">📑 Cetak Seluruh Sertifikat Narasumber (A4)</button>
+          <button class="btn btn-gold btn-sm" onclick="printSingleNarasumberCert()">🖨️ Cetak Sertifikat Terpilih (F4)</button>
+          <button class="btn btn-primary btn-sm" onclick="printAllNarasumberCerts()">📑 Cetak Seluruh Sertifikat Narasumber (F4)</button>
         </div>
       </div>
 
@@ -621,12 +621,12 @@
         </div>
       </div>
 
-      <!-- PRATINJAU & CETAK SERTIFIKAT NARASUMBER (A4 LANDSCAPE) -->
+      <!-- PRATINJAU & CETAK SERTIFIKAT NARASUMBER (F4 LANDSCAPE) -->
       <div class="card" id="narasumber-cert-preview-card">
         <div class="card-title">
-          <span>📜 Pratinjau Sertifikat Narasumber (A4 Landscape: 29,7 × 21 cm • Motif Batik)</span>
+          <span>📜 Pratinjau Sertifikat Narasumber (F4 Landscape: 33 × 21,5 cm • Latar Batik Tanpa Pinggiran)</span>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-gold btn-sm" onclick="printSingleNarasumberCert()">🖨️ Cetak Sertifikat Ini (A4)</button>
+            <button class="btn btn-gold btn-sm" onclick="printSingleNarasumberCert()">🖨️ Cetak Sertifikat Ini (F4)</button>
             <button class="btn btn-primary btn-sm" onclick="printAllNarasumberCerts()">📑 Cetak Semua Sertifikat Narasumber</button>
           </div>
         </div>

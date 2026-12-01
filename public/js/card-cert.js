@@ -351,7 +351,7 @@ function buildCertQRText(p) {
   const instansi = String(p.instansi || '-').substring(0, 44);
   const kat = String(p.kategori || role).substring(0, 24);
   return [
-    `${role.toUpperCase()} RAKORDA II JABAR 2026`,
+    `${role.toUpperCase()} RAKORDA II BAN PDM JABAR 2026`,
     `QR: ${p.qr_code || p.nomor_peserta}`,
     `No: ${p.nomor_peserta || '-'}`,
     `Nama: ${nama}`,
@@ -363,126 +363,48 @@ function buildCertQRText(p) {
 
 window.generateBatikCertSVG = function(uid) {
   const patId = `batik-kawung-${uid}`;
-  const gradGold = `batik-gold-${uid}`;
-  const gradCream = `batik-cream-${uid}`;
-  const gradBurgundy = `batik-burgundy-${uid}`;
+  const glowId = `batik-glow-${uid}`;
 
   return `
-    <svg class="cert-batik-bg-layer" viewBox="0 0 1100 778" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="cert-batik-bg-layer" viewBox="0 0 1100 716" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="${gradCream}" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#fbf3e1"/>
-          <stop offset="55%" stop-color="#f2e1bc"/>
-          <stop offset="100%" stop-color="#e5cb94"/>
-        </linearGradient>
-        <linearGradient id="${gradGold}" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#f4de96"/>
-          <stop offset="50%" stop-color="#d4af37"/>
-          <stop offset="100%" stop-color="#a87f1e"/>
-        </linearGradient>
-        <linearGradient id="${gradBurgundy}" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#841c32"/>
-          <stop offset="100%" stop-color="#5c1020"/>
-        </linearGradient>
-
-        <!-- MOTIF BATIK KAWUNG HALUS KREM/GOLD (ELEGAN) -->
-        <pattern id="${patId}" width="60" height="60" patternUnits="userSpaceOnUse">
-          <g fill="none" stroke="#d4b264" stroke-width="0.85" opacity="0.24">
-            <ellipse cx="30" cy="15" rx="7.5" ry="14"/>
-            <ellipse cx="30" cy="45" rx="7.5" ry="14"/>
-            <ellipse cx="15" cy="30" rx="14" ry="7.5"/>
-            <ellipse cx="45" cy="30" rx="14" ry="7.5"/>
-            <circle cx="30" cy="30" r="2.2" fill="#d4af37"/>
-            <circle cx="0" cy="0" r="2" fill="#d4af37"/>
-            <circle cx="60" cy="0" r="2" fill="#d4af37"/>
-            <circle cx="0" cy="60" r="2" fill="#d4af37"/>
-            <circle cx="60" cy="60" r="2" fill="#d4af37"/>
-            <circle cx="30" cy="15" r="0.9" fill="#6b1426" opacity="0.45"/>
-            <circle cx="30" cy="45" r="0.9" fill="#6b1426" opacity="0.45"/>
-            <circle cx="15" cy="30" r="0.9" fill="#6b1426" opacity="0.45"/>
-            <circle cx="45" cy="30" r="0.9" fill="#6b1426" opacity="0.45"/>
+        <!-- MOTIF BATIK KAWUNG & CECEK ELEGAN (KREM/GOLD + SEDIKIT BURGUNDY DI BELAKANG TULISAN, TANPA HIASAN PINGGIR) -->
+        <pattern id="${patId}" width="64" height="64" patternUnits="userSpaceOnUse">
+          <!-- Kelopak Batik Kawung Emas Lembut -->
+          <g fill="none" stroke="#cfa952" stroke-width="0.95" opacity="0.34">
+            <ellipse cx="32" cy="16" rx="8" ry="15" fill="#f6e7c1" fill-opacity="0.28"/>
+            <ellipse cx="32" cy="48" rx="8" ry="15" fill="#f6e7c1" fill-opacity="0.28"/>
+            <ellipse cx="16" cy="32" rx="15" ry="8" fill="#f6e7c1" fill-opacity="0.28"/>
+            <ellipse cx="48" cy="32" rx="15" ry="8" fill="#f6e7c1" fill-opacity="0.28"/>
+            <!-- Inti belah ketupat halus -->
+            <path d="M32,25 L39,32 L32,39 L25,32 Z" stroke="#c49a38" stroke-width="0.7" fill="#ebd396" fill-opacity="0.25"/>
           </g>
+          <!-- Titik Cecek Batik Emas & Sedikit Aksen Burgundy -->
+          <circle cx="32" cy="32" r="2.2" fill="#6b1426" opacity="0.28"/>
+          <circle cx="0" cy="0" r="2" fill="#d4af37" opacity="0.4"/>
+          <circle cx="64" cy="0" r="2" fill="#d4af37" opacity="0.4"/>
+          <circle cx="0" cy="64" r="2" fill="#d4af37" opacity="0.4"/>
+          <circle cx="64" cy="64" r="2" fill="#d4af37" opacity="0.4"/>
+          <circle cx="32" cy="16" r="1.2" fill="#6b1426" opacity="0.22"/>
+          <circle cx="32" cy="48" r="1.2" fill="#6b1426" opacity="0.22"/>
+          <circle cx="16" cy="32" r="1.2" fill="#6b1426" opacity="0.22"/>
+          <circle cx="48" cy="32" r="1.2" fill="#6b1426" opacity="0.22"/>
         </pattern>
+
+        <!-- Gradasi krem lembut di belakang teks agar teks tetap sangat tajam & elegan -->
+        <radialGradient id="${glowId}" cx="50%" cy="50%" r="65%">
+          <stop offset="0%" stop-color="#fffdf8" stop-opacity="0.52"/>
+          <stop offset="65%" stop-color="#fffdf7" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="#f7ebd2" stop-opacity="0.12"/>
+        </radialGradient>
       </defs>
 
-      <!-- Latar Halus Motif Batik Kawung Krem/Gold -->
-      <rect x="0" y="0" width="1100" height="778" fill="url(#${patId})" opacity="0.38"/>
-
-      <!-- POJOK KIRI ATAS: BATIK MEGA MENDUNG DOMINAN KREM/GOLD + SEDIKIT AKSEN BURGUNDY -->
-      <g opacity="0.95">
-        <!-- Layer 1: Awan Krem Halus -->
-        <path d="M-10,-10 L320,-10 C288,20 245,16 218,40 C190,64 150,54 118,86 C86,118 60,116 36,154 C16,184 12,216 -10,242 Z" fill="url(#${gradCream})" opacity="0.65"/>
-        <!-- Layer 2: Awan Emas Champagne -->
-        <path d="M-10,-10 L255,-10 C230,15 194,13 170,35 C146,57 114,48 88,74 C62,100 40,98 22,130 C8,156 4,182 -10,202 Z" fill="url(#${gradGold})" opacity="0.48"/>
-        <!-- Layer 3: Garis Lekuk Emas Tajam -->
-        <path d="M-10,-10 L215,-10 C194,12 164,10 142,30 C120,50 94,42 72,64 C50,86 30,86 15,112 C4,134 2,154 -10,170 Z" fill="none" stroke="url(#${gradGold})" stroke-width="2.4"/>
-        <!-- Layer 4: Aksen Tipis Burgundy di Sudut Terdalam (Sedikit & Elegan) -->
-        <path d="M-10,-10 L145,-10 C128,8 106,8 90,22 C74,36 54,32 38,48 C22,64 12,66 2,86 C-2,98 -4,110 -10,122 Z" fill="url(#${gradBurgundy})" opacity="0.82"/>
-        <!-- Layer 5: Inti Awan Emas Lembut -->
-        <path d="M-10,-10 L102,-10 C88,5 72,5 58,16 C44,28 32,26 20,38 C10,48 4,52 -10,72 Z" fill="url(#${gradGold})" opacity="0.88"/>
-        <!-- Cecek & Sulur Batik Emas -->
-        <g fill="#c9a13b" opacity="0.8">
-          <circle cx="170" cy="22" r="2"/><circle cx="144" cy="36" r="1.8"/><circle cx="116" cy="48" r="2"/>
-          <circle cx="88" cy="68" r="1.8"/><circle cx="62" cy="88" r="2"/><circle cx="38" cy="112" r="1.8"/>
-        </g>
-        <path d="M210,32 C238,20 264,40 286,28 C302,18 322,24 340,14" fill="none" stroke="url(#${gradGold})" stroke-width="1.6" opacity="0.72"/>
-        <path d="M32,148 C20,174 38,198 26,220 C16,238 22,258 10,276" fill="none" stroke="url(#${gradGold})" stroke-width="1.6" opacity="0.72"/>
-      </g>
-
-      <!-- POJOK KANAN BAWAH: BATIK MEGA MENDUNG SIMETRIS KREM/GOLD + SEDIKIT BURGUNDY (AMAN DARI TEKS TTD) -->
-      <g transform="translate(1100,778) rotate(180)" opacity="0.95">
-        <path d="M-10,-10 L265,-10 C238,18 202,15 178,36 C154,58 122,48 96,76 C70,104 48,102 28,136 C12,162 8,188 -10,210 Z" fill="url(#${gradCream})" opacity="0.65"/>
-        <path d="M-10,-10 L210,-10 C188,12 158,11 138,30 C118,48 92,42 70,64 C48,86 30,86 16,112 C6,134 2,154 -10,172 Z" fill="url(#${gradGold})" opacity="0.48"/>
-        <path d="M-10,-10 L176,-10 C158,10 134,8 116,25 C98,42 76,36 58,54 C40,72 24,72 12,94 C2,112 0,128 -10,142 Z" fill="none" stroke="url(#${gradGold})" stroke-width="2.2"/>
-        <path d="M-10,-10 L122,-10 C108,6 88,6 74,18 C60,30 44,28 30,42 C16,56 8,58 0,74 C-4,84 -6,94 -10,104 Z" fill="url(#${gradBurgundy})" opacity="0.8"/>
-        <path d="M-10,-10 L84,-10 C72,4 58,4 46,14 C36,24 26,22 16,32 C8,40 2,44 -10,60 Z" fill="url(#${gradGold})" opacity="0.88"/>
-        <g fill="#c9a13b" opacity="0.8">
-          <circle cx="144" cy="18" r="1.8"/><circle cx="120" cy="30" r="1.6"/><circle cx="96" cy="42" r="1.8"/>
-          <circle cx="72" cy="58" r="1.6"/><circle cx="50" cy="76" r="1.8"/>
-        </g>
-        <path d="M174,26 C198,16 222,34 242,24 C256,16 274,22 290,12" fill="none" stroke="url(#${gradGold})" stroke-width="1.5" opacity="0.7"/>
-      </g>
-
-      <!-- POJOK KANAN ATAS: AKSEN LEMBUT KREM/GOLD -->
-      <g transform="translate(1100,0) scale(-1,1)" opacity="0.6">
-        <path d="M-10,-10 L195,-10 C174,14 144,12 124,32 C104,52 76,46 56,68 C36,90 20,92 6,120 C0,138 -2,156 -10,172 Z" fill="url(#${gradCream})" opacity="0.72"/>
-        <path d="M-10,-10 L138,-10 C122,8 100,8 84,24 C68,40 48,36 34,52 C20,68 10,72 2,92 Z" fill="url(#${gradGold})" opacity="0.42"/>
-        <path d="M-10,-10 L96,-10 C84,5 68,5 56,16 C44,28 32,26 22,38 C12,50 6,54 0,68 Z" fill="none" stroke="url(#${gradBurgundy})" stroke-width="1.4" opacity="0.5"/>
-      </g>
-
-      <!-- POJOK KIRI BAWAH: AKSEN LEMBUT KREM/GOLD -->
-      <g transform="translate(0,778) scale(1,-1)" opacity="0.6">
-        <path d="M-10,-10 L185,-10 C165,14 136,12 118,30 C98,48 72,44 54,64 C34,84 18,86 6,112 C0,128 -2,146 -10,160 Z" fill="url(#${gradCream})" opacity="0.72"/>
-        <path d="M-10,-10 L130,-10 C115,8 94,8 80,22 C64,36 46,34 32,48 C18,62 10,66 2,86 Z" fill="url(#${gradGold})" opacity="0.42"/>
-        <path d="M-10,-10 L88,-10 C76,4 62,4 52,14 C40,26 30,24 20,34 C10,46 6,50 0,62 Z" fill="none" stroke="url(#${gradBurgundy})" stroke-width="1.4" opacity="0.5"/>
-      </g>
-
-      <!-- ORNAMEN MEDALION KAWUNG EMAS HALUS ATAS & BAWAH (TANPA GARIS PINGGIR KOTAK) -->
-      <g transform="translate(550,24)" opacity="0.6">
-        <ellipse cx="0" cy="-7" rx="4" ry="8" fill="url(#${gradGold})"/>
-        <ellipse cx="0" cy="7" rx="4" ry="8" fill="url(#${gradGold})"/>
-        <ellipse cx="-8" cy="0" rx="8" ry="4" fill="url(#${gradGold})"/>
-        <ellipse cx="8" cy="0" rx="8" ry="4" fill="url(#${gradGold})"/>
-        <circle cx="0" cy="0" r="2.4" fill="#6b1426" opacity="0.75"/>
-        <circle cx="-32" cy="0" r="2" fill="#d4af37"/>
-        <circle cx="32" cy="0" r="2" fill="#d4af37"/>
-        <circle cx="-54" cy="0" r="1.4" fill="#6b1426" opacity="0.6"/>
-        <circle cx="54" cy="0" r="1.4" fill="#6b1426" opacity="0.6"/>
-      </g>
-      <g transform="translate(550,754)" opacity="0.6">
-        <ellipse cx="0" cy="-7" rx="4" ry="8" fill="url(#${gradGold})"/>
-        <ellipse cx="0" cy="7" rx="4" ry="8" fill="url(#${gradGold})"/>
-        <ellipse cx="-8" cy="0" rx="8" ry="4" fill="url(#${gradGold})"/>
-        <ellipse cx="8" cy="0" rx="8" ry="4" fill="url(#${gradGold})"/>
-        <circle cx="0" cy="0" r="2.4" fill="#6b1426" opacity="0.75"/>
-        <circle cx="-32" cy="0" r="2" fill="#d4af37"/>
-        <circle cx="32" cy="0" r="2" fill="#d4af37"/>
-        <circle cx="-54" cy="0" r="1.4" fill="#6b1426" opacity="0.6"/>
-        <circle cx="54" cy="0" r="1.4" fill="#6b1426" opacity="0.6"/>
-      </g>
+      <!-- Latar Penuh Motif Batik di Belakang Tulisan (Tanpa Garis & Tanpa Hiasan Pinggir) -->
+      <rect x="0" y="0" width="1100" height="716" fill="url(#${patId})"/>
+      <rect x="0" y="0" width="1100" height="716" fill="url(#${glowId})"/>
     </svg>
   `;
-}
+};
 
 window.onCertParticipantChange = function(selectEl) {
   const pId = selectEl.value;
@@ -572,7 +494,7 @@ function generateCertHTML(p) {
             <canvas class="cert-qr-canvas" width="220" height="220"></canvas>
           </div>
           <div class="cert-verify-code">${p.nomor_peserta}</div>
-          <div class="cert-verify-label">${certRole.toUpperCase()} RAKORDA II JABAR 2026</div>
+          <div class="cert-verify-label">${certRole.toUpperCase()} RAKORDA II BAN PDM JABAR 2026</div>
         </div>
 
         <div class="cert-sig-block">
@@ -606,7 +528,7 @@ window.printCurrentCertificate = function() {
       <script src="/js/qrcode.js"><\/script>
       <style>
         @page {
-          size: A4 landscape;
+          size: 330mm 215mm;
           margin: 0;
         }
         html, body {
@@ -614,16 +536,16 @@ window.printCurrentCertificate = function() {
           margin: 0 !important;
           padding: 0 !important;
           background: white !important;
-          width: 297mm !important;
+          width: 330mm !important;
           height: auto !important;
           min-height: auto !important;
         }
         .cert-f4-landscape {
           flex-shrink: 0 !important;
-          width: 297mm !important;
-          height: 210mm !important;
-          min-height: 210mm !important;
-          max-height: 210mm !important;
+          width: 330mm !important;
+          height: 215mm !important;
+          min-height: 215mm !important;
+          max-height: 215mm !important;
           margin: 0 !important;
           box-shadow: none !important;
           border: none !important;
@@ -690,7 +612,7 @@ window.printBatchCertificates = function(category) {
       <script src="/js/qrcode.js"><\/script>
       <style>
         @page {
-          size: A4 landscape;
+          size: 330mm 215mm;
           margin: 0;
         }
         html, body {
@@ -698,16 +620,16 @@ window.printBatchCertificates = function(category) {
           margin: 0 !important;
           padding: 0 !important;
           background: white !important;
-          width: 297mm !important;
+          width: 330mm !important;
           height: auto !important;
           min-height: auto !important;
         }
         .cert-f4-landscape {
           flex-shrink: 0 !important;
-          width: 297mm !important;
-          height: 210mm !important;
-          min-height: 210mm !important;
-          max-height: 210mm !important;
+          width: 330mm !important;
+          height: 215mm !important;
+          min-height: 215mm !important;
+          max-height: 215mm !important;
           margin: 0 !important;
           box-shadow: none !important;
           border: none !important;

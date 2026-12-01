@@ -1376,7 +1376,7 @@ body {
 }
 
 /* ===================================================================
-   A4 CERTIFICATE STYLING (297 mm x 210 mm) - TANPA GARIS PINGGIR + MOTIF BATIK
+   F4 CERTIFICATE STYLING (330 mm x 215 mm) - TANPA PINGGIRAN + LATAR BATIK
    =================================================================== */
 .certificate-preview-wrapper {
   overflow-x: auto;
@@ -1386,12 +1386,12 @@ body {
 }
 
 .cert-f4-landscape {
-  width: 297mm;
-  height: 210mm;
+  width: 330mm;
+  height: 215mm;
   background: #fffdf7;
   position: relative;
   overflow: hidden;
-  padding: 14mm 20mm 13mm;
+  padding: 15mm 24mm 14mm;
   box-shadow: 0 12px 36px rgba(0,0,0,0.15);
   border: none !important;
   font-family: 'Cinzel', 'Trajan Pro', 'Georgia', 'Times New Roman', serif;
@@ -1464,16 +1464,16 @@ body {
 
 .cert-description {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 9.8pt;
-  line-height: 1.5;
-  max-width: 225mm;
+  font-size: 10.2pt;
+  line-height: 1.55;
+  max-width: 245mm;
   margin: 0 auto;
   color: #334155;
 }
 
-.cert-event-name { font-weight: 800; color: var(--primary-burgundy); font-size: 11.5pt; margin-top: 0.8mm; }
-.cert-event-theme { font-style: italic; color: #64748b; font-size: 9.2pt; margin-top: 1mm; }
-.cert-event-meta { font-weight: 700; color: #1e293b; margin-top: 1.2mm; font-size: 9.2pt; }
+.cert-event-name { font-weight: 800; color: var(--primary-burgundy); font-size: 12pt; margin-top: 0.8mm; }
+.cert-event-theme { font-style: italic; color: #64748b; font-size: 9.4pt; margin-top: 1mm; }
+.cert-event-meta { font-weight: 700; color: #1e293b; margin-top: 1.2mm; font-size: 9.4pt; }
 
 .cert-footer {
   display: flex;
@@ -1481,12 +1481,12 @@ body {
   align-items: flex-end;
   position: relative;
   z-index: 5;
-  padding: 0 8mm;
+  padding: 0 12mm;
 }
 
 .cert-sig-block {
   text-align: center;
-  width: 74mm;
+  width: 82mm;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -1613,7 +1613,7 @@ body {
     display: inline-flex !important;
   }
 
-  /* A4 CERTIFICATE PRINT */
+  /* F4 CERTIFICATE PRINT */
   body.print-mode-cert #tab-cards { display: block !important; }
   body.print-mode-cert #card-section-wrapper,
   body.print-mode-cert .card-title,
@@ -1626,8 +1626,8 @@ body {
     page-break-inside: avoid;
     box-shadow: none !important;
     border: none !important;
-    width: 297mm !important;
-    height: 210mm !important;
+    width: 330mm !important;
+    height: 215mm !important;
     margin: 0 auto !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
