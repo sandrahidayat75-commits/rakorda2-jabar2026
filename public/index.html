@@ -499,22 +499,26 @@
       <div class="card" id="cert-section-wrapper" style="margin-top:24px;">
         <div class="card-title">
           <span>📜 2. SERTIFIKAT RESMI MOTIF BATIK (A4 Landscape: 29,7 × 21 cm • Tanpa Garis Pinggir • TTD & Cap Kosong)</span>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-gold btn-sm" onclick="printCurrentCertificate()">🖨️ Cetak Sertifikat Ini (A4)</button>
-            <button class="btn btn-primary btn-sm" onclick="printBatchCertificates()">📑 Cetak Seluruh Sertifikat A4 (Yang Memenuhi Syarat)</button>
+            <button class="btn btn-primary btn-sm" style="background:#15803d; color:#fff;" onclick="printBatchCertificates('ALL')">📑 Cetak Seluruh Sertifikat A4 (Semua Peserta)</button>
           </div>
         </div>
 
-        <div style="display:flex; gap:12px; align-items:center; margin-bottom:16px; flex-wrap:wrap;">
+        <div style="display:flex; gap:10px; align-items:center; margin-bottom:16px; flex-wrap:wrap;">
           <label style="font-weight:700; font-size:0.85rem;">Pilih Peserta:</label>
-          <select id="cert-participant-select" class="form-select" style="max-width:380px;" onchange="onCertParticipantChange(this)">
+          <select id="cert-participant-select" class="form-select" style="max-width:360px;" onchange="onCertParticipantChange(this)">
             <option>Memuat daftar peserta...</option>
           </select>
-          <span style="font-size:0.8rem; color:#64748b;">Syarat Sertifikat: Minimal 4 Sesi Kehadiran</span>
+          <span style="font-size:0.8rem; font-weight:700; color:#475569;">Cetak per Kategori (A4):</span>
+          <button class="btn btn-secondary btn-sm" onclick="printBatchCertificates('Anggota BAN-PDM')">BAN-PDM (11)</button>
+          <button class="btn btn-secondary btn-sm" onclick="printBatchCertificates('Sekretariat')">Sekretariat (16)</button>
+          <button class="btn btn-secondary btn-sm" onclick="printBatchCertificates('Ormit')">Ormit (19)</button>
+          <button class="btn btn-secondary btn-sm" onclick="printBatchCertificates('Dinas Pendidikan')">Disdik (66)</button>
+          <button class="btn btn-secondary btn-sm" onclick="printBatchCertificates('Kemenag')">Kemenag (71)</button>
         </div>
 
-        <!-- ELIGIBILITY WARNING -->
-        <div id="cert-eligibility-warning" class="scan-alert-banner warning" style="margin-bottom:16px;"></div>
+        <div id="cert-eligibility-warning" style="display:none;"></div>
 
         <!-- LIVE A4 CERTIFICATE PREVIEW -->
         <div class="certificate-preview-wrapper" id="single-cert-preview">

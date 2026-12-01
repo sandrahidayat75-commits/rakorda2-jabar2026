@@ -54,7 +54,7 @@ async function loadParticipantsForCardCert() {
 
         const opt2 = document.createElement('option');
         opt2.value = p.id;
-        opt2.textContent = `[${p.nomor_peserta}] ${p.nama_lengkap} - Hadir: ${p.total_hadir || 0}/6 sesi`;
+        opt2.textContent = `[${p.nomor_peserta}] ${p.nama_lengkap} (${p.kategori})`;
         certSelect.appendChild(opt2);
       });
 
@@ -480,23 +480,9 @@ function renderSingleCertificate(p) {
   const eligibilityAlert = document.getElementById('cert-eligibility-warning');
   if (!container) return;
 
-  const minSessions = parseInt(currentSettings.cert_min_sessions || '4', 10);
-  const totalSesi = p.total_hadir || 0;
-  const isEligible = totalSesi >= minSessions;
-
+  // Syarat minimal kehadiran dihapus — semua peserta dapat langsung mencetak sertifikat
   if (eligibilityAlert) {
-    if (!isEligible) {
-      eligibilityAlert.style.display = 'flex';
-      eligibilityAlert.innerHTML = `
-        <span style="font-size:1.4rem">⚠️</span>
-        <div>
-          <strong>Syarat Belum Terpenuhi:</strong> Peserta ini baru hadir <strong>${totalSesi} dari 6 sesi</strong>. 
-          Syarat minimal penerbitan sertifikat adalah <strong>${minSessions} sesi kehadiran</strong>.
-        </div>
-      `;
-    } else {
-      eligibilityAlert.style.display = 'none';
-    }
+    eligibilityAlert.style.display = 'none';
   }
 
   container.innerHTML = generateCertHTML(p);
@@ -633,25 +619,27 @@ window.printCurrentCertificate = function() {
   printWindow.document.close();
 };
 
-// Batch Print Certificates (A4 Landscape 297 x 210 mm)
-window.printBatchCertificates = function() {
-  const minSessions = parseInt(currentSettings.cert_min_sessions || '4', 10);
-  const eligibleList = allParticipants.filter(p => (p.total_hadir || 0) >= minSessions);
+// Batch Print Certificates (A4 Landscape 297 x 210 mm) — TANPA SYARAT KEHADIRAN
+window.printBatchCertificates = function(category) {
+  const targetList = category && category !== 'ALL'
+    ? allParticipants.filter(p => p.kategori === category)
+    : allParticipants;
 
-  if (eligibleList.length === 0) {
-    showToast(`Tidak ada peserta yang memenuhi syarat minimal ${minSessions} sesi kehadiran`, "warning");
+  if (targetList.length === 0) {
+    showToast("Tidak ada data peserta untuk dicetak sertifikatnya.", "warning");
     return;
   }
 
   const printWindow = window.open('', '_blank');
+  if (!printWindow) {
+    alert("Popup diblokir browser. Izinkan popup untuk mencetak sertifikat.");
+    return;
+  }
+
   let certsHtml = '';
-
-  eligibleList.forEach(p => {
-    certsHtml += generateCertHTML(p);
-  });
-
   const qrPayloads = {};
-  eligibleList.forEach(p => {
+  targetList.forEach(p => {
+    certsHtml += generateCertHTML(p);
     qrPayloads[p.id] = buildCertQRText(p);
   });
 
@@ -681,7 +669,7 @@ window.printBatchCertificates = function() {
       ${certsHtml}
       <script>
         window.onload = function() {
-          const list = ${JSON.stringify(eligibleList)};
+          const list = ${JSON.stringify(targetList)};
           const payloads = ${JSON.stringify(qrPayloads)};
           list.forEach(p => {
             const certEl = document.getElementById('cert-' + p.id);
@@ -692,7 +680,7 @@ window.printBatchCertificates = function() {
               }
             }
           });
-          setTimeout(() => { window.print(); }, 800);
+          setTimeout(() => { window.print(); }, 900);
         };
       <\/script>
     </body>
