@@ -412,17 +412,30 @@ window.printSingleNarasumberCert = function(id) {
       <link rel="stylesheet" href="/css/style.css">
       <script src="/js/qrcode.js"><\/script>
       <style>
-        @page { size: 297mm 210mm landscape; margin: 0; }
-        body { margin: 0; padding: 0; background: white; }
+        @page {
+          size: A4 landscape;
+          margin: 0;
+        }
+        html, body {
+          margin: 0;
+          padding: 0;
+          background: white;
+          width: 297mm;
+          height: 210mm;
+        }
         .cert-f4-landscape {
           width: 297mm !important;
           height: 210mm !important;
-          page-break-after: always;
-          margin: 0 auto;
+          margin: 0 !important;
           box-shadow: none !important;
           border: none !important;
+          page-break-after: always;
+          page-break-inside: avoid;
           -webkit-print-color-adjust: exact;
           print-color-adjust: exact;
+        }
+        .cert-f4-landscape:last-of-type {
+          page-break-after: auto !important;
         }
       </style>
     </head>
@@ -470,17 +483,30 @@ window.printAllNarasumberCerts = function() {
       <link rel="stylesheet" href="/css/style.css">
       <script src="/js/qrcode.js"><\/script>
       <style>
-        @page { size: 297mm 210mm landscape; margin: 0; }
-        body { margin: 0; padding: 0; background: white; }
+        @page {
+          size: A4 landscape;
+          margin: 0;
+        }
+        html, body {
+          margin: 0;
+          padding: 0;
+          background: white;
+          width: 297mm;
+          height: 210mm;
+        }
         .cert-f4-landscape {
           width: 297mm !important;
           height: 210mm !important;
-          page-break-after: always;
-          margin: 0 auto;
+          margin: 0 !important;
           box-shadow: none !important;
           border: none !important;
+          page-break-after: always;
+          page-break-inside: avoid;
           -webkit-print-color-adjust: exact;
           print-color-adjust: exact;
+        }
+        .cert-f4-landscape:last-of-type {
+          page-break-after: auto !important;
         }
       </style>
     </head>

@@ -1621,7 +1621,6 @@ body {
   body.print-mode-cert select,
   body.print-mode-cert label { display: none !important; }
   body.print-mode-cert #cert-section-wrapper { border: none !important; box-shadow: none !important; padding: 0 !important; }
-  @page { size: auto; margin: 0; }
   body.print-mode-cert .cert-f4-landscape {
     page-break-after: always;
     page-break-inside: avoid;
