@@ -20,7 +20,7 @@ DEFAULT_PARTICIPANTS = [
     {
         "id": 1,
         "nomor_peserta": "RKD-BAN-001",
-        "nama_lengkap": "Tata Sumitra Wirasasmita, S.Si., M.Mgt.",
+        "nama_lengkap": "Tata Sumitra Wirasasmita, S.Sgt., M.Mgt.",
         "instansi": "BAN-PDM Provinsi Jawa Barat",
         "jabatan": "Ketua/Anggota",
         "kategori": "Anggota BAN-PDM",
@@ -2313,7 +2313,7 @@ class handler(BaseHTTPRequestHandler):
 
         elif path in ("/api/template/excel", "/api/template/csv"):
             csv_content = "\uFEFFNama Lengkap,Asal Instansi / Lembaga,Jabatan,Kategori Peserta,Nomor WhatsApp / HP,Email Aktif,Upload Pas Foto Formal,No. Rekening,Bank Rekening,NPWP\n"
-            csv_content += "Tata Sumitra Wirasasmita, S.Si., M.Mgt.,BAN-PDM Provinsi Jawa Barat,Ketua/Anggota,Anggota BAN-PDM,081234567890,tata@banpdm-jabar.or.id,,1234567890,BJB,12.345.678.9-012.000\n"
+            csv_content += "Tata Sumitra Wirasasmita, S.Sgt., M.Mgt.,BAN-PDM Provinsi Jawa Barat,Ketua/Anggota,Anggota BAN-PDM,081234567890,tata@banpdm-jabar.or.id,,1234567890,BJB,12.345.678.9-012.000\n"
             csv_content += "Dr. Sandra Taufik Hidayat, M.Ag.,BAN-PDM Provinsi Jawa Barat,Sekretaris/Anggota,Anggota BAN-PDM,081234567891,sandra@banpdm-jabar.or.id,,1234567891,BJB,12.345.678.9-012.001\n"
             csv_content += "Drs. H. Ahmad Fauzi, M.M.,Dinas Pendidikan Kab. Bandung,Pengawas Sekolah,Peserta Daerah,081234567892,ahmad@bandungkab.go.id,,1234567892,BJB,12.345.678.9-012.002\n"
             body = csv_content.encode('utf-8')
@@ -2330,18 +2330,18 @@ class handler(BaseHTTPRequestHandler):
                 "cert_min_days": "2",
                 "app_title": "RAKORDA II JABAR 2026",
                 "app_subtitle": "BAN-PDM PROVINSI JAWA BARAT",
-                "event_theme": "Transformasi Akreditasi Menuju Pendidikan Bermutu dan Berkeadilan di Jawa Barat",
+                "event_theme": "Memperkuat SIGAP Jabar (Bersinergi, Gerak adaptif, Akuntable dan Profesional) guna menjaga Mutu Pendidikan di Provinsi Jawa Barat",
                 "event_dates_str": "6, 7, dan 8 Desember 2026",
                 "event_dates": "[\"2026-12-06\", \"2026-12-07\", \"2026-12-08\"]",
                 "event_location": "HARRIS Hotel & Conventions Festival Citylink, Bandung",
                 "cert_number_prefix": "821.1/BAN-PDM-JBR/RKD-II/XII/2026",
                 "cert_min_sessions": "4",
                 "signer1_title": "Ketua BAN-PDM Provinsi Jawa Barat",
-                "signer1_name": "Tata Sumitra Wirasasmita, S.Si., M.Mgt.",
-                "signer1_nip": "NIP. 19680512 199303 1 004",
-                "signer2_title": "Sekretaris BAN-PDM Provinsi Jawa Barat",
+                "signer1_name": "Tata Sumitra Wirasasmita, S.Sgt., M.Mgt.",
+                "signer1_nip": "",
+                "signer2_title": "Ketua Pelaksana RAKORDA II BAN PDM Prov. Jawa Barat 2026",
                 "signer2_name": "Dr. Sandra Taufik Hidayat, M.Ag.",
-                "signer2_nip": "NIP. 19740921 199903 2 002"
+                "signer2_nip": ""
             })
 
         elif path == "/api/participants":

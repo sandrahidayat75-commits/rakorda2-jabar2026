@@ -453,22 +453,22 @@
     <section id="tab-cards" class="tab-pane">
       <div class="section-header">
         <div class="section-title">
-          <h2>🪪 Cetak Kartu Peserta (7 × 10 cm • 9 Kartu/A4) & Sertifikat Batik (F4)</h2>
-          <p>Kartu ukuran presisi 7 × 10 cm (9 kartu per lembar A4) & Sertifikat F4 bermotif Batik tanpa garis pinggir dengan QR Identitas Peserta.</p>
+          <h2>🪪 Cetak Kartu Peserta (5,4 × 8,56 cm • 9 Kartu/A4) & Sertifikat Batik (A4)</h2>
+          <p>Kartu standar 5,4 × 8,56 cm (9 kartu per lembar A4) dengan QR besar mudah di-scan & Sertifikat A4 bermotif Batik tanpa garis pinggir.</p>
         </div>
         <div class="section-actions">
-          <button class="btn btn-gold btn-sm" onclick="document.getElementById('card-section-wrapper').scrollIntoView({behavior:'smooth'})">🪪 Kartu 7 × 10 cm (9/A4)</button>
-          <button class="btn btn-primary btn-sm" onclick="document.getElementById('cert-section-wrapper').scrollIntoView({behavior:'smooth'})">📜 Sertifikat Batik (F4)</button>
+          <button class="btn btn-gold btn-sm" onclick="document.getElementById('card-section-wrapper').scrollIntoView({behavior:'smooth'})">🪪 Kartu 5,4 × 8,56 cm (9/A4)</button>
+          <button class="btn btn-primary btn-sm" onclick="document.getElementById('cert-section-wrapper').scrollIntoView({behavior:'smooth'})">📜 Sertifikat Batik (A4)</button>
         </div>
       </div>
 
-      <!-- PART 1: KARTU TANDA PESERTA (UKURAN 7 x 10 CM • 9 KARTU PER LEMBAR A4) -->
+      <!-- PART 1: KARTU TANDA PESERTA (UKURAN 5,4 x 8,56 CM • 9 KARTU PER LEMBAR A4) -->
       <div class="card" id="card-section-wrapper">
         <div class="card-title">
-          <span>🪪 1. KARTU TANDA PESERTA (UKURAN 7 × 10 CM • 9 KARTU PER LEMBAR A4)</span>
+          <span>🪪 1. KARTU TANDA PESERTA (5,4 × 8,56 CM • 9 KARTU PER LEMBAR A4 • QR BESAR)</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-gold btn-sm" onclick="printCurrentCard()">🖨️ Cetak Kartu Ini (7 × 10 cm)</button>
-            <button class="btn btn-primary btn-sm" style="background:#15803d; color:#fff;" onclick="printBatchCards('ALL')" title="Cetak 9 kartu ukuran 7 x 10 cm per lembar A4 untuk seluruh peserta">📑 Cetak 9 Kartu / A4 (Seluruh Peserta)</button>
+            <button class="btn btn-gold btn-sm" onclick="printCurrentCard()">🖨️ Cetak Kartu Ini (5,4 × 8,56 cm)</button>
+            <button class="btn btn-primary btn-sm" style="background:#15803d; color:#fff;" onclick="printBatchCards('ALL')" title="Cetak 9 kartu ukuran 5,4 x 8,56 cm per lembar A4 untuk seluruh peserta">📑 Cetak 9 Kartu / A4 (Seluruh Peserta)</button>
           </div>
         </div>
 
@@ -477,7 +477,7 @@
           <select id="card-participant-select" class="form-select" style="max-width:360px;" onchange="onCardParticipantChange(this)">
             <option>Memuat daftar peserta...</option>
           </select>
-          <span style="font-size:0.8rem; font-weight:700; color:#475569;">Cetak per Kategori (7×10 cm • 9/A4):</span>
+          <span style="font-size:0.8rem; font-weight:700; color:#475569;">Cetak per Kategori (5,4×8,56 cm • 9/A4):</span>
           <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Anggota BAN-PDM')">BAN-PDM (11)</button>
           <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Sekretariat')">Sekretariat (16)</button>
           <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Ormit')">Ormit (19)</button>
@@ -491,13 +491,13 @@
         </div>
       </div>
 
-      <!-- PART 2: SERTIFIKAT (F4 LANDSCAPE: 21,5 cm x 33 cm - MOTIF BATIK TANPA GARIS PINGGIR) -->
+      <!-- PART 2: SERTIFIKAT (A4 LANDSCAPE: 29,7 cm x 21 cm - MOTIF BATIK TANPA GARIS PINGGIR) -->
       <div class="card" id="cert-section-wrapper" style="margin-top:24px;">
         <div class="card-title">
-          <span>📜 2. SERTIFIKAT RESMI MOTIF BATIK (F4 Landscape • Tanpa Garis Pinggir • TTD & Cap Kosong)</span>
+          <span>📜 2. SERTIFIKAT RESMI MOTIF BATIK (A4 Landscape: 29,7 × 21 cm • Tanpa Garis Pinggir • TTD & Cap Kosong)</span>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-gold btn-sm" onclick="printCurrentCertificate()">🖨️ Cetak Sertifikat Ini</button>
-            <button class="btn btn-primary btn-sm" onclick="printBatchCertificates()">📑 Cetak Seluruh Sertifikat (Yang Memenuhi Syarat)</button>
+            <button class="btn btn-gold btn-sm" onclick="printCurrentCertificate()">🖨️ Cetak Sertifikat Ini (A4)</button>
+            <button class="btn btn-primary btn-sm" onclick="printBatchCertificates()">📑 Cetak Seluruh Sertifikat A4 (Yang Memenuhi Syarat)</button>
           </div>
         </div>
 

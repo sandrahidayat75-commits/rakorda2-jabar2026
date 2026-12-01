@@ -449,9 +449,14 @@
     size = size || 180;
     darkColor = darkColor || '#000000';
     lightColor = lightColor || '#ffffff';
+    var payload = String(text || 'RAKORDA-II-2026');
+    // RS_BLOCK_TABLE supports up to Version 10 (~268 bytes at level L); trim safely if longer
+    if (payload.length > 260) {
+      payload = payload.substring(0, 257) + '...';
+    }
     try {
-      var qr = new QRCode(0, 1); // Level M
-      qr.addData(text);
+      var qr = new QRCode(0, 1); // Level L (max capacity up to 271 bytes)
+      qr.addData(payload);
       qr.make();
       var count = qr.getModuleCount();
       var ctx = canvas.getContext('2d');
@@ -477,8 +482,33 @@
       }
       return true;
     } catch (e) {
-      console.error("QR Code generation error:", e);
-      return false;
+      console.error("QR Code generation error, retrying compact payload:", e);
+      try {
+        var fallback = payload.substring(0, 120);
+        var qr2 = new QRCode(0, 1);
+        qr2.addData(fallback);
+        qr2.make();
+        var count2 = qr2.getModuleCount();
+        var ctx2 = canvas.getContext('2d');
+        canvas.width = size;
+        canvas.height = size;
+        ctx2.fillStyle = lightColor;
+        ctx2.fillRect(0, 0, size, size);
+        var tileW2 = size / count2;
+        var tileH2 = size / count2;
+        ctx2.fillStyle = darkColor;
+        for (var r2 = 0; r2 < count2; r2++) {
+          for (var c2 = 0; c2 < count2; c2++) {
+            if (qr2.isDark(r2, c2)) {
+              ctx2.fillRect(Math.round(c2 * tileW2), Math.round(r2 * tileH2), Math.ceil((c2 + 1) * tileW2) - Math.round(c2 * tileW2), Math.ceil((r2 + 1) * tileH2) - Math.round(r2 * tileH2));
+            }
+          }
+        }
+        return true;
+      } catch (e2) {
+        console.error("QR fallback failed:", e2);
+        return false;
+      }
     }
   };
 

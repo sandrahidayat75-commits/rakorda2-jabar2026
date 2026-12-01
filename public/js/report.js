@@ -370,7 +370,7 @@ window.printSessionRecap = function() {
         </tbody>
       </table>
 
-      <!-- TANDA TANGAN PENGESAHAN KETUA & SEKRETARIS -->
+      <!-- TANDA TANGAN PENGESAHAN -->
       <div class="sign-section">
         <table class="sign-table">
           <tr>
@@ -378,15 +378,13 @@ window.printSessionRecap = function() {
               Mengetahui,<br>
               <strong>Ketua BAN-PDM Provinsi Jawa Barat</strong>
               <div class="sign-space"></div>
-              <strong><u>Tata Sumitra Wirasasmita, S.Si., M.Mgt.</u></strong><br>
-              NIP. 19680512 199303 1 004
+              <strong><u>Tata Sumitra Wirasasmita, S.Sgt., M.Mgt.</u></strong>
             </td>
             <td style="width:50%;">
               Bandung, ${sessionMeta.date.split(',')[1] || 'Desember 2026'}<br>
-              <strong>Sekretaris BAN-PDM Provinsi Jawa Barat</strong>
+              <strong>Ketua Pelaksana RAKORDA II<br>BAN PDM Prov. Jawa Barat 2026</strong>
               <div class="sign-space"></div>
-              <strong><u>Dr. Sandra Taufik Hidayat, M.Ag.</u></strong><br>
-              NIP. 19740921 199903 2 002
+              <strong><u>Dr. Sandra Taufik Hidayat, M.Ag.</u></strong>
             </td>
           </tr>
         </table>
