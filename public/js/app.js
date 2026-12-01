@@ -109,6 +109,8 @@ window.switchTab = function(tabId) {
     loadParticipantsTable();
   } else if (tabId === 'tab-cards') {
     if (window.initCardCertModule) window.initCardCertModule();
+  } else if (tabId === 'tab-narasumber') {
+    if (window.initNarasumberModule) window.initNarasumberModule();
   } else if (tabId === 'tab-laporan') {
     if (window.loadAttendanceReport) window.loadAttendanceReport();
   }

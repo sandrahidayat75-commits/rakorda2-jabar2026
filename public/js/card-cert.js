@@ -345,7 +345,7 @@ function buildCertQRText(p) {
   ].join("\n");
 }
 
-function generateBatikCertSVG(uid) {
+window.generateBatikCertSVG = function(uid) {
   const patId = `batik-kawung-${uid}`;
   const gradGold = `batik-gold-${uid}`;
   const gradCream = `batik-cream-${uid}`;
@@ -546,7 +546,7 @@ function generateCertHTML(p) {
         ${metaLine ? `<div class="cert-participant-meta">${metaLine}</div>` : ''}
 
         <div class="cert-description">
-          Atas partisipasinya aktif sebagai <strong>${p.kategori || 'Peserta'}</strong> dalam kegiatan:
+          Atas partisipasinya aktif sebagai <strong>Peserta</strong> dalam kegiatan:
           <div class="cert-event-name">RAPAT KOORDINASI DAERAH II TAHUN 2026</div>
           <div class="cert-event-name" style="font-size:11pt; color:#6b1426;">BAN-PDM PROVINSI JAWA BARAT</div>
           <div class="cert-event-theme">Tema: "${certTheme}"</div>

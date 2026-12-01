@@ -1679,3 +1679,9 @@ body {
   background: #d97706;
   color: #ffffff;
 }
+
+.btn-xs {
+  padding: 4px 8px;
+  font-size: 0.76rem;
+  border-radius: 6px;
+}

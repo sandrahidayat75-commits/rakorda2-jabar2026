@@ -64,6 +64,10 @@
           <span class="icon">🪪</span>
           <span>Kartu & Sertifikat</span>
         </button>
+        <button class="nav-item admin-only" data-tab="tab-narasumber">
+          <span class="icon">🎤</span>
+          <span>Narasumber</span>
+        </button>
         <button class="nav-item" data-tab="tab-laporan">
           <span class="icon">📑</span>
           <span>Laporan</span>
@@ -512,8 +516,125 @@
         <!-- ELIGIBILITY WARNING -->
         <div id="cert-eligibility-warning" class="scan-alert-banner warning" style="margin-bottom:16px;"></div>
 
-        <!-- LIVE F4 CERTIFICATE PREVIEW -->
+        <!-- LIVE A4 CERTIFICATE PREVIEW -->
         <div class="certificate-preview-wrapper" id="single-cert-preview">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- MENU 4B: DATA NARASUMBER & SERTIFIKAT NARASUMBER (A4)          -->
+    <!-- ============================================================== -->
+    <section id="tab-narasumber" class="tab-pane">
+      <div class="section-header">
+        <div class="section-title">
+          <h2>🎤 Data Narasumber & Cetak Sertifikat Narasumber (A4)</h2>
+          <p>Masukkan data narasumber secara manual. Data tersimpan permanen di perangkat ini selama tidak dihapus.</p>
+        </div>
+        <div class="section-actions">
+          <button class="btn btn-gold btn-sm" onclick="printSingleNarasumberCert()">🖨️ Cetak Sertifikat Terpilih (A4)</button>
+          <button class="btn btn-primary btn-sm" onclick="printAllNarasumberCerts()">📑 Cetak Seluruh Sertifikat Narasumber (A4)</button>
+        </div>
+      </div>
+
+      <!-- FORM INPUT MANUAL NARASUMBER -->
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-title">
+          <span id="nrs-form-title">➕ Tambah Data Narasumber Baru (Manual)</span>
+          <span id="narasumber-total-badge" style="font-size:0.85rem; color:var(--primary-burgundy); font-weight:800;">Total: 0 Narasumber</span>
+        </div>
+
+        <form id="form-narasumber" onsubmit="handleNarasumberFormSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nama Lengkap & Gelar *</label>
+              <input type="text" id="nrs-nama" class="form-input" placeholder="Contoh: Dr. H. Bakrun Dahlan, M.M." required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Instansi / Lembaga *</label>
+              <input type="text" id="nrs-instansi" class="form-input" placeholder="Contoh: BSANP / BBPMP Provinsi Jawa Barat" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Jabatan (Opsional)</label>
+              <input type="text" id="nrs-jabatan" class="form-input" placeholder="Contoh: Perwakilan BSANP / Kepala BBPMP Prov. Jawa Barat">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Peran di Sertifikat</label>
+              <select id="nrs-peran" class="form-select">
+                <option value="Narasumber">Narasumber</option>
+                <option value="Moderator">Moderator</option>
+                <option value="Fasilitator">Fasilitator</option>
+                <option value="Pembicara Utama">Pembicara Utama</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Materi / Topik Paparan (Opsional)</label>
+              <input type="text" id="nrs-materi" class="form-input" placeholder="Contoh: Arah Kebijakan Nasional BSANP dan Persiapan Masa Peralihan Kelembagaan">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nomor Sertifikat (Kosongkan untuk Otomatis)</label>
+              <input type="text" id="nrs-no-sertifikat" class="form-input" placeholder="Otomatis: 821.1/BAN-PDM-JBR/RKD-II/NRS/XII/2026/001">
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; align-items:center; margin-top:6px;">
+            <button type="submit" id="btn-nrs-submit" class="btn btn-primary">💾 Simpan Narasumber</button>
+            <button type="button" id="btn-nrs-cancel-edit" class="btn btn-secondary" style="display:none;" onclick="cancelEditNarasumber()">Batal Edit</button>
+            <span style="font-size:0.8rem; color:#15803d; font-weight:600;">✓ Tersimpan permanen selama tidak dihapus</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- TABEL DAFTAR NARASUMBER TERSIMPAN -->
+      <div class="card" style="margin-bottom:24px;">
+        <div class="card-title">
+          <span>📋 Daftar Narasumber Tersimpan</span>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:40px; text-align:center;">NO</th>
+                <th>KODE & NO. SERTIFIKAT</th>
+                <th>NAMA LENGKAP</th>
+                <th>INSTANSI & JABATAN</th>
+                <th style="text-align:center;">PERAN</th>
+                <th>MATERI</th>
+                <th style="text-align:center; width:210px;">AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="narasumber-table-body">
+              <tr><td colspan="7" style="text-align:center; padding:24px;">Memuat data narasumber...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PRATINJAU & CETAK SERTIFIKAT NARASUMBER (A4 LANDSCAPE) -->
+      <div class="card" id="narasumber-cert-preview-card">
+        <div class="card-title">
+          <span>📜 Pratinjau Sertifikat Narasumber (A4 Landscape: 29,7 × 21 cm • Motif Batik)</span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-gold btn-sm" onclick="printSingleNarasumberCert()">🖨️ Cetak Sertifikat Ini (A4)</button>
+            <button class="btn btn-primary btn-sm" onclick="printAllNarasumberCerts()">📑 Cetak Semua Sertifikat Narasumber</button>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; align-items:center; margin-bottom:16px; flex-wrap:wrap;">
+          <label style="font-weight:700; font-size:0.85rem;">Pilih Narasumber:</label>
+          <select id="nrs-cert-select" class="form-select" style="max-width:420px;" onchange="onNarasumberSelectChange(this)">
+            <option value="">-- Belum ada data narasumber --</option>
+          </select>
+        </div>
+
+        <div class="certificate-preview-wrapper" id="single-narasumber-cert-preview">
           <!-- Populated by JS -->
         </div>
       </div>
@@ -1197,6 +1318,7 @@
   <script src="/js/app.js"></script>
   <script src="/js/scanner.js"></script>
   <script src="/js/card-cert.js"></script>
+  <script src="/js/narasumber.js"></script>
   <script src="/js/whatsapp.js"></script>
   <script src="/js/report.js"></script>
 </body>
