@@ -84,10 +84,10 @@ function renderSinglePortraitCard(p) {
   const container = document.getElementById('single-card-preview');
   if (!container) return;
 
-  container.innerHTML = generatePortraitCardHTML(p);
+  container.innerHTML = generatePortraitCardHTML(p, '10x14');
   const canvas = container.querySelector('.card-portrait-qr-canvas');
   if (canvas && window.drawQRCode) {
-    window.drawQRCode(p.qr_code, canvas, 140, '#520c1c', '#ffffff');
+    window.drawQRCode(p.qr_code, canvas, 160, '#520c1c', '#ffffff');
   }
 }
 
@@ -104,16 +104,20 @@ function getParticipantInitials(name) {
   return "RKD";
 }
 
-function generatePortraitCardHTML(p) {
+function generatePortraitCardHTML(p, cardSize = '10x14') {
   const hasPhoto = !!(p.foto_url && String(p.foto_url).trim().length > 5);
-  const cardClass = hasPhoto ? 'id-card-cr80-portrait has-photo' : 'id-card-cr80-portrait no-photo';
+  const is10x14 = cardSize === '10x14';
+  const baseClass = is10x14 ? 'id-card-10x14' : 'id-card-cr80-portrait';
+  const cardClass = hasPhoto ? `${baseClass} has-photo` : `${baseClass} no-photo`;
 
   const photoHtml = hasPhoto ? `
     <!-- PARTICIPANT PHOTO CONTAINER (HANYA MUNCUL JIKA MELAMPIRKAN FOTO) -->
     <div class="card-portrait-photo-container">
-      <img src="${p.foto_url}" class="card-portrait-photo" alt="${p.nama_lengkap}" onerror="this.parentElement.style.display='none'; const c = this.closest('.id-card-cr80-portrait'); if(c){ c.classList.remove('has-photo'); c.classList.add('no-photo'); }">
+      <img src="${p.foto_url}" class="card-portrait-photo" alt="${p.nama_lengkap}" onerror="this.parentElement.style.display='none'; const c = this.closest('.${baseClass}'); if(c){ c.classList.remove('has-photo'); c.classList.add('no-photo'); }">
     </div>
   ` : '';
+
+  const qrCanvasSize = is10x14 ? 160 : 140;
 
   return `
     <div class="${cardClass}" id="card-${p.id}">
@@ -140,7 +144,7 @@ function generatePortraitCardHTML(p) {
 
       <!-- QR CODE SECTION (LEGA & TIDAK PERNAH TERPOTONG) -->
       <div class="card-portrait-qr-section">
-        <canvas class="card-portrait-qr-canvas" width="140" height="140"></canvas>
+        <canvas class="card-portrait-qr-canvas" width="${qrCanvasSize}" height="${qrCanvasSize}"></canvas>
         <div class="card-portrait-nomor">${p.nomor_peserta}</div>
       </div>
 
@@ -158,8 +162,8 @@ window.printCurrentCard = function() {
   document.body.className = '';
 };
 
-// Batch Print Portrait Cards (CR80: 54 x 85.6 mm) - EXACT 9 CARDS PER A4 SHEET (3x3 Grid)
-window.printBatchCards = function(category) {
+// Batch Print Portrait Cards (Supports 10 x 14 cm on A4, and 9 cards per A4 sheet)
+window.printBatchCards = function(category, cardSize = '10x14') {
   const list = category && category !== 'ALL' 
     ? allParticipants.filter(p => p.kategori === category)
     : allParticipants;
@@ -169,8 +173,12 @@ window.printBatchCards = function(category) {
     return;
   }
 
-  // Chunk participants into groups of 9 (for exact 9 cards per A4 page)
-  const pageSize = 9;
+  const is10x14 = cardSize === '10x14';
+  // Jika 10x14 cm: muat tepat 4 kartu per lembar A4 (2x2 grid: 200mm x 280mm di A4 210mm x 297mm)
+  // Jika 9 kartu: muat tepat 9 kartu per lembar A4 (3x3 grid: 56mm x 89mm)
+  const pageSize = is10x14 ? 4 : 9;
+  const sheetClass = is10x14 ? 'a4-sheet-10x14' : 'a4-sheet-9cards';
+
   const pages = [];
   for (let i = 0; i < list.length; i += pageSize) {
     pages.push(list.slice(i, i + pageSize));
@@ -180,18 +188,22 @@ window.printBatchCards = function(category) {
   let pagesHtml = '';
 
   pages.forEach((pageList, pageIdx) => {
-    pagesHtml += `<div class="a4-sheet-9cards" id="a4-page-${pageIdx + 1}">`;
+    pagesHtml += `<div class="${sheetClass}" id="a4-page-${pageIdx + 1}">`;
     pageList.forEach(p => {
-      pagesHtml += generatePortraitCardHTML(p);
+      pagesHtml += generatePortraitCardHTML(p, cardSize);
     });
     pagesHtml += `</div>`;
   });
+
+  const titleText = is10x14
+    ? "Cetak Kartu Peserta Ukuran 10 x 14 cm (Kertas A4) - RAKORDA II JABAR 2026"
+    : "Cetak Kartu Peserta (9 Kartu per Lembar A4) - RAKORDA II JABAR 2026";
 
   printWindow.document.write(`
     <!DOCTYPE html>
     <html>
     <head>
-      <title>Cetak Kartu Peserta (9 Kartu per Lembar A4) - RAKORDA II JABAR 2026</title>
+      <title>${titleText}</title>
       <link rel="stylesheet" href="/css/style.css">
       <script src="/js/qrcode.js"><\/script>
       <style>
@@ -207,27 +219,54 @@ window.printBatchCards = function(category) {
         body {
           background: #e2e8f0;
           margin: 0;
-          padding: 10mm 0;
+          padding: 6mm 0;
         }
-        .a4-sheet-9cards {
+        /* A4 SHEET 10x14 CM (2x2 GRID = 4 KARTU PER LEMBAR A4) */
+        .a4-sheet-10x14 {
           width: 210mm;
           height: 297mm;
           margin: 0 auto 10mm auto;
           background: white;
-          padding: 12mm 12mm;
+          padding: 8.5mm 5mm;
           display: grid;
-          grid-template-columns: repeat(3, 54mm);
-          grid-template-rows: repeat(3, 85.6mm);
-          gap: 6mm 12mm;
+          grid-template-columns: repeat(2, 100mm);
+          grid-template-rows: repeat(2, 140mm);
+          gap: 0;
           justify-content: center;
           align-content: center;
           box-shadow: 0 4px 15px rgba(0,0,0,0.15);
           page-break-after: always;
           page-break-inside: avoid;
         }
-        .id-card-cr80-portrait {
-          width: 54mm !important;
-          height: 85.6mm !important;
+        .a4-sheet-10x14 .id-card-10x14 {
+          width: 100mm !important;
+          height: 140mm !important;
+          margin: 0 !important;
+          box-shadow: none !important;
+          border: 1px dashed #d4af37 !important;
+          outline: 0.5px dashed rgba(107, 20, 38, 0.4);
+          page-break-inside: avoid;
+        }
+        /* A4 SHEET 9 KARTU PER LEMBAR A4 (3x3 GRID) */
+        .a4-sheet-9cards {
+          width: 210mm;
+          height: 297mm;
+          margin: 0 auto 10mm auto;
+          background: white;
+          padding: 8mm 6mm;
+          display: grid;
+          grid-template-columns: repeat(3, 56mm);
+          grid-template-rows: repeat(3, 89mm);
+          gap: 3mm 8mm;
+          justify-content: center;
+          align-content: center;
+          box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+          page-break-after: always;
+          page-break-inside: avoid;
+        }
+        .a4-sheet-9cards .id-card-cr80-portrait {
+          width: 56mm !important;
+          height: 89mm !important;
           margin: 0 !important;
           box-shadow: none !important;
           border: 1px dashed #d4af37 !important;
@@ -240,7 +279,7 @@ window.printBatchCards = function(category) {
             padding: 0 !important;
             margin: 0 !important;
           }
-          .a4-sheet-9cards {
+          .a4-sheet-10x14, .a4-sheet-9cards {
             margin: 0 !important;
             box-shadow: none !important;
             page-break-after: always !important;
@@ -248,7 +287,7 @@ window.printBatchCards = function(category) {
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
           }
-          .id-card-cr80-portrait {
+          .id-card-10x14, .id-card-cr80-portrait {
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
           }
@@ -260,12 +299,14 @@ window.printBatchCards = function(category) {
       <script>
         window.onload = function() {
           const cards = ${JSON.stringify(list)};
+          const is10x14 = ${is10x14};
+          const qrSize = is10x14 ? 160 : 140;
           cards.forEach(p => {
             const cardEls = document.querySelectorAll('#card-' + p.id);
             cardEls.forEach(cardEl => {
               const canvas = cardEl.querySelector('.card-portrait-qr-canvas');
               if (canvas && window.drawQRCode) {
-                window.drawQRCode(p.qr_code, canvas, 140, '#520c1c', '#ffffff');
+                window.drawQRCode(p.qr_code, canvas, qrSize, '#520c1c', '#ffffff');
               }
             });
           });

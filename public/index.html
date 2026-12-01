@@ -462,26 +462,28 @@
         </div>
       </div>
 
-      <!-- PART 1: KARTU PESERTA PORTRAIT (5,4 cm x 8,56 cm) -->
+      <!-- PART 1: KARTU TANDA PESERTA (UKURAN 10 x 14 CM & 9 KARTU PER LEMBAR A4) -->
       <div class="card" id="card-section-wrapper">
         <div class="card-title">
-          <span>1. KARTU TANDA PESERTA PORTRAIT (5,4 cm x 8,56 cm) • 9 KARTU PER LEMBAR A4</span>
-          <div style="display:flex; gap:8px;">
+          <span>🪪 1. KARTU TANDA PESERTA RAKORDA II 2026 (KERTAS A4)</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-gold btn-sm" onclick="printCurrentCard()">🖨️ Cetak Kartu Ini</button>
-            <button class="btn btn-primary btn-sm" onclick="printBatchCards('ALL')">📑 Cetak 9 Kartu per Lembar A4 (Seluruh Peserta)</button>
+            <button class="btn btn-primary btn-sm" style="background:#15803d; color:#fff;" onclick="printBatchCards('ALL', '10x14')" title="Cetak ukuran 10 x 14 cm presisi kertas A4 (4 kartu per lembar)">📑 Cetak Ukuran 10 x 14 cm (Kertas A4)</button>
+            <button class="btn btn-secondary btn-sm" onclick="printBatchCards('ALL', '9cards')" title="Cetak muat 9 kartu per lembar kertas A4 (Grid 3x3)">📑 Cetak 9 Kartu per Lembar A4 (Grid 3x3)</button>
           </div>
         </div>
 
         <div style="display:flex; gap:12px; align-items:center; margin-bottom:16px; flex-wrap:wrap;">
           <label style="font-weight:700; font-size:0.85rem;">Pilih Peserta:</label>
-          <select id="card-participant-select" class="form-select" style="max-width:380px;" onchange="onCardParticipantChange(this)">
+          <select id="card-participant-select" class="form-select" style="max-width:360px;" onchange="onCardParticipantChange(this)">
             <option>Memuat daftar peserta...</option>
           </select>
-          <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Anggota BAN-PDM')">Cetak BAN-PDM (11)</button>
-          <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Sekretariat')">Cetak Sekretariat (16)</button>
-          <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Ormit')">Cetak Ormit (19)</button>
-          <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Dinas Pendidikan')">Cetak Disdik (66)</button>
-          <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Kemenag')">Cetak Kemenag (71)</button>
+          <span style="font-size:0.8rem; font-weight:700; color:#475569;">Cetak Kategori (10x14 cm):</span>
+          <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Anggota BAN-PDM', '10x14')">BAN-PDM (11)</button>
+          <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Sekretariat', '10x14')">Sekretariat (16)</button>
+          <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Ormit', '10x14')">Ormit (19)</button>
+          <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Dinas Pendidikan', '10x14')">Disdik (66)</button>
+          <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Kemenag', '10x14')">Kemenag (71)</button>
         </div>
 
         <!-- LIVE PORTRAIT CARD PREVIEW -->
