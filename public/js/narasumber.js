@@ -417,24 +417,32 @@ window.printSingleNarasumberCert = function(id) {
           margin: 0;
         }
         html, body {
-          margin: 0;
-          padding: 0;
-          background: white;
-          width: 297mm;
-          height: 210mm;
+          display: block !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          background: white !important;
+          width: 297mm !important;
+          height: auto !important;
+          min-height: auto !important;
         }
         .cert-f4-landscape {
+          flex-shrink: 0 !important;
           width: 297mm !important;
           height: 210mm !important;
+          min-height: 210mm !important;
+          max-height: 210mm !important;
           margin: 0 !important;
           box-shadow: none !important;
           border: none !important;
+          break-after: page;
           page-break-after: always;
+          break-inside: avoid;
           page-break-inside: avoid;
           -webkit-print-color-adjust: exact;
           print-color-adjust: exact;
         }
         .cert-f4-landscape:last-of-type {
+          break-after: auto !important;
           page-break-after: auto !important;
         }
       </style>
@@ -488,24 +496,32 @@ window.printAllNarasumberCerts = function() {
           margin: 0;
         }
         html, body {
-          margin: 0;
-          padding: 0;
-          background: white;
-          width: 297mm;
-          height: 210mm;
+          display: block !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          background: white !important;
+          width: 297mm !important;
+          height: auto !important;
+          min-height: auto !important;
         }
         .cert-f4-landscape {
+          flex-shrink: 0 !important;
           width: 297mm !important;
           height: 210mm !important;
+          min-height: 210mm !important;
+          max-height: 210mm !important;
           margin: 0 !important;
           box-shadow: none !important;
           border: none !important;
+          break-after: page;
           page-break-after: always;
+          break-inside: avoid;
           page-break-inside: avoid;
           -webkit-print-color-adjust: exact;
           print-color-adjust: exact;
         }
         .cert-f4-landscape:last-of-type {
+          break-after: auto !important;
           page-break-after: auto !important;
         }
       </style>
