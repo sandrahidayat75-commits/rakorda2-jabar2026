@@ -333,12 +333,25 @@ window.printBatchCards = function(category) {
 // A4 CERTIFICATE FUNCTIONS (29.7 cm x 21 cm Landscape)
 // TANPA GARIS PINGGIR + MOTIF BATIK + TTD & CAP KOSONG + QR IDENTITAS PESERTA
 // -------------------------------------------------------------
+function getCertRole(p) {
+  const nama = String(p.nama_lengkap || '').toLowerCase();
+  if (nama.includes('sandra taufik hidayat')) {
+    return 'Ketua Pelaksana';
+  }
+  const kat = String(p.kategori || '').toLowerCase();
+  if (kat.includes('anggota ban') || kat.includes('ban-pdm') || kat.includes('sekretariat') || kat.includes('panitia')) {
+    return 'Panitia';
+  }
+  return 'Peserta';
+}
+
 function buildCertQRText(p) {
+  const role = getCertRole(p);
   const nama = String(p.nama_lengkap || '-').substring(0, 48);
   const instansi = String(p.instansi || '-').substring(0, 44);
-  const kat = String(p.kategori || 'Peserta').substring(0, 24);
+  const kat = String(p.kategori || role).substring(0, 24);
   return [
-    "PESERTA RAKORDA II JABAR 2026",
+    `${role.toUpperCase()} RAKORDA II JABAR 2026`,
     `QR: ${p.qr_code || p.nomor_peserta}`,
     `No: ${p.nomor_peserta || '-'}`,
     `Nama: ${nama}`,
@@ -513,6 +526,7 @@ function generateCertHTML(p) {
   const signer2Name = currentSettings.signer2_name || "Dr. Sandra Taufik Hidayat, M.Ag.";
 
   const metaLine = [p.jabatan, p.instansi].filter(Boolean).join(' • ');
+  const certRole = getCertRole(p);
 
   return `
     <div class="cert-f4-landscape" id="cert-${p.id}">
@@ -535,7 +549,7 @@ function generateCertHTML(p) {
         ${metaLine ? `<div class="cert-participant-meta">${metaLine}</div>` : ''}
 
         <div class="cert-description">
-          Atas partisipasinya aktif sebagai <strong>Peserta</strong> dalam kegiatan:
+          Atas partisipasinya aktif sebagai <strong>${certRole}</strong> dalam kegiatan:
           <div class="cert-event-name">RAPAT KOORDINASI DAERAH II TAHUN 2026</div>
           <div class="cert-event-name" style="font-size:11pt; color:#6b1426;">BAN-PDM PROVINSI JAWA BARAT</div>
           <div class="cert-event-theme">Tema: "${certTheme}"</div>
@@ -545,7 +559,7 @@ function generateCertHTML(p) {
         </div>
       </div>
 
-      <!-- FOOTER / TANDA TANGAN & CAP KOSONG (TANPA NIP) + QR IDENTITAS PESERTA -->
+      <!-- FOOTER / TANDA TANGAN & CAP KOSONG (TANPA NIP) + QR IDENTITAS -->
       <div class="cert-footer">
         <div class="cert-sig-block">
           <div class="cert-sig-title">${signer2Title}</div>
@@ -558,7 +572,7 @@ function generateCertHTML(p) {
             <canvas class="cert-qr-canvas" width="220" height="220"></canvas>
           </div>
           <div class="cert-verify-code">${p.nomor_peserta}</div>
-          <div class="cert-verify-label">PESERTA RAKORDA II JABAR 2026</div>
+          <div class="cert-verify-label">${certRole.toUpperCase()} RAKORDA II JABAR 2026</div>
         </div>
 
         <div class="cert-sig-block">
