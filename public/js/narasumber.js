@@ -326,7 +326,7 @@ function generateNarasumberCertHTML(n) {
       <!-- HEADER -->
       <div class="cert-header">
         <div class="cert-logos-line" style="justify-content:center;">
-          <img src="/assets/logo-rakorda-official.png?v=2" alt="RAKORDA II 2026" class="cert-logo-official" style="height:21mm;">
+          <img src="/assets/logo-rakorda-official.png?v=3" alt="RAKORDA II 2026" class="cert-logo-official">
         </div>
         <div class="cert-title-main">SERTIFIKAT</div>
         <div class="cert-number">Nomor : ${certNumber}</div>
