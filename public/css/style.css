@@ -1072,15 +1072,16 @@ body {
 }
 
 /* ===================================================================
-   KARTU TANDA PESERTA UKURAN 10 x 14 CM (NAME TAG PLASTIK B4)
+   KARTU TANDA PESERTA UKURAN 7 x 10 CM (9 KARTU PER LEMBAR A4)
+   A4 = 210mm x 297mm -> 3 kolom x 70mm = 210mm, 3 baris x 99mm = 297mm
    =================================================================== */
-.id-card-10x14 {
-  width: 100mm;
-  height: 140mm;
-  min-height: 140mm;
-  max-height: 140mm;
-  border-radius: 3.5mm;
-  border: 1.5px solid var(--accent-gold);
+.id-card-7x10 {
+  width: 70mm;
+  height: 100mm;
+  min-height: 99mm;
+  max-height: 100mm;
+  border-radius: 2.5mm;
+  border: 1.2px solid var(--accent-gold);
   box-shadow: 0 4px 14px rgba(74, 13, 26, 0.16);
   position: relative;
   overflow: hidden;
@@ -1088,7 +1089,6 @@ body {
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: 4.5mm 5mm 3.5mm;
   color: #1e293b;
   box-sizing: border-box;
   background: radial-gradient(circle at 50% 12%, #ffffff 0%, #fffdfa 55%, #f9f2e8 100%);
@@ -1096,129 +1096,261 @@ body {
   page-break-inside: avoid;
 }
 
-.id-card-10x14 .card-lanyard-slot {
-  width: 14mm;
-  height: 2.5mm;
-  border-radius: 1.2mm;
+.id-card-7x10 .card-lanyard-slot {
+  width: 11mm;
+  height: 2mm;
+  border-radius: 1mm;
   background: #e2e8f0;
   border: 0.5px solid #cbd5e1;
-  margin: 0 auto 1.5mm;
+  margin: 0 auto;
 }
 
-.id-card-10x14 .card-top-official-logo {
-  width: 68mm;
-  max-height: 19mm;
+.id-card-7x10 .card-top-official-logo {
   object-fit: contain;
   filter: drop-shadow(0 1px 2px rgba(0,0,0,0.12));
 }
 
-.id-card-10x14 .card-ban-text-line {
-  font-size: 6.5pt;
+.id-card-7x10 .card-ban-text-line {
   font-weight: 800;
   color: var(--primary-burgundy);
-  letter-spacing: 0.8px;
+  letter-spacing: 0.7px;
   text-transform: uppercase;
-  margin-top: 0.8mm;
 }
 
-.id-card-10x14 .card-gold-divider {
+.id-card-7x10 .card-gold-divider {
   width: 82%;
-  height: 1.2px;
+  height: 1px;
   background: var(--gold-gradient);
-  margin: 1.2mm auto 1.8mm;
 }
 
-.id-card-10x14.has-photo .card-portrait-photo-container {
-  width: 22mm;
-  height: 28mm;
-  min-height: 28mm;
-  border-radius: 2mm;
-  overflow: hidden;
-  border: 1.5px solid var(--accent-gold);
-  box-shadow: 0 1.5px 4px rgba(74, 13, 26, 0.2);
-  margin: 0.5mm auto 1mm;
-  background: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.id-card-10x14.has-photo .card-portrait-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.id-card-10x14.no-photo .card-portrait-photo-container {
-  display: none !important;
-}
-
-.id-card-10x14 .card-portrait-body {
+.id-card-7x10 .card-portrait-body {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: 1mm 0;
 }
 
-.id-card-10x14 .card-portrait-category {
+.id-card-7x10 .card-portrait-qr-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.id-card-7x10 .card-portrait-footer-strip {
+  width: 100%;
+  height: 2.2mm;
+  background: var(--burgundy-gradient);
+  border-top: 0.8px solid var(--accent-gold);
+  border-radius: 0 0 2mm 2mm;
+  margin-top: 0.8mm;
+}
+
+/* KASUS 1 (7x10 cm): BAGI YANG MELAMPIRKAN FOTO (FOTO NAMPAK & QR ANTI TERPOTONG) */
+.id-card-7x10.has-photo {
+  padding: 2.5mm 3.5mm 2.2mm;
+}
+
+.id-card-7x10.has-photo .card-lanyard-slot {
+  margin-bottom: 0.8mm;
+}
+
+.id-card-7x10.has-photo .card-top-official-logo {
+  width: 44mm;
+  max-height: 11mm;
+}
+
+.id-card-7x10.has-photo .card-ban-text-line {
+  font-size: 4.2pt;
+  margin-top: 0.3mm;
+}
+
+.id-card-7x10.has-photo .card-gold-divider {
+  margin: 0.7mm auto 0.9mm;
+}
+
+.id-card-7x10.has-photo .card-portrait-photo-container {
+  width: 17mm;
+  height: 21mm;
+  min-height: 21mm;
+  border-radius: 1.6mm;
+  overflow: hidden;
+  border: 1.2px solid var(--accent-gold);
+  box-shadow: 0 1.5px 4px rgba(74, 13, 26, 0.2);
+  margin: 0.4mm auto 0.8mm;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.id-card-7x10.has-photo .card-portrait-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.id-card-7x10.has-photo .card-portrait-body {
+  padding: 0.4mm 0;
+}
+
+.id-card-7x10.has-photo .card-portrait-category {
   display: inline-block;
-  padding: 0.8mm 4.5mm;
+  padding: 0.5mm 3mm;
+  border-radius: 1mm;
+  font-size: 5.4pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--burgundy-gradient);
+  color: #ffffff;
+  border: 0.7px solid var(--accent-gold);
+  margin-bottom: 0.7mm;
+}
+
+.id-card-7x10.has-photo .card-portrait-name {
+  font-size: 7.8pt;
+  font-weight: 900;
+  color: #4A0D1A;
+  line-height: 1.15;
+  margin-bottom: 0.5mm;
+  text-transform: uppercase;
+  word-break: break-word;
+  max-height: 7.5mm;
+  overflow: hidden;
+  max-width: 96%;
+}
+
+.id-card-7x10.has-photo .card-portrait-jabatan {
+  font-size: 5.8pt;
+  font-weight: 700;
+  color: #1E293B;
+  line-height: 1.15;
+  margin-bottom: 0.4mm;
+  max-height: 4.5mm;
+  overflow: hidden;
+  text-transform: capitalize;
+}
+
+.id-card-7x10.has-photo .card-portrait-instansi {
+  font-size: 5.3pt;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.15;
+  max-height: 4.2mm;
+  overflow: hidden;
+  max-width: 94%;
+}
+
+.id-card-7x10.has-photo .card-portrait-qr-section {
+  margin-top: 0.6mm;
+  margin-bottom: 0.4mm;
+}
+
+.id-card-7x10.has-photo .card-portrait-qr-canvas {
+  width: 20mm !important;
+  height: 20mm !important;
+  background: #ffffff;
+  padding: 0.8mm;
+  border: 1px solid var(--accent-gold);
+  border-radius: 1.5mm;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.id-card-7x10.has-photo .card-portrait-nomor {
+  font-size: 5.4pt;
+  font-weight: 900;
+  color: #4A0D1A;
+  letter-spacing: 0.6px;
+  margin-top: 0.5mm;
+  font-family: monospace;
+}
+
+/* KASUS 2 (7x10 cm): BAGI YANG TIDAK MELAMPIRKAN FOTO (AREA FOTO HILANG TOTAL) */
+.id-card-7x10.no-photo {
+  padding: 3.5mm 4mm 2.8mm;
+}
+
+.id-card-7x10.no-photo .card-lanyard-slot {
+  margin-bottom: 1.5mm;
+}
+
+.id-card-7x10.no-photo .card-top-official-logo {
+  width: 52mm;
+  max-height: 15mm;
+}
+
+.id-card-7x10.no-photo .card-ban-text-line {
+  font-size: 5pt;
+  margin-top: 0.6mm;
+}
+
+.id-card-7x10.no-photo .card-gold-divider {
+  margin: 1.2mm auto 1.6mm;
+}
+
+.id-card-7x10.no-photo .card-portrait-photo-container {
+  display: none !important;
+}
+
+.id-card-7x10.no-photo .card-portrait-body {
+  padding: 1.5mm 0;
+}
+
+.id-card-7x10.no-photo .card-portrait-category {
+  display: inline-block;
+  padding: 0.9mm 4mm;
   border-radius: 1.2mm;
-  font-size: 7.5pt;
+  font-size: 6.5pt;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.6px;
   background: var(--burgundy-gradient);
   color: #ffffff;
-  border: 1px solid var(--accent-gold);
-  margin-bottom: 1.2mm;
+  border: 0.9px solid var(--accent-gold);
+  margin-bottom: 1.8mm;
   box-shadow: 0 1px 3px rgba(0,0,0,0.15);
 }
 
-.id-card-10x14 .card-portrait-name {
-  font-size: 11pt;
+.id-card-7x10.no-photo .card-portrait-name {
+  font-size: 9.5pt;
   font-weight: 900;
   color: #4A0D1A;
-  line-height: 1.2;
-  margin-bottom: 1mm;
+  line-height: 1.22;
+  margin-bottom: 1.4mm;
   text-transform: uppercase;
   word-break: break-word;
-  max-width: 95%;
+  max-width: 96%;
 }
 
-.id-card-10x14 .card-portrait-jabatan {
-  font-size: 8pt;
+.id-card-7x10.no-photo .card-portrait-jabatan {
+  font-size: 7pt;
   font-weight: 800;
   color: #1E293B;
   line-height: 1.2;
-  margin-bottom: 0.8mm;
+  margin-bottom: 0.9mm;
   text-transform: capitalize;
 }
 
-.id-card-10x14 .card-portrait-instansi {
-  font-size: 7.5pt;
+.id-card-7x10.no-photo .card-portrait-instansi {
+  font-size: 6.4pt;
   font-weight: 600;
   color: #475569;
   line-height: 1.2;
-  max-width: 90%;
+  max-width: 92%;
 }
 
-.id-card-10x14 .card-portrait-qr-section {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 1.5mm;
-  margin-bottom: 1mm;
+.id-card-7x10.no-photo .card-portrait-qr-section {
+  margin-top: 1.2mm;
+  margin-bottom: 0.8mm;
 }
 
-.id-card-10x14 .card-portrait-qr-canvas {
-  width: 28mm !important;
-  height: 28mm !important;
+.id-card-7x10.no-photo .card-portrait-qr-canvas {
+  width: 26mm !important;
+  height: 26mm !important;
   background: #ffffff;
   padding: 1mm;
   border: 1.2px solid var(--accent-gold);
@@ -1226,8 +1358,8 @@ body {
   box-shadow: 0 1.5px 5px rgba(0,0,0,0.1);
 }
 
-.id-card-10x14 .card-portrait-nomor {
-  font-size: 7pt;
+.id-card-7x10.no-photo .card-portrait-nomor {
+  font-size: 6.2pt;
   font-weight: 900;
   color: #4A0D1A;
   letter-spacing: 0.8px;
@@ -1235,17 +1367,8 @@ body {
   font-family: monospace;
 }
 
-.id-card-10x14 .card-portrait-footer-strip {
-  width: 100%;
-  height: 2.5mm;
-  background: var(--burgundy-gradient);
-  border-top: 0.8px solid var(--accent-gold);
-  border-radius: 0 0 2.5mm 2.5mm;
-  margin-top: 1mm;
-}
-
 /* ===================================================================
-   F4 CERTIFICATE STYLING (330 mm x 215 mm)
+   F4 CERTIFICATE STYLING (330 mm x 215 mm) - TANPA GARIS PINGGIR + MOTIF BATIK
    =================================================================== */
 .certificate-preview-wrapper {
   overflow-x: auto;
@@ -1257,10 +1380,12 @@ body {
 .cert-f4-landscape {
   width: 330mm;
   height: 215mm;
-  background: #fffdfa;
+  background: #fffdf7;
   position: relative;
-  padding: 14mm 16mm;
+  overflow: hidden;
+  padding: 15mm 24mm 14mm;
   box-shadow: 0 12px 36px rgba(0,0,0,0.15);
+  border: none !important;
   font-family: 'Cinzel', 'Trajan Pro', 'Georgia', 'Times New Roman', serif;
   color: #1e293b;
   display: flex;
@@ -1269,31 +1394,15 @@ body {
   box-sizing: border-box;
 }
 
-.cert-outer-border {
+/* Motif Batik Full SVG Background & Corner Ornaments (Tanpa Garis Pinggir) */
+.cert-batik-bg-layer {
   position: absolute;
-  top: 6mm; left: 6mm; right: 6mm; bottom: 6mm;
-  border: 3.5mm solid var(--primary-burgundy);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
+  z-index: 1;
 }
-
-.cert-inner-border {
-  position: absolute;
-  top: 10.5mm; left: 10.5mm; right: 10.5mm; bottom: 10.5mm;
-  border: 1mm solid var(--accent-gold);
-  pointer-events: none;
-}
-
-.cert-corner-ornament {
-  position: absolute;
-  width: 16mm;
-  height: 16mm;
-  border: 2px solid var(--accent-gold);
-  pointer-events: none;
-}
-.cert-corner-ornament.tl { top: 12mm; left: 12mm; border-right: none; border-bottom: none; }
-.cert-corner-ornament.tr { top: 12mm; right: 12mm; border-left: none; border-bottom: none; }
-.cert-corner-ornament.bl { bottom: 12mm; left: 12mm; border-right: none; border-top: none; }
-.cert-corner-ornament.br { bottom: 12mm; right: 12mm; border-left: none; border-top: none; }
 
 .cert-header { text-align: center; position: relative; z-index: 5; }
 
@@ -1305,50 +1414,58 @@ body {
   margin-bottom: 2mm;
 }
 
-.cert-logo-official { height: 18mm; object-fit: contain; }
+.cert-logo-official { height: 22mm; object-fit: contain; }
 
 .cert-title-main {
-  font-size: 26pt;
+  font-size: 28pt;
   font-weight: 900;
   color: var(--primary-burgundy);
-  letter-spacing: 5px;
-  margin-bottom: 1mm;
+  letter-spacing: 6px;
+  margin-bottom: 1.5mm;
 }
 
 .cert-number {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 9.5pt;
+  font-size: 9.8pt;
   color: #64748b;
   letter-spacing: 1.5px;
   font-weight: 600;
 }
 
 .cert-body { text-align: center; position: relative; z-index: 5; margin: 1mm 0; }
-.cert-given-to { font-size: 11pt; font-style: italic; color: #475569; margin-bottom: 2.5mm; }
+.cert-given-to { font-size: 11.5pt; font-style: italic; color: #475569; margin-bottom: 2.5mm; }
 
 .cert-participant-name {
-  font-size: 22pt;
+  font-size: 23pt;
   font-weight: 800;
   color: var(--primary-burgundy);
   text-decoration: underline;
   text-decoration-color: var(--accent-gold);
   text-underline-offset: 3mm;
-  margin-bottom: 3.5mm;
-  letter-spacing: 1px;
+  margin-bottom: 2.5mm;
+  letter-spacing: 0.8px;
+}
+
+.cert-participant-meta {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 3mm;
 }
 
 .cert-description {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 10pt;
+  font-size: 10.2pt;
   line-height: 1.55;
-  max-width: 240mm;
+  max-width: 245mm;
   margin: 0 auto;
   color: #334155;
 }
 
-.cert-event-name { font-weight: 800; color: var(--primary-burgundy); font-size: 11.5pt; }
-.cert-event-theme { font-style: italic; color: #64748b; font-size: 9.2pt; margin-top: 1mm; }
-.cert-event-meta { font-weight: 700; color: #1e293b; margin-top: 1.2mm; font-size: 9.2pt; }
+.cert-event-name { font-weight: 800; color: var(--primary-burgundy); font-size: 12pt; margin-top: 1mm; }
+.cert-event-theme { font-style: italic; color: #64748b; font-size: 9.4pt; margin-top: 1.2mm; }
+.cert-event-meta { font-weight: 700; color: #1e293b; margin-top: 1.4mm; font-size: 9.4pt; }
 
 .cert-footer {
   display: flex;
@@ -1356,24 +1473,33 @@ body {
   align-items: flex-end;
   position: relative;
   z-index: 5;
-  padding: 0 10mm;
+  padding: 0 12mm;
 }
 
 .cert-sig-block {
   text-align: center;
-  width: 70mm;
+  width: 80mm;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-.cert-sig-title { font-size: 8.8pt; font-weight: 700; color: #1e293b; line-height: 1.3; }
-.cert-sig-space { height: 16mm; position: relative; display: flex; align-items: center; justify-content: center; }
-.cert-sig-name { font-size: 9.5pt; font-weight: 800; color: var(--primary-burgundy); text-decoration: underline; }
-.cert-sig-nip { font-size: 7.8pt; color: #64748b; }
+.cert-sig-title { font-size: 9pt; font-weight: 700; color: #1e293b; line-height: 1.35; }
+.cert-sig-space { height: 24mm; position: relative; display: flex; align-items: center; justify-content: center; }
+.cert-sig-name { font-size: 9.8pt; font-weight: 800; color: var(--primary-burgundy); text-decoration: underline; }
+.cert-sig-nip { font-size: 8pt; color: #64748b; margin-top: 0.5mm; }
 
 .cert-security-seal { display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.cert-qr-verify { width: 17mm; height: 17mm; border: 1px solid var(--accent-gold); background: white; padding: 1mm; }
-.cert-qr-verify canvas { width: 100% !important; height: 100% !important; }
-.cert-verify-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 5pt; font-weight: 700; color: #64748b; margin-top: 1mm; }
+.cert-qr-verify {
+  width: 22mm;
+  height: 22mm;
+  border: 1px solid rgba(212, 175, 55, 0.75);
+  border-radius: 1.8mm;
+  background: white;
+  padding: 1mm;
+  box-shadow: 0 2px 6px rgba(74, 13, 26, 0.08);
+}
+.cert-qr-verify canvas { width: 100% !important; height: 100% !important; display: block; }
+.cert-verify-code { font-family: monospace; font-size: 6.2pt; font-weight: 800; color: var(--primary-burgundy); margin-top: 1mm; letter-spacing: 0.4px; }
+.cert-verify-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 5.2pt; font-weight: 700; color: #64748b; margin-top: 0.4mm; }
 
 /* MODALS */
 .modal-backdrop {
@@ -1462,8 +1588,14 @@ body {
 
   .tab-pane { display: none !important; }
 
-  /* PORTRAIT CARDS PRINT */
+  /* PORTRAIT CARDS PRINT (7 x 10 cm) */
   body.print-mode-cards #tab-cards { display: block !important; }
+  body.print-mode-cards #cert-section-wrapper,
+  body.print-mode-cards .card-title,
+  body.print-mode-cards select,
+  body.print-mode-cards label { display: none !important; }
+  body.print-mode-cards #card-section-wrapper { border: none !important; box-shadow: none !important; padding: 0 !important; }
+  body.print-mode-cards .id-card-7x10,
   body.print-mode-cards .id-card-cr80-portrait {
     page-break-inside: avoid;
     margin: 4mm;
@@ -1475,11 +1607,18 @@ body {
 
   /* F4 CERTIFICATE PRINT */
   body.print-mode-cert #tab-cards { display: block !important; }
+  body.print-mode-cert #card-section-wrapper,
+  body.print-mode-cert .card-title,
+  body.print-mode-cert #cert-eligibility-warning,
+  body.print-mode-cert select,
+  body.print-mode-cert label { display: none !important; }
+  body.print-mode-cert #cert-section-wrapper { border: none !important; box-shadow: none !important; padding: 0 !important; }
   @page { size: auto; margin: 0; }
   body.print-mode-cert .cert-f4-landscape {
     page-break-after: always;
     page-break-inside: avoid;
     box-shadow: none !important;
+    border: none !important;
     width: 330mm !important;
     height: 215mm !important;
     margin: 0 auto !important;
