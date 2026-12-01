@@ -363,46 +363,29 @@ function buildCertQRText(p) {
 
 window.generateBatikCertSVG = function(uid) {
   const patId = `batik-kawung-${uid}`;
-  const glowId = `batik-glow-${uid}`;
 
   return `
+    <!-- Latar Batik Kawung Sangat Soft (Watermark Halus) -->
     <svg class="cert-batik-bg-layer" viewBox="0 0 1100 716" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <!-- MOTIF BATIK KAWUNG & CECEK ELEGAN (KREM/GOLD + SEDIKIT BURGUNDY DI BELAKANG TULISAN, TANPA HIASAN PINGGIR) -->
         <pattern id="${patId}" width="64" height="64" patternUnits="userSpaceOnUse">
-          <!-- Kelopak Batik Kawung Emas Lembut -->
-          <g fill="none" stroke="#cfa952" stroke-width="0.95" opacity="0.34">
-            <ellipse cx="32" cy="16" rx="8" ry="15" fill="#f6e7c1" fill-opacity="0.28"/>
-            <ellipse cx="32" cy="48" rx="8" ry="15" fill="#f6e7c1" fill-opacity="0.28"/>
-            <ellipse cx="16" cy="32" rx="15" ry="8" fill="#f6e7c1" fill-opacity="0.28"/>
-            <ellipse cx="48" cy="32" rx="15" ry="8" fill="#f6e7c1" fill-opacity="0.28"/>
-            <!-- Inti belah ketupat halus -->
-            <path d="M32,25 L39,32 L32,39 L25,32 Z" stroke="#c49a38" stroke-width="0.7" fill="#ebd396" fill-opacity="0.25"/>
+          <g fill="none" stroke="#d4b264" stroke-width="0.85" opacity="0.18">
+            <ellipse cx="32" cy="16" rx="8" ry="15"/>
+            <ellipse cx="32" cy="48" rx="8" ry="15"/>
+            <ellipse cx="16" cy="32" rx="15" ry="8"/>
+            <ellipse cx="48" cy="32" rx="15" ry="8"/>
           </g>
-          <!-- Titik Cecek Batik Emas & Sedikit Aksen Burgundy -->
-          <circle cx="32" cy="32" r="2.2" fill="#6b1426" opacity="0.28"/>
-          <circle cx="0" cy="0" r="2" fill="#d4af37" opacity="0.4"/>
-          <circle cx="64" cy="0" r="2" fill="#d4af37" opacity="0.4"/>
-          <circle cx="0" cy="64" r="2" fill="#d4af37" opacity="0.4"/>
-          <circle cx="64" cy="64" r="2" fill="#d4af37" opacity="0.4"/>
-          <circle cx="32" cy="16" r="1.2" fill="#6b1426" opacity="0.22"/>
-          <circle cx="32" cy="48" r="1.2" fill="#6b1426" opacity="0.22"/>
-          <circle cx="16" cy="32" r="1.2" fill="#6b1426" opacity="0.22"/>
-          <circle cx="48" cy="32" r="1.2" fill="#6b1426" opacity="0.22"/>
+          <circle cx="32" cy="32" r="1.6" fill="#6b1426" opacity="0.12"/>
+          <circle cx="0" cy="0" r="1.5" fill="#d4af37" opacity="0.18"/>
+          <circle cx="64" cy="0" r="1.5" fill="#d4af37" opacity="0.18"/>
+          <circle cx="0" cy="64" r="1.5" fill="#d4af37" opacity="0.18"/>
+          <circle cx="64" cy="64" r="1.5" fill="#d4af37" opacity="0.18"/>
         </pattern>
-
-        <!-- Gradasi krem lembut di belakang teks agar teks tetap sangat tajam & elegan -->
-        <radialGradient id="${glowId}" cx="50%" cy="50%" r="65%">
-          <stop offset="0%" stop-color="#fffdf8" stop-opacity="0.52"/>
-          <stop offset="65%" stop-color="#fffdf7" stop-opacity="0.18"/>
-          <stop offset="100%" stop-color="#f7ebd2" stop-opacity="0.12"/>
-        </radialGradient>
       </defs>
-
-      <!-- Latar Penuh Motif Batik di Belakang Tulisan (Tanpa Garis & Tanpa Hiasan Pinggir) -->
       <rect x="0" y="0" width="1100" height="716" fill="url(#${patId})"/>
-      <rect x="0" y="0" width="1100" height="716" fill="url(#${glowId})"/>
     </svg>
+    <!-- Hiasan Motif Batik Emas Soft (Pojok Kanan Atas & Kiri Bawah sesuai gambar contoh) -->
+    <img src="/assets/cert-batik-ornament.png?v=1" class="cert-batik-ornament-img" alt="">
   `;
 };
 
