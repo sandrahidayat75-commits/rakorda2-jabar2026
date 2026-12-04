@@ -1685,3 +1685,53 @@ body {
   font-size: 0.76rem;
   border-radius: 6px;
 }
+
+/* PENANDA KARTU NAMA SAMA / DUPLIKAT */
+.id-card-cr80-portrait.is-duplicate {
+  border: 2px solid #dc2626 !important;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25), 0 8px 20px rgba(74, 13, 26, 0.2);
+}
+
+.id-card-cr80-portrait.is-same-name {
+  border: 2px solid #d97706 !important;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25), 0 8px 20px rgba(74, 13, 26, 0.2);
+}
+
+.card-dup-badge {
+  position: absolute;
+  top: 1.5mm;
+  right: 1.5mm;
+  z-index: 20;
+  padding: 0.5mm 1.8mm;
+  border-radius: 1mm;
+  font-size: 4pt;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
+
+.card-dup-badge.dup-exact {
+  background: #dc2626;
+  border: 0.4px solid #fecaca;
+}
+
+.card-dup-badge.dup-same {
+  background: #d97706;
+  border: 0.4px solid #fde68a;
+}
+
+.table-dup-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #ffffff;
+  vertical-align: middle;
+}
+.table-dup-pill.dup-exact { background: #dc2626; }
+.table-dup-pill.dup-same { background: #d97706; }

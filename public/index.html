@@ -471,14 +471,24 @@
         <div class="card-title">
           <span>🪪 1. KARTU TANDA PESERTA (5,4 × 8,56 CM • 9 KARTU PER LEMBAR A4 • QR BESAR)</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-gold btn-sm" onclick="printCurrentCard()">🖨️ Cetak Kartu Ini (5,4 × 8,56 cm)</button>
+            <button id="btn-print-single-card" class="btn btn-gold btn-sm" onclick="printCurrentCard()">🖨️ Cetak Kartu Ini (5,4 × 8,56 cm)</button>
+            <button id="btn-print-unprinted-cards" class="btn btn-primary btn-sm" style="background:#0284c7; color:#fff;" onclick="printBatchCards('UNPRINTED')" title="Cetak khusus peserta baru yang kartunya belum dicetak (tanpa password)">🆕 Cetak Belum Dicetak (0)</button>
             <button class="btn btn-primary btn-sm" style="background:#15803d; color:#fff;" onclick="printBatchCards('ALL')" title="Cetak 9 kartu ukuran 5,4 x 8,56 cm per lembar A4 untuk seluruh peserta">📑 Cetak 9 Kartu / A4 (Seluruh Peserta)</button>
           </div>
         </div>
 
+        <!-- STATUS CETAK KARTU (SUDAH CETAK vs BELUM CETAK) -->
+        <div id="card-print-status-bar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #15803d; border-radius:8px; padding:10px 14px; margin-bottom:14px;">
+          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:0.86rem;">
+            <span style="font-weight:800; color:#166534;">✅ Sudah Tercetak: <strong id="count-cards-printed">188</strong> Kartu</span>
+            <span style="font-weight:800; color:#0369a1;">🆕 Belum Dicetak: <strong id="count-cards-unprinted">0</strong> Kartu</span>
+          </div>
+          <span style="font-size:0.78rem; color:#475569; font-weight:600;">🔒 Kartu yang sudah tercetak memerlukan password untuk cetak ulang.</span>
+        </div>
+
         <div style="display:flex; gap:12px; align-items:center; margin-bottom:16px; flex-wrap:wrap;">
           <label style="font-weight:700; font-size:0.85rem;">Pilih Peserta:</label>
-          <select id="card-participant-select" class="form-select" style="max-width:360px;" onchange="onCardParticipantChange(this)">
+          <select id="card-participant-select" class="form-select" style="max-width:420px;" onchange="onCardParticipantChange(this)">
             <option>Memuat daftar peserta...</option>
           </select>
           <span style="font-size:0.8rem; font-weight:700; color:#475569;">Cetak per Kategori (5,4×8,56 cm • 9/A4):</span>
@@ -488,6 +498,12 @@
           <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Dinas Pendidikan')">Disdik (66)</button>
           <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Kemenag')">Kemenag (71)</button>
         </div>
+
+        <!-- DETEKSI OTOMATIS NAMA SAMA / DUPLIKAT -->
+        <div id="card-duplicate-alert" style="display:none; background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:8px; padding:10px 14px; margin-bottom:14px;"></div>
+
+        <!-- BADGE STATUS CETAK KARTU TERPILIH -->
+        <div id="single-card-print-badge" style="text-align:center; margin-bottom:10px;"></div>
 
         <!-- LIVE PORTRAIT CARD PREVIEW -->
         <div class="cr80-card-wrapper" id="single-card-preview">
@@ -1311,6 +1327,34 @@
         <span style="font-size:0.8rem; color:#64748b;">Klik <strong>"Buka Chat WA"</strong> di setiap peserta untuk langsung mengirim pesan via WhatsApp.</span>
         <button type="button" class="btn btn-secondary" onclick="closeWhatsAppBroadcastModal()">Tutup</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VERIFIKASI PASSWORD CETAK ULANG KARTU -->
+  <div class="modal-backdrop" id="modal-reprint-password" style="display:none;">
+    <div class="modal-card" style="max-width:420px; border-top-color:#d97706;">
+      <div class="modal-header">
+        <h3 style="color:#92400e;">🔒 Verifikasi Cetak Ulang Kartu</h3>
+        <button class="modal-close-btn" onclick="closeReprintPasswordModal()">&times;</button>
+      </div>
+      <form id="form-reprint-password" onsubmit="submitReprintPassword(event)">
+        <div class="modal-body">
+          <div id="reprint-password-desc" style="background:#fffbeb; border-left:4px solid #f59e0b; padding:10px 12px; border-radius:4px; font-size:0.85rem; color:#78350f; margin-bottom:14px;">
+            Kartu ini sudah tercetak sebelumnya. Masukkan password untuk melanjutkan cetak ulang.
+          </div>
+          <div class="form-group" style="margin-bottom:6px;">
+            <label class="form-label">Password Cetak Ulang:</label>
+            <input type="password" id="reprint-password-input" class="form-input" placeholder="Masukkan password..." autocomplete="off" required>
+          </div>
+          <div id="reprint-password-error" style="display:none; color:#dc2626; font-size:0.8rem; font-weight:700; margin-top:6px;">
+            ❌ Password salah! Cetak ulang dibatalkan.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeReprintPasswordModal()">Batal</button>
+          <button type="submit" class="btn btn-primary" style="background:#d97706; color:#fff;">🔓 Verifikasi & Cetak Ulang</button>
+        </div>
+      </form>
     </div>
   </div>
 

@@ -263,15 +263,23 @@ function renderParticipantsRows(list) {
     return;
   }
 
+  const dupMap = typeof window.detectDuplicateParticipants === 'function'
+    ? window.detectDuplicateParticipants(list)
+    : {};
+
   tbody.innerHTML = list.map((p, idx) => {
     const isAdmin = window.currentUser.role === 'ADMIN';
     const totalSesi = p.total_hadir || 0;
+    const dup = dupMap[p.id];
+    const dupPill = dup
+      ? `<span class="table-dup-pill ${dup.type === 'DUPLIKAT' ? 'dup-exact' : 'dup-same'}" title="${dup.reason}: ${dup.matchWith.join(', ')}">${dup.label}</span>`
+      : '';
 
     return `
-      <tr>
+      <tr style="${dup ? (dup.type === 'DUPLIKAT' ? 'background:#fef2f2;' : 'background:#fffbeb;') : ''}">
         <td style="text-align:center; font-weight:700;">${idx + 1}</td>
         <td><code>${p.nomor_peserta}</code></td>
-        <td style="font-weight:800; color:#6b1426;">${p.nama_lengkap}</td>
+        <td style="font-weight:800; color:#6b1426;">${p.nama_lengkap}${dupPill}</td>
         <td>${p.instansi}</td>
         <td>${p.jabatan}</td>
         <td><span class="cat-pill ${p.kategori === 'Peserta Rakorda' ? 'cat-peserta' : (p.kategori.includes('BAN') ? 'cat-ban' : 'cat-sek')}">${p.kategori}</span></td>

@@ -9,6 +9,284 @@ let allParticipants = [];
 let currentCardParticipant = null;
 let currentCertParticipant = null;
 let currentSettings = {};
+let duplicateFlagsMap = {}; // { [participantId]: { type: 'DUPLIKAT'|'NAMA_SAMA', label: string, reason: string, matchWith: string[] } }
+
+// Status Cetak Kartu & Proteksi Password Cetak Ulang
+const PRINTED_CARDS_STORAGE_KEY = 'RAKORDA2026_PRINTED_CARDS_V1';
+const INITIAL_PRINTED_MAX_ID = 188; // Seluruh 188 peserta yang sudah ada saat ini berstatus SUDAH TERCETAK
+const CARD_REPRINT_PASSWORD = '2705';
+let printedCardsSet = new Set();
+let pendingReprintCallback = null;
+
+function getPrintedCardKey(p) {
+  return String(p.nomor_peserta || p.id || '').trim();
+}
+
+function loadPrintedCardsSet(participants) {
+  const set = new Set();
+  try {
+    const raw = localStorage.getItem(PRINTED_CARDS_STORAGE_KEY);
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) {
+        arr.forEach(k => set.add(String(k)));
+      }
+    }
+  } catch (e) {
+    console.warn("Gagal membaca status cetak kartu:", e);
+  }
+
+  // Seluruh data peserta yang sudah ada saat ini (ID 1 s.d. 188) otomatis ditandai SUDAH TERCETAK
+  (participants || []).forEach(p => {
+    const pid = Number(p.id);
+    if (!isNaN(pid) && pid >= 1 && pid <= INITIAL_PRINTED_MAX_ID) {
+      set.add(getPrintedCardKey(p));
+    }
+  });
+
+  printedCardsSet = set;
+  savePrintedCardsSet();
+}
+
+function savePrintedCardsSet() {
+  try {
+    localStorage.setItem(PRINTED_CARDS_STORAGE_KEY, JSON.stringify(Array.from(printedCardsSet)));
+  } catch (e) {
+    console.warn("Gagal menyimpan status cetak kartu:", e);
+  }
+}
+
+function isCardPrinted(p) {
+  if (!p) return false;
+  return printedCardsSet.has(getPrintedCardKey(p));
+}
+
+function markCardsAsPrinted(list) {
+  let changed = false;
+  (list || []).forEach(p => {
+    const key = getPrintedCardKey(p);
+    if (key && !printedCardsSet.has(key)) {
+      printedCardsSet.add(key);
+      changed = true;
+    }
+  });
+  if (changed) {
+    savePrintedCardsSet();
+    updateCardPrintStatusUI();
+  }
+}
+
+function updateCardPrintStatusUI() {
+  const printedCount = allParticipants.filter(p => isCardPrinted(p)).length;
+  const unprintedCount = allParticipants.length - printedCount;
+
+  const elPrinted = document.getElementById('count-cards-printed');
+  const elUnprinted = document.getElementById('count-cards-unprinted');
+  const btnUnprinted = document.getElementById('btn-print-unprinted-cards');
+  if (elPrinted) elPrinted.textContent = printedCount;
+  if (elUnprinted) elUnprinted.textContent = unprintedCount;
+  if (btnUnprinted) {
+    btnUnprinted.textContent = `🆕 Cetak Belum Dicetak (${unprintedCount})`;
+  }
+
+  // Perbarui label status cetak pada dropdown Pilih Peserta di Menu Kartu
+  const cardSelect = document.getElementById('card-participant-select');
+  if (cardSelect && allParticipants.length > 0) {
+    const prevVal = cardSelect.value;
+    cardSelect.innerHTML = '<option value="">-- Pilih Peserta --</option>';
+    allParticipants.forEach(p => {
+      const dup = duplicateFlagsMap[p.id];
+      const dupPrefix = dup ? `[${dup.label}] ` : '';
+      const printedTag = isCardPrinted(p) ? '✅ SUDAH CETAK' : '🆕 BELUM CETAK';
+
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = `[${printedTag}] ${dupPrefix}[${p.nomor_peserta}] ${p.nama_lengkap} (${p.kategori})`;
+      cardSelect.appendChild(opt);
+    });
+    if (prevVal) cardSelect.value = prevVal;
+  }
+
+  updateSingleCardPrintBadge(currentCardParticipant);
+}
+
+function updateSingleCardPrintBadge(p) {
+  const badgeBox = document.getElementById('single-card-print-badge');
+  const singleBtn = document.getElementById('btn-print-single-card');
+  if (!p) return;
+
+  const printed = isCardPrinted(p);
+  if (badgeBox) {
+    if (printed) {
+      badgeBox.innerHTML = `
+        <span style="display:inline-flex; align-items:center; gap:6px; background:#dcfce7; color:#166534; border:1px solid #86efac; padding:5px 14px; border-radius:999px; font-size:0.82rem; font-weight:800;">
+          ✅ KARTU SUDAH TERCETAK <span style="font-weight:600; color:#15803d;">(Cetak ulang butuh password)</span>
+        </span>
+      `;
+    } else {
+      badgeBox.innerHTML = `
+        <span style="display:inline-flex; align-items:center; gap:6px; background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc; padding:5px 14px; border-radius:999px; font-size:0.82rem; font-weight:800;">
+          🆕 BELUM DICETAK <span style="font-weight:600; color:#0284c7;">(Siap cetak langsung)</span>
+        </span>
+      `;
+    }
+  }
+
+  if (singleBtn) {
+    singleBtn.textContent = printed
+      ? '🔒 Cetak Ulang Kartu Ini (Password)'
+      : '🖨️ Cetak Kartu Ini (5,4 × 8,56 cm)';
+  }
+}
+
+function requestReprintPassword(descText, onApproved) {
+  const modal = document.getElementById('modal-reprint-password');
+  const descEl = document.getElementById('reprint-password-desc');
+  const inputEl = document.getElementById('reprint-password-input');
+  const errEl = document.getElementById('reprint-password-error');
+
+  if (!modal || !inputEl) {
+    // Fallback prompt jika modal belum ada di DOM
+    const entered = prompt(descText + "\n\nMasukkan password cetak ulang:");
+    if (entered === null) return;
+    if (entered.trim() === CARD_REPRINT_PASSWORD) {
+      onApproved();
+    } else if (window.showToast) {
+      showToast("Password salah! Cetak ulang dibatalkan.", "danger");
+    }
+    return;
+  }
+
+  pendingReprintCallback = onApproved;
+  if (descEl) descEl.innerHTML = descText;
+  if (errEl) errEl.style.display = 'none';
+  inputEl.value = '';
+  modal.style.display = 'flex';
+  modal.classList.add('active');
+  setTimeout(() => inputEl.focus(), 80);
+}
+
+window.closeReprintPasswordModal = function() {
+  const modal = document.getElementById('modal-reprint-password');
+  if (modal) {
+    modal.classList.remove('active');
+    modal.style.display = 'none';
+  }
+  pendingReprintCallback = null;
+};
+
+window.submitReprintPassword = function(event) {
+  event.preventDefault();
+  const inputEl = document.getElementById('reprint-password-input');
+  const errEl = document.getElementById('reprint-password-error');
+  const val = (inputEl ? inputEl.value : '').trim();
+
+  if (val !== CARD_REPRINT_PASSWORD) {
+    if (errEl) errEl.style.display = 'block';
+    if (inputEl) {
+      inputEl.value = '';
+      inputEl.focus();
+    }
+    if (window.showToast) showToast("Password salah! Cetak ulang dibatalkan.", "danger");
+    return;
+  }
+
+  const cb = pendingReprintCallback;
+  window.closeReprintPasswordModal();
+  if (typeof cb === 'function') {
+    cb();
+  }
+};
+
+function normalizeParticipantName(name) {
+  let s = String(name || '').toLowerCase();
+  s = s.replace(/\b(prof|dr|drs|dra|ir|h|hj|kh|ny|tn|bpk|ibu|ust|ustadz|ustadzah)\.?\b/g, ' ');
+  s = s.split(',')[0];
+  s = s.replace(/\b(s\.?pd\.?i?|m\.?pd\.?i?|m\.?m\.?|m\.?ag\.?|m\.?si\.?|m\.?mgt\.?|s\.?ag\.?|s\.?si\.?|s\.?sgt\.?|s\.?e\.?|s\.?h\.?|s\.?sos\.?|s\.?kom\.?|s\.?t\.?|m\.?t\.?|m\.?h\.?|m\.?a\.?|m\.?b\.?a\.?|ph\.?d\.?|s\.?ip\.?|m\.?ap\.?|m\.?kes\.?|s\.?psi\.?|m\.?psi\.?|gr)\b/g, ' ');
+  s = s.replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  return s;
+}
+
+function nameSimilarity(a, b) {
+  if (!a || !b) return 0;
+  if (a === b) return 1;
+  const m = a.length, n = b.length;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    }
+  }
+  return 1 - dp[m][n] / Math.max(m, n);
+}
+
+window.detectDuplicateParticipants = function(list) {
+  const flags = {};
+  const arr = list || [];
+
+  const normNames = arr.map(p => normalizeParticipantName(p.nama_lengkap));
+  const cleanPhones = arr.map(p => {
+    const d = String(p.no_hp || '').replace(/[^0-9]/g, '');
+    return d.length >= 9 && !d.includes('xxxx') ? d : '';
+  });
+
+  // 1. Cek Nama Sama Persis (setelah menghilangkan gelar)
+  const byNorm = {};
+  arr.forEach((p, i) => {
+    const k = normNames[i];
+    if (!k) return;
+    if (!byNorm[k]) byNorm[k] = [];
+    byNorm[k].push({ p, idx: i });
+  });
+
+  Object.values(byNorm).forEach(group => {
+    if (group.length > 1) {
+      group.forEach(({ p, idx }) => {
+        const others = group.filter(g => g.p.id !== p.id);
+        const sameInstOrPhone = others.some(g =>
+          (cleanPhones[idx] && cleanPhones[idx] === cleanPhones[g.idx]) ||
+          (String(p.instansi || '').toLowerCase().trim() === String(g.p.instansi || '').toLowerCase().trim())
+        );
+        flags[p.id] = {
+          type: sameInstOrPhone ? 'DUPLIKAT' : 'NAMA_SAMA',
+          label: sameInstOrPhone ? '⚠ DUPLIKAT' : '⚠ NAMA SAMA',
+          reason: sameInstOrPhone ? 'Nama & Instansi/HP sama' : 'Nama sama (beda instansi)',
+          matchWith: others.map(g => `${g.p.nomor_peserta} (${g.p.nama_lengkap})`)
+        };
+      });
+    }
+  });
+
+  // 2. Cek Duplikat Orang Sama (No. HP sama persis ATAU nama sangat mirip >= 90% di instansi yang sama, mis. salah ketik 1 huruf)
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = i + 1; j < arr.length; j++) {
+      const p1 = arr[i], p2 = arr[j];
+      const samePhone = cleanPhones[i] && cleanPhones[i] === cleanPhones[j];
+      const sim = nameSimilarity(normNames[i], normNames[j]);
+      const sameInst = String(p1.instansi || '').toLowerCase().trim() === String(p2.instansi || '').toLowerCase().trim();
+
+      if ((samePhone && sim >= 0.7) || (sameInst && sim >= 0.90)) {
+        flags[p1.id] = {
+          type: 'DUPLIKAT',
+          label: '⚠ DUPLIKAT',
+          reason: samePhone ? 'No. HP & nama hampir identik (duplikat)' : 'Nama sangat mirip di instansi sama',
+          matchWith: [`${p2.nomor_peserta} (${p2.nama_lengkap})`]
+        };
+        flags[p2.id] = {
+          type: 'DUPLIKAT',
+          label: '⚠ DUPLIKAT',
+          reason: samePhone ? 'No. HP & nama hampir identik (duplikat)' : 'Nama sangat mirip di instansi sama',
+          matchWith: [`${p1.nomor_peserta} (${p1.nama_lengkap})`]
+        };
+      }
+    }
+  }
+
+  return flags;
+};
 
 window.initCardCertModule = async function() {
   await loadParticipantsForCardCert();
@@ -38,6 +316,9 @@ async function loadParticipantsForCardCert() {
     }
 
     allParticipants = data.participants || [];
+    loadPrintedCardsSet(allParticipants);
+    duplicateFlagsMap = window.detectDuplicateParticipants(allParticipants);
+    renderCardDuplicateAlert();
 
     const cardSelect = document.getElementById('card-participant-select');
     const certSelect = document.getElementById('cert-participant-select');
@@ -47,14 +328,18 @@ async function loadParticipantsForCardCert() {
       certSelect.innerHTML = '<option value="">-- Pilih Peserta --</option>';
 
       allParticipants.forEach(p => {
+        const dup = duplicateFlagsMap[p.id];
+        const dupPrefix = dup ? `[${dup.label}] ` : '';
+        const printedTag = isCardPrinted(p) ? '✅ SUDAH CETAK' : '🆕 BELUM CETAK';
+
         const opt1 = document.createElement('option');
         opt1.value = p.id;
-        opt1.textContent = `[${p.nomor_peserta}] ${p.nama_lengkap} (${p.kategori})`;
+        opt1.textContent = `[${printedTag}] ${dupPrefix}[${p.nomor_peserta}] ${p.nama_lengkap} (${p.kategori})`;
         cardSelect.appendChild(opt1);
 
         const opt2 = document.createElement('option');
         opt2.value = p.id;
-        opt2.textContent = `[${p.nomor_peserta}] ${p.nama_lengkap} (${p.kategori})`;
+        opt2.textContent = `${dupPrefix}[${p.nomor_peserta}] ${p.nama_lengkap} (${p.kategori})`;
         certSelect.appendChild(opt2);
       });
 
@@ -64,11 +349,49 @@ async function loadParticipantsForCardCert() {
         renderSinglePortraitCard(allParticipants[0]);
         renderSingleCertificate(allParticipants[0]);
       }
+      updateCardPrintStatusUI();
     }
   } catch (e) {
     console.error("Error loading participants:", e);
   }
 }
+
+function renderCardDuplicateAlert() {
+  const alertBox = document.getElementById('card-duplicate-alert');
+  if (!alertBox) return;
+
+  const flaggedIds = Object.keys(duplicateFlagsMap);
+  if (flaggedIds.length === 0) {
+    alertBox.style.display = 'none';
+    return;
+  }
+
+  const flaggedParticipants = allParticipants.filter(p => duplicateFlagsMap[p.id]);
+  const buttonsHtml = flaggedParticipants.map(p => {
+    const f = duplicateFlagsMap[p.id];
+    const bg = f.type === 'DUPLIKAT' ? '#dc2626' : '#d97706';
+    return `<button type="button" class="btn btn-xs" style="background:${bg}; color:#fff; border:none; font-weight:700; cursor:pointer;" onclick="jumpToParticipantCard(${p.id})" title="${f.reason} — cocok dengan: ${f.matchWith.join(', ')}">${f.label}: ${p.nama_lengkap} (${p.nomor_peserta})</button>`;
+  }).join(' ');
+
+  alertBox.style.display = 'block';
+  alertBox.innerHTML = `
+    <div style="font-weight:800; color:#991b1b; margin-bottom:6px; font-size:0.86rem;">
+      ⚠️ Terdeteksi ${flaggedParticipants.length} Kartu dengan Nama Sama / Duplikat (Kartu otomatis ditandai merah/oranye):
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+      ${buttonsHtml}
+    </div>
+  `;
+}
+
+window.jumpToParticipantCard = function(pId) {
+  const select = document.getElementById('card-participant-select');
+  const p = allParticipants.find(item => item.id == pId);
+  if (p) {
+    if (select) select.value = p.id;
+    renderSinglePortraitCard(p);
+  }
+};
 
 // -------------------------------------------------------------
 // PORTRAIT CR80 ID CARD (5.4 cm x 8.56 cm)
@@ -84,6 +407,7 @@ function renderSinglePortraitCard(p) {
   const container = document.getElementById('single-card-preview');
   if (!container) return;
 
+  updateSingleCardPrintBadge(p);
   container.innerHTML = generatePortraitCardHTML(p);
   const canvas = container.querySelector('.card-portrait-qr-canvas');
   if (canvas && window.drawQRCode) {
@@ -107,7 +431,13 @@ function getParticipantInitials(name) {
 function generatePortraitCardHTML(p) {
   const hasPhoto = !!(p.foto_url && String(p.foto_url).trim().length > 5);
   const baseClass = 'id-card-cr80-portrait';
-  const cardClass = hasPhoto ? `${baseClass} has-photo` : `${baseClass} no-photo`;
+  const dup = duplicateFlagsMap[p.id];
+  const dupClass = dup ? (dup.type === 'DUPLIKAT' ? ' is-duplicate' : ' is-same-name') : '';
+  const cardClass = (hasPhoto ? `${baseClass} has-photo` : `${baseClass} no-photo`) + dupClass;
+
+  const dupBadgeHtml = dup
+    ? `<div class="card-dup-badge ${dup.type === 'DUPLIKAT' ? 'dup-exact' : 'dup-same'}" title="${dup.reason}: ${dup.matchWith.join(', ')}">${dup.label}</div>`
+    : '';
 
   const photoHtml = hasPhoto ? `
     <!-- PARTICIPANT PHOTO CONTAINER (HANYA MUNCUL JIKA MELAMPIRKAN FOTO) -->
@@ -118,6 +448,9 @@ function generatePortraitCardHTML(p) {
 
   return `
     <div class="${cardClass}" id="card-${p.id}">
+      <!-- PENANDA NAMA SAMA / DUPLIKAT -->
+      ${dupBadgeHtml}
+
       <!-- LANYARD PUNCH HOLE GUIDE -->
       <div class="card-lanyard-slot"></div>
 
@@ -151,10 +484,25 @@ function generatePortraitCardHTML(p) {
   `;
 }
 
-// Print single portrait card (5,4 x 8,56 cm on A4)
+// Print single portrait card (5,4 x 8,56 cm on A4) dengan proteksi password cetak ulang (2705)
 window.printCurrentCard = function() {
   if (!currentCardParticipant) return;
   const p = currentCardParticipant;
+
+  if (isCardPrinted(p)) {
+    requestReprintPassword(
+      `Kartu atas nama <strong>${p.nama_lengkap}</strong> (<code>${p.nomor_peserta}</code>) <strong>SUDAH TERCETAK</strong> sebelumnya.<br>Masukkan password untuk mencetak ulang:`,
+      () => executePrintSingleCard(p)
+    );
+    return;
+  }
+
+  executePrintSingleCard(p);
+};
+
+function executePrintSingleCard(p) {
+  markCardsAsPrinted([p]);
+
   const printWindow = window.open('', '_blank');
   if (!printWindow) {
     document.body.className = 'print-mode-cards';
@@ -201,18 +549,45 @@ window.printCurrentCard = function() {
     </html>
   `);
   printWindow.document.close();
-};
+}
 
 // Batch Print Portrait Cards: UKURAN 5,4 x 8,56 CM (CR80), TEPAT 9 KARTU PER LEMBAR A4 (3x3 GRID)
 window.printBatchCards = function(category) {
-  const list = category && category !== 'ALL' 
+  let list = [];
+  if (category === 'UNPRINTED') {
+    list = allParticipants.filter(p => !isCardPrinted(p));
+    if (list.length === 0) {
+      if (window.showToast) showToast("Semua kartu peserta sudah tercetak! Gunakan tombol Cetak Semua / Kategori untuk cetak ulang dengan password.", "info");
+      return;
+    }
+    executePrintBatchCards(list);
+    return;
+  }
+
+  list = category && category !== 'ALL' 
     ? allParticipants.filter(p => p.kategori === category)
     : allParticipants;
 
   if (list.length === 0) {
-    showToast("Tidak ada peserta untuk kategori ini", "warning");
+    if (window.showToast) showToast("Tidak ada peserta untuk kategori ini", "warning");
     return;
   }
+
+  const alreadyPrintedCount = list.filter(p => isCardPrinted(p)).length;
+  if (alreadyPrintedCount > 0) {
+    const labelKat = category && category !== 'ALL' ? `kategori <strong>${category}</strong>` : `<strong>Seluruh Peserta</strong>`;
+    requestReprintPassword(
+      `Terdapat <strong>${alreadyPrintedCount} dari ${list.length} kartu</strong> pada ${labelKat} yang <strong>SUDAH TERCETAK</strong>.<br>Masukkan password untuk mencetak ulang:`,
+      () => executePrintBatchCards(list)
+    );
+    return;
+  }
+
+  executePrintBatchCards(list);
+};
+
+function executePrintBatchCards(list) {
+  markCardsAsPrinted(list);
 
   // Tepat 9 kartu per lembar A4 (3 kolom x 54mm, 3 baris x 85.6mm)
   const pageSize = 9;
@@ -222,6 +597,10 @@ window.printBatchCards = function(category) {
   }
 
   const printWindow = window.open('', '_blank');
+  if (!printWindow) {
+    alert("Popup diblokir browser. Izinkan popup untuk mencetak kartu.");
+    return;
+  }
   let pagesHtml = '';
 
   pages.forEach((pageList, pageIdx) => {
@@ -284,6 +663,12 @@ window.printBatchCards = function(category) {
           box-shadow: none !important;
           border: 0.7px dashed rgba(107, 20, 38, 0.45) !important;
           page-break-inside: avoid;
+        }
+        .a4-sheet-9cards .id-card-cr80-portrait.is-duplicate {
+          border: 1.6px solid #dc2626 !important;
+        }
+        .a4-sheet-9cards .id-card-cr80-portrait.is-same-name {
+          border: 1.6px solid #d97706 !important;
         }
         @media print {
           body {
