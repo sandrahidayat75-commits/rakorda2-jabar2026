@@ -102,8 +102,8 @@
             <span class="stat-label">Total Peserta</span>
             <span class="stat-icon">👥</span>
           </div>
-          <div class="stat-value" id="stat-total-peserta">188</div>
-          <div class="stat-desc">11 BAN • 16 Sekr • 19 Ormit • 142 Daerah</div>
+          <div class="stat-value" id="stat-total-peserta">218</div>
+          <div class="stat-desc">11 BAN • 16 Sekr • 25 Ormit • 166 Daerah/Instansi</div>
         </div>
 
         <div class="stat-card c-blue">
@@ -111,7 +111,7 @@
             <span class="stat-label">Total Registrasi</span>
             <span class="stat-icon">📋</span>
           </div>
-          <div class="stat-value" id="stat-total-reg">188</div>
+          <div class="stat-value" id="stat-total-reg">218</div>
           <div class="stat-desc">Terdaftar dalam database</div>
         </div>
 
@@ -226,15 +226,15 @@
     <section id="tab-peserta" class="tab-pane">
       <div class="section-header">
         <div class="section-title">
-          <h2>👥 Data Peserta RAKORDA II (<span id="peserta-header-count">188</span> Orang)</h2>
-          <p id="participants-total-badge">Total: 188 Orang</p>
+          <h2>👥 Data Peserta RAKORDA II (<span id="peserta-header-count">218</span> Orang)</h2>
+          <p id="participants-total-badge">Total: 218 Orang</p>
         </div>
         <div class="section-actions">
           <button class="btn btn-gold btn-sm" onclick="openAddParticipantModal()">➕ Tambah Peserta</button>
           <button class="btn btn-primary btn-sm" onclick="openImportExcelModal()">📥 Import Excel / CSV</button>
           <button class="btn btn-secondary btn-sm" onclick="exportParticipantsExcel()">📤 Export Excel</button>
           <button class="btn btn-secondary btn-sm" onclick="downloadParticipantTemplate()">📑 Unduh Template Excel (.xls)</button>
-          <a href="/DATA_PESERTA_RAKORDA_II_JABAR_2026_LENGKAP.xls" class="btn btn-secondary btn-sm" download="DATA_PESERTA_RAKORDA_II_JABAR_2026_LENGKAP.xls">📊 Unduh Data 188 Peserta (.xls)</a>
+          <a href="/DATA_PESERTA_RAKORDA_II_JABAR_2026_LENGKAP.xls" class="btn btn-secondary btn-sm" download="DATA_PESERTA_RAKORDA_II_JABAR_2026_LENGKAP.xls">📊 Unduh Data 218 Peserta (.xls)</a>
           <button class="btn btn-secondary btn-sm" onclick="openGoogleSyncModal()">🔄 Sync Google Sheets</button>
           <button class="btn btn-danger btn-sm" onclick="openResetParticipantsModal()" title="Hapus peserta kelipatan 50">⚠️ Reset Peserta (Kelipatan 50)</button>
         </div>
@@ -248,14 +248,15 @@
         </div>
         <div>
           <select id="filter-category" class="filter-select">
-            <option value="">Semua Kategori (188)</option>
+            <option value="">Semua Kategori (218)</option>
             <option value="Anggota BAN-PDM">Anggota BAN-PDM (11)</option>
             <option value="Sekretariat">Sekretariat (16)</option>
-            <option value="Ormit">Ormit (Organisasi Mitra) (19)</option>
-            <option value="Dinas Pendidikan">Dinas Pendidikan (66)</option>
-            <option value="Kemenag">Kemenag (71)</option>
+            <option value="Ormit">Ormit (Organisasi Mitra) (25)</option>
+            <option value="Dinas Pendidikan">Dinas Pendidikan (81)</option>
+            <option value="Kemenag">Kemenag (77)</option>
             <option value="Satuan Pendidikan">Satuan Pendidikan (3)</option>
-            <option value="BBPMP / BBGTK">BBPMP / BBGTK (2)</option>
+            <option value="BBPMP / BBGTK">BBPMP / BBGTK (4)</option>
+            <option value="Dinas Sosial">Dinas Sosial (1)</option>
           </select>
         </div>
       </div>
@@ -481,7 +482,7 @@
         <div id="card-print-status-bar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #15803d; border-radius:8px; padding:10px 14px; margin-bottom:14px;">
           <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:0.86rem;">
             <span style="font-weight:800; color:#166534;">✅ Sudah Tercetak: <strong id="count-cards-printed">188</strong> Kartu</span>
-            <span style="font-weight:800; color:#0369a1;">🆕 Belum Dicetak: <strong id="count-cards-unprinted">0</strong> Kartu</span>
+            <span style="font-weight:800; color:#0369a1;">🆕 Belum Dicetak: <strong id="count-cards-unprinted">30</strong> Kartu</span>
           </div>
           <span style="font-size:0.78rem; color:#475569; font-weight:600;">🔒 Kartu yang sudah tercetak memerlukan password untuk cetak ulang.</span>
         </div>
@@ -494,9 +495,9 @@
           <span style="font-size:0.8rem; font-weight:700; color:#475569;">Cetak per Kategori (5,4×8,56 cm • 9/A4):</span>
           <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Anggota BAN-PDM')">BAN-PDM (11)</button>
           <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Sekretariat')">Sekretariat (16)</button>
-          <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Ormit')">Ormit (19)</button>
-          <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Dinas Pendidikan')">Disdik (66)</button>
-          <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Kemenag')">Kemenag (71)</button>
+          <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Ormit')">Ormit (25)</button>
+          <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Dinas Pendidikan')">Disdik (81)</button>
+          <button class="btn btn-secondary btn-sm" onclick="printBatchCards('Kemenag')">Kemenag (77)</button>
         </div>
 
         <!-- DETEKSI OTOMATIS NAMA SAMA / DUPLIKAT -->
@@ -529,9 +530,9 @@
           <span style="font-size:0.8rem; font-weight:700; color:#475569;">Cetak per Kategori (F4):</span>
           <button class="btn btn-secondary btn-sm" onclick="printBatchCertificates('Anggota BAN-PDM')">BAN-PDM (11)</button>
           <button class="btn btn-secondary btn-sm" onclick="printBatchCertificates('Sekretariat')">Sekretariat (16)</button>
-          <button class="btn btn-secondary btn-sm" onclick="printBatchCertificates('Ormit')">Ormit (19)</button>
-          <button class="btn btn-secondary btn-sm" onclick="printBatchCertificates('Dinas Pendidikan')">Disdik (66)</button>
-          <button class="btn btn-secondary btn-sm" onclick="printBatchCertificates('Kemenag')">Kemenag (71)</button>
+          <button class="btn btn-secondary btn-sm" onclick="printBatchCertificates('Ormit')">Ormit (25)</button>
+          <button class="btn btn-secondary btn-sm" onclick="printBatchCertificates('Dinas Pendidikan')">Disdik (81)</button>
+          <button class="btn btn-secondary btn-sm" onclick="printBatchCertificates('Kemenag')">Kemenag (77)</button>
         </div>
 
         <div id="cert-eligibility-warning" style="display:none;"></div>
@@ -707,14 +708,15 @@
         </div>
         <div style="display:flex; gap:8px;">
           <select id="report-cat-filter" class="filter-select">
-            <option value="">Semua Kategori</option>
+            <option value="">Semua Kategori (218)</option>
             <option value="Anggota BAN-PDM">Anggota BAN-PDM (11)</option>
             <option value="Sekretariat">Sekretariat (16)</option>
-            <option value="Ormit">Ormit (19)</option>
-            <option value="Dinas Pendidikan">Dinas Pendidikan (66)</option>
-            <option value="Kemenag">Kemenag (71)</option>
-            <option value="Satuan Pendidikan">Satuan Pendidikan</option>
-            <option value="BBPMP / BBGTK">BBPMP / BBGTK</option>
+            <option value="Ormit">Ormit (25)</option>
+            <option value="Dinas Pendidikan">Dinas Pendidikan (81)</option>
+            <option value="Kemenag">Kemenag (77)</option>
+            <option value="Satuan Pendidikan">Satuan Pendidikan (3)</option>
+            <option value="BBPMP / BBGTK">BBPMP / BBGTK (4)</option>
+            <option value="Dinas Sosial">Dinas Sosial (1)</option>
           </select>
           <select id="report-session-filter" class="filter-select">
             <option value="">Semua Sesi</option>
