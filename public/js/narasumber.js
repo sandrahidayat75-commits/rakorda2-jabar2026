@@ -461,17 +461,25 @@ window.previewNarasumberCert = function(id) {
 };
 
 function buildNarasumberQRText(n) {
-  const nama = String(n.nama_lengkap || '-').substring(0, 48);
-  const instansi = String(n.instansi || '-').substring(0, 44);
-  const peran = String(n.peran || 'Narasumber').substring(0, 24);
+  const isAward = isPenghargaanRole(n.peran);
+  const nama = String(n.nama_lengkap || '-').substring(0, 44);
+  const kode = String(n.kode || '-');
+  if (isAward) {
+    const anugerah = String(n.materi || 'Penghargaan BAN-PDM Jabar').substring(0, 48);
+    return [
+      `BAN-PDM JABAR 2026`,
+      `No: ${kode}`,
+      nama,
+      `Anugerah: ${anugerah}`
+    ].join("\n");
+  }
+  const instansi = String(n.instansi || '-').substring(0, 40);
+  const peran = String(n.peran || 'Narasumber').substring(0, 20);
   return [
-    `${peran.toUpperCase()} RAKORDA II BAN PDM JABAR 2026`,
-    `QR: ${n.qr_code || n.kode}`,
-    `No: ${n.kode || '-'}`,
-    `Nama: ${nama}`,
-    `Instansi: ${instansi}`,
-    `Peran: ${peran}`,
-    "BAN-PDM Prov. Jawa Barat (6-8 Des 2026)"
+    `${peran.toUpperCase()} BAN-PDM JABAR 2026`,
+    `No: ${kode}`,
+    nama,
+    instansi
   ].join("\n");
 }
 
@@ -555,11 +563,13 @@ function generateNarasumberCertHTML(n) {
         </div>
       </div>
 
-      <!-- FOOTER / QR VERIFIKASI (KIRI) + HANYA TTD & CAP KETUA BAN-PDM JABAR (KANAN) -->
+      <!-- FOOTER / QR VERIFIKASI JELAS (KIRI) + HANYA TTD & CAP KETUA BAN-PDM JABAR (KANAN) -->
       <div class="cert-vip-footer cert-vip-footer-single">
         <div class="cert-security-seal">
           <div class="cert-vip-qr-wrap">
-            <canvas class="cert-qr-canvas" width="220" height="220"></canvas>
+            ${window.generateQRDataUrl
+              ? `<img src="${window.generateQRDataUrl(buildNarasumberQRText(n), 360, '#000000', '#ffffff')}" alt="QR Verifikasi ${n.kode}" class="cert-qr-img">`
+              : `<canvas class="cert-qr-canvas" width="360" height="360"></canvas>`}
           </div>
           <div class="cert-verify-code">${n.kode}</div>
           <div class="cert-verify-label">${isAward ? 'PENERIMA ANUGERAH' : peranLabel.toUpperCase()} BAN-PDM JABAR 2026</div>
@@ -585,7 +595,7 @@ function renderSingleNarasumberCertificate(n) {
   container.innerHTML = generateNarasumberCertHTML(n);
   const canvas = container.querySelector('.cert-qr-canvas');
   if (canvas && window.drawQRCode) {
-    window.drawQRCode(buildNarasumberQRText(n), canvas, 220, '#3b0813', '#ffffff');
+    window.drawQRCode(buildNarasumberQRText(n), canvas, 360, '#000000', '#ffffff');
   }
 }
 
@@ -610,8 +620,8 @@ window.printSingleNarasumberCert = function(id) {
     <html>
     <head>
       <title>Sertifikat ${target.peran || 'Narasumber'} - ${target.nama_lengkap} - RAKORDA II JABAR 2026</title>
-      <link rel="stylesheet" href="/css/style.css?v=2">
-      <script src="/js/qrcode.js"><\/script>
+      <link rel="stylesheet" href="/css/style.css?v=3">
+      <script src="/js/qrcode.js?v=2"><\/script>
       <style>
         @page {
           size: 330mm 215mm;
@@ -704,8 +714,8 @@ window.printAllNarasumberCerts = function(filterType) {
     <html>
     <head>
       <title>${docTitle}</title>
-      <link rel="stylesheet" href="/css/style.css?v=2">
-      <script src="/js/qrcode.js"><\/script>
+      <link rel="stylesheet" href="/css/style.css?v=3">
+      <script src="/js/qrcode.js?v=2"><\/script>
       <style>
         @page {
           size: 330mm 215mm;

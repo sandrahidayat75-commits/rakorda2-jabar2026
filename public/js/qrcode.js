@@ -454,32 +454,35 @@
     if (payload.length > 260) {
       payload = payload.substring(0, 257) + '...';
     }
+    function renderMatrixToCanvas(qrObj, targetCanvas, targetSize, dark, light) {
+      var count = qrObj.getModuleCount();
+      var quiet = 3; // ISO quiet zone agar 100% langsung terdeteksi kamera HP
+      var totalModules = count + quiet * 2;
+      var modPx = Math.max(4, Math.floor(targetSize / totalModules));
+      var realSize = totalModules * modPx;
+
+      targetCanvas.width = realSize;
+      targetCanvas.height = realSize;
+      var ctx = targetCanvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.fillStyle = light;
+      ctx.fillRect(0, 0, realSize, realSize);
+
+      ctx.fillStyle = dark;
+      for (var r = 0; r < count; r++) {
+        for (var c = 0; c < count; c++) {
+          if (qrObj.isDark(r, c)) {
+            ctx.fillRect((c + quiet) * modPx, (r + quiet) * modPx, modPx, modPx);
+          }
+        }
+      }
+    }
+
     try {
       var qr = new QRCode(0, 1); // Level L (max capacity up to 271 bytes)
       qr.addData(payload);
       qr.make();
-      var count = qr.getModuleCount();
-      var ctx = canvas.getContext('2d');
-      canvas.width = size;
-      canvas.height = size;
-      ctx.fillStyle = lightColor;
-      ctx.fillRect(0, 0, size, size);
-
-      var tileW = size / count;
-      var tileH = size / count;
-      ctx.fillStyle = darkColor;
-
-      for (var r = 0; r < count; r++) {
-        for (var c = 0; c < count; c++) {
-          if (qr.isDark(r, c)) {
-            var x = Math.round(c * tileW);
-            var y = Math.round(r * tileH);
-            var w = Math.ceil((c + 1) * tileW) - x;
-            var h = Math.ceil((r + 1) * tileH) - y;
-            ctx.fillRect(x, y, w, h);
-          }
-        }
-      }
+      renderMatrixToCanvas(qr, canvas, size, darkColor, lightColor);
       return true;
     } catch (e) {
       console.error("QR Code generation error, retrying compact payload:", e);
@@ -488,22 +491,7 @@
         var qr2 = new QRCode(0, 1);
         qr2.addData(fallback);
         qr2.make();
-        var count2 = qr2.getModuleCount();
-        var ctx2 = canvas.getContext('2d');
-        canvas.width = size;
-        canvas.height = size;
-        ctx2.fillStyle = lightColor;
-        ctx2.fillRect(0, 0, size, size);
-        var tileW2 = size / count2;
-        var tileH2 = size / count2;
-        ctx2.fillStyle = darkColor;
-        for (var r2 = 0; r2 < count2; r2++) {
-          for (var c2 = 0; c2 < count2; c2++) {
-            if (qr2.isDark(r2, c2)) {
-              ctx2.fillRect(Math.round(c2 * tileW2), Math.round(r2 * tileH2), Math.ceil((c2 + 1) * tileW2) - Math.round(c2 * tileW2), Math.ceil((r2 + 1) * tileH2) - Math.round(r2 * tileH2));
-            }
-          }
-        }
+        renderMatrixToCanvas(qr2, canvas, size, darkColor, lightColor);
         return true;
       } catch (e2) {
         console.error("QR fallback failed:", e2);
