@@ -34,23 +34,48 @@ function saveNarasumberToStorage() {
   }
 }
 
-function generateNextNarasumberCode() {
-  let maxNum = 0;
-  narasumberList.forEach(item => {
-    const m = String(item.kode || '').match(/(\d+)$/);
-    if (m) {
-      const num = parseInt(m[1], 10);
-      if (num > maxNum) maxNum = num;
-    }
-  });
-  return `RKD-NRS-${String(maxNum + 1).padStart(3, '0')}`;
+function isPenghargaanRole(peran) {
+  const p = String(peran || '').toLowerCase();
+  return p.includes('penghargaan') || p.includes('anugerah') || p.includes('apresiasi');
 }
 
-function generateDefaultCertNumber(kode) {
+function generateNextNarasumberCode(peran) {
+  const prefix = isPenghargaanRole(peran) ? 'RKD-PHG-' : 'RKD-NRS-';
+  let maxNum = 0;
+  narasumberList.forEach(item => {
+    if (String(item.kode || '').startsWith(prefix)) {
+      const m = String(item.kode || '').match(/(\d+)$/);
+      if (m) {
+        const num = parseInt(m[1], 10);
+        if (num > maxNum) maxNum = num;
+      }
+    }
+  });
+  return `${prefix}${String(maxNum + 1).padStart(3, '0')}`;
+}
+
+function generateDefaultCertNumber(kode, peran) {
   const m = String(kode || '').match(/(\d+)$/);
   const seq = m ? m[1] : String(narasumberList.length + 1).padStart(3, '0');
-  return `821.1/BAN-PDM-JBR/RKD-II/NRS/XII/2026/${seq}`;
+  const tag = isPenghargaanRole(peran) || String(kode || '').includes('PHG') ? 'PHG' : 'NRS';
+  return `821.1/BAN-PDM-JBR/RKD-II/${tag}/XII/2026/${seq}`;
 }
+
+window.onNarasumberPeranChange = function() {
+  const peran = document.getElementById('nrs-peran')?.value || 'Narasumber';
+  const materiLabel = document.getElementById('nrs-materi-label');
+  const materiInput = document.getElementById('nrs-materi');
+  const noSertInput = document.getElementById('nrs-no-sertifikat');
+  if (isPenghargaanRole(peran)) {
+    if (materiLabel) materiLabel.textContent = 'Kategori / Bidang Penghargaan (Opsional)';
+    if (materiInput) materiInput.placeholder = 'Contoh: Kabupaten/Kota Terbaik Pelaksanaan Akreditasi Tahun 2026';
+    if (noSertInput) noSertInput.placeholder = 'Otomatis: 821.1/BAN-PDM-JBR/RKD-II/PHG/XII/2026/001';
+  } else {
+    if (materiLabel) materiLabel.textContent = 'Materi / Topik Paparan (Opsional)';
+    if (materiInput) materiInput.placeholder = 'Contoh: Arah Kebijakan Nasional BSANP dan Persiapan Masa Peralihan Kelembagaan';
+    if (noSertInput) noSertInput.placeholder = 'Otomatis: 821.1/BAN-PDM-JBR/RKD-II/NRS/XII/2026/001';
+  }
+};
 
 window.initNarasumberModule = function() {
   loadNarasumberFromStorage();
@@ -89,7 +114,7 @@ window.handleNarasumberFormSubmit = function(event) {
         instansi: instansi,
         peran: peran || 'Narasumber',
         materi: materi,
-        nomor_sertifikat: noSertInput || existing.nomor_sertifikat || generateDefaultCertNumber(existing.kode),
+        nomor_sertifikat: noSertInput || existing.nomor_sertifikat || generateDefaultCertNumber(existing.kode, peran),
         updated_at: new Date().toISOString()
       };
       saveNarasumberToStorage();
@@ -100,7 +125,7 @@ window.handleNarasumberFormSubmit = function(event) {
   } else {
     // Mode Tambah Baru
     const id = 'nrs_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-    const kode = generateNextNarasumberCode();
+    const kode = generateNextNarasumberCode(peran);
     const newItem = {
       id: id,
       kode: kode,
@@ -110,14 +135,14 @@ window.handleNarasumberFormSubmit = function(event) {
       instansi: instansi,
       peran: peran || 'Narasumber',
       materi: materi,
-      nomor_sertifikat: noSertInput || generateDefaultCertNumber(kode),
+      nomor_sertifikat: noSertInput || generateDefaultCertNumber(kode, peran),
       created_at: new Date().toISOString()
     };
     narasumberList.push(newItem);
     saveNarasumberToStorage();
     currentSelectedNarasumber = newItem;
     resetNarasumberForm();
-    if (window.showToast) showToast(`Narasumber "${nama}" berhasil disimpan permanen!`, "success");
+    if (window.showToast) showToast(`Data ${peran || 'Narasumber'} "${nama}" berhasil disimpan permanen!`, "success");
   }
 
   renderNarasumberTable();
@@ -129,6 +154,7 @@ function resetNarasumberForm() {
   if (form) form.reset();
   const peranEl = document.getElementById('nrs-peran');
   if (peranEl) peranEl.value = 'Narasumber';
+  if (window.onNarasumberPeranChange) window.onNarasumberPeranChange();
 }
 
 window.editNarasumber = function(id) {
@@ -140,11 +166,12 @@ window.editNarasumber = function(id) {
   document.getElementById('nrs-jabatan').value = item.jabatan || '';
   document.getElementById('nrs-instansi').value = item.instansi || '';
   document.getElementById('nrs-peran').value = item.peran || 'Narasumber';
+  if (window.onNarasumberPeranChange) window.onNarasumberPeranChange();
   document.getElementById('nrs-materi').value = item.materi || '';
   document.getElementById('nrs-no-sertifikat').value = item.nomor_sertifikat || '';
 
   const formTitle = document.getElementById('nrs-form-title');
-  if (formTitle) formTitle.textContent = `✏️ Edit Data Narasumber: ${item.nama_lengkap}`;
+  if (formTitle) formTitle.textContent = `✏️ Edit Data: ${item.nama_lengkap}`;
 
   const submitBtn = document.getElementById('btn-nrs-submit');
   if (submitBtn) submitBtn.textContent = '💾 Simpan Perubahan';
@@ -160,10 +187,10 @@ window.cancelEditNarasumber = function() {
   resetNarasumberForm();
 
   const formTitle = document.getElementById('nrs-form-title');
-  if (formTitle) formTitle.textContent = '➕ Tambah Data Narasumber Baru (Manual)';
+  if (formTitle) formTitle.textContent = '➕ Tambah Data Narasumber / Penerima Penghargaan (Manual)';
 
   const submitBtn = document.getElementById('btn-nrs-submit');
-  if (submitBtn) submitBtn.textContent = '💾 Simpan Narasumber';
+  if (submitBtn) submitBtn.textContent = '💾 Simpan Data';
 
   const cancelBtn = document.getElementById('btn-nrs-cancel-edit');
   if (cancelBtn) cancelBtn.style.display = 'none';
@@ -195,14 +222,14 @@ window.deleteNarasumber = function(id) {
 function renderNarasumberTable() {
   const tbody = document.getElementById('narasumber-table-body');
   const countBadge = document.getElementById('narasumber-total-badge');
-  if (countBadge) countBadge.textContent = `Total: ${narasumberList.length} Narasumber`;
+  if (countBadge) countBadge.textContent = `Total: ${narasumberList.length} Data`;
   if (!tbody) return;
 
   if (narasumberList.length === 0) {
     tbody.innerHTML = `
       <tr>
         <td colspan="7" style="text-align:center; padding:28px; color:#64748b;">
-          Belum ada data narasumber. Silakan masukkan data narasumber pada formulir di atas — data otomatis tersimpan permanen selama tidak dihapus.
+          Belum ada data narasumber atau penerima penghargaan. Silakan masukkan pada formulir di atas — data otomatis tersimpan permanen selama tidak dihapus.
         </td>
       </tr>
     `;
@@ -210,6 +237,10 @@ function renderNarasumberTable() {
   }
 
   tbody.innerHTML = narasumberList.map((n, idx) => {
+    const isAward = isPenghargaanRole(n.peran);
+    const pillStyle = isAward
+      ? 'background:#fef3c7; color:#92400e; border:1px solid #f59e0b;'
+      : '';
     return `
       <tr>
         <td style="text-align:center; font-weight:700;">${idx + 1}</td>
@@ -223,13 +254,13 @@ function renderNarasumberTable() {
           ${n.jabatan ? `<div style="font-size:0.78rem; color:#64748b;">${n.jabatan}</div>` : ''}
         </td>
         <td style="text-align:center;">
-          <span class="cat-pill cat-ban">${n.peran || 'Narasumber'}</span>
+          <span class="cat-pill cat-ban" style="${pillStyle}">${isAward ? '🏆 ' : ''}${n.peran || 'Narasumber'}</span>
         </td>
         <td style="font-size:0.82rem; color:#334155; max-width:220px;">${n.materi || '<span style="color:#94a3b8;">-</span>'}</td>
         <td style="text-align:center;">
           <div style="display:flex; gap:4px; justify-content:center; flex-wrap:wrap;">
             <button class="btn btn-secondary btn-xs" onclick="previewNarasumberCert('${n.id}')" title="Lihat Pratinjau Sertifikat">📜 Lihat</button>
-            <button class="btn btn-gold btn-xs" onclick="printSingleNarasumberCert('${n.id}')" title="Cetak Sertifikat A4">🖨️ Cetak</button>
+            <button class="btn btn-gold btn-xs" onclick="printSingleNarasumberCert('${n.id}')" title="Cetak Sertifikat F4">🖨️ Cetak</button>
             <button class="btn btn-secondary btn-xs" onclick="editNarasumber('${n.id}')" title="Edit Data">✏️</button>
             <button class="btn btn-danger btn-xs" onclick="deleteNarasumber('${n.id}')" title="Hapus Data">🗑️</button>
           </div>
@@ -249,10 +280,10 @@ function populateNarasumberSelect(preferredId) {
     currentSelectedNarasumber = null;
     if (previewContainer) {
       previewContainer.innerHTML = `
-        <div style="text-align:center; padding:40px 20px; color:#64748b; background:#fffdf7; border:1px dashed #d4af37; border-radius:10px; width:100%;">
+        <div style="text-align:center; padding:40px 20px; color:#64748b; background:#ffffff; border:1px dashed #cbd5e1; border-radius:10px; width:100%;">
           <div style="font-size:2.4rem; margin-bottom:8px;">📜</div>
-          <div style="font-weight:700; color:#6b1426;">Pratinjau Sertifikat Narasumber (A4 Landscape)</div>
-          <div style="font-size:0.85rem; margin-top:4px;">Tambahkan data narasumber di atas untuk langsung melihat & mencetak sertifikatnya.</div>
+          <div style="font-weight:700; color:#4a0d1a;">Pratinjau Sertifikat Narasumber &amp; Penerima Penghargaan (F4 • Latar Putih Polos Tanpa Pinggiran)</div>
+          <div style="font-size:0.85rem; margin-top:4px;">Tambahkan data narasumber atau penerima penghargaan di atas untuk langsung melihat &amp; mencetak sertifikatnya.</div>
         </div>
       `;
     }
@@ -301,7 +332,9 @@ function buildNarasumberQRText(n) {
 }
 
 function generateNarasumberCertHTML(n) {
-  const certNumber = n.nomor_sertifikat || generateDefaultCertNumber(n.kode);
+  const peranLabel = n.peran || 'Narasumber';
+  const isAward = isPenghargaanRole(peranLabel);
+  const certNumber = n.nomor_sertifikat || generateDefaultCertNumber(n.kode, peranLabel);
   const certTheme = "Memperkuat SIGAP Jabar (Bersinergi, Gerak adaptif, Akuntable dan Profesional) guna menjaga Mutu Pendidikan di Provinsi Jawa Barat";
   const signer1Title = "Ketua BAN-PDM Provinsi Jawa Barat";
   const signer1Name = "Tata Sumitra Wirasasmita, S.Sgt., M.Mgt.";
@@ -309,49 +342,50 @@ function generateNarasumberCertHTML(n) {
   const signer2Name = "Dr. Sandra Taufik Hidayat, M.Ag.";
 
   const metaLine = [n.jabatan, n.instansi].filter(Boolean).join(' • ');
-  const peranLabel = n.peran || 'Narasumber';
-  const materiHtml = n.materi
-    ? `<div style="font-weight:700; color:#4a0d1a; font-size:9.8pt; margin-top:1.2mm;">Materi: "${n.materi}"</div>`
-    : '';
+  const mainHeading = isAward ? 'SERTIFIKAT PENGHARGAAN' : 'SERTIFIKAT';
+  const rolePillText = isAward
+    ? `${peranLabel.toUpperCase()} • RAKORDA II 2026`
+    : `${peranLabel.toUpperCase()} • RAKORDA II 2026`;
 
-  const batikSvg = typeof window.generateBatikCertSVG === 'function'
-    ? window.generateBatikCertSVG(String(n.id).replace(/[^a-zA-Z0-9_-]/g, ''))
+  const introLine = isAward
+    ? `Atas dedikasi, prestasi, dan kontribusi terbaik sebagai <strong>${peranLabel}</strong> pada kegiatan:`
+    : `Atas kontribusi pemikiran dan partisipasi aktif sebagai <strong>${peranLabel}</strong> dalam kegiatan:`;
+
+  const highlightHtml = n.materi
+    ? `<div class="cert-vip-highlight-box">${isAward ? 'Kategori Penghargaan' : 'Materi'}: &ldquo;${n.materi}&rdquo;</div>`
     : '';
 
   return `
-    <div class="cert-f4-landscape" id="cert-nrs-${n.id}">
-      <!-- HIASAN MOTIF BATIK KREM/GOLD + SEDIKIT BURGUNDY (TANPA GARIS PINGGIR) -->
-      ${batikSvg}
-
-      <!-- HEADER -->
-      <div class="cert-header">
-        <div class="cert-logos-line" style="justify-content:center;">
-          <img src="/assets/logo-rakorda-official.png?v=3" alt="RAKORDA II 2026" class="cert-logo-official">
-        </div>
-        <div class="cert-title-main">SERTIFIKAT</div>
-        <div class="cert-number">Nomor : ${certNumber}</div>
+    <div class="cert-f4-white-vip" id="cert-nrs-${n.id}">
+      <!-- HEADER PUTIH POLOS TANPA GARIS PINGGIR + LOGO RAKORDA -->
+      <div class="cert-vip-header">
+        <img src="/assets/logo-rakorda-official.png?v=3" alt="Logo RAKORDA II 2026" class="cert-vip-logo">
+        <div class="cert-vip-org">BADAN AKREDITASI NASIONAL PENDIDIKAN ANAK USIA DINI, PENDIDIKAN DASAR, DAN PENDIDIKAN MENENGAH • PROVINSI JAWA BARAT</div>
+        <div class="cert-vip-title">${mainHeading}</div>
+        <div class="cert-vip-role-pill">${rolePillText}</div>
+        <div class="cert-vip-divider"></div>
+        <div class="cert-vip-number">Nomor : ${certNumber}</div>
       </div>
 
       <!-- BODY -->
-      <div class="cert-body">
-        <div class="cert-given-to">Diberikan kepada :</div>
-        <div class="cert-participant-name">${n.nama_lengkap}</div>
-        ${metaLine ? `<div class="cert-participant-meta">${metaLine}</div>` : ''}
+      <div class="cert-vip-body">
+        <div class="cert-vip-given">Diberikan dengan hormat kepada :</div>
+        <div><span class="cert-vip-name">${n.nama_lengkap}</span></div>
+        ${metaLine ? `<div class="cert-vip-meta">${metaLine}</div>` : ''}
 
-        <div class="cert-description">
-          Atas partisipasi aktif dan kontribusinya sebagai <strong>${peranLabel}</strong> dalam kegiatan:
-          <div class="cert-event-name">RAPAT KOORDINASI DAERAH II TAHUN 2026</div>
-          <div class="cert-event-name" style="font-size:11pt; color:#6b1426;">BAN-PDM PROVINSI JAWA BARAT</div>
-          ${materiHtml}
-          <div class="cert-event-theme">Tema: "${certTheme}"</div>
-          <div class="cert-event-meta">
-            Diselenggarakan pada tanggal <strong>6 – 8 Desember 2026</strong> di HARRIS Hotel & Conventions Festival Citylink, Bandung.
+        <div class="cert-vip-desc">
+          ${introLine}
+          <div class="cert-vip-event">RAPAT KOORDINASI DAERAH (RAKORDA) II BAN-PDM PROVINSI JAWA BARAT TAHUN 2026</div>
+          ${highlightHtml}
+          <div class="cert-vip-theme">Tema: &ldquo;${certTheme}&rdquo;</div>
+          <div class="cert-vip-date-loc">
+            Diselenggarakan pada tanggal 6 – 8 Desember 2026 di HARRIS Hotel &amp; Conventions Festival Citylink, Bandung.
           </div>
         </div>
       </div>
 
-      <!-- FOOTER / TANDA TANGAN & CAP RESMI (TANPA NIP) + QR IDENTITAS NARASUMBER -->
-      <div class="cert-footer">
+      <!-- FOOTER / TTD KETUA PELAKSANA + QR + TTD & CAP KETUA BAN-PDM -->
+      <div class="cert-vip-footer">
         <div class="cert-sig-block">
           <div class="cert-sig-title">${signer2Title}</div>
           <div class="cert-sig-space">
@@ -361,7 +395,7 @@ function generateNarasumberCertHTML(n) {
         </div>
 
         <div class="cert-security-seal">
-          <div class="cert-qr-verify">
+          <div class="cert-vip-qr-wrap">
             <canvas class="cert-qr-canvas" width="220" height="220"></canvas>
           </div>
           <div class="cert-verify-code">${n.kode}</div>
@@ -429,15 +463,17 @@ window.printSingleNarasumberCert = function(id) {
           height: auto !important;
           min-height: auto !important;
         }
-        .cert-f4-landscape {
+        .cert-f4-landscape, .cert-f4-white-vip {
           flex-shrink: 0 !important;
           width: 330mm !important;
           height: 215mm !important;
           min-height: 215mm !important;
           max-height: 215mm !important;
           margin: 0 !important;
+          background: #ffffff !important;
           box-shadow: none !important;
           border: none !important;
+          outline: none !important;
           break-after: page;
           page-break-after: always;
           break-inside: avoid;
@@ -445,7 +481,7 @@ window.printSingleNarasumberCert = function(id) {
           -webkit-print-color-adjust: exact;
           print-color-adjust: exact;
         }
-        .cert-f4-landscape:last-of-type {
+        .cert-f4-landscape:last-of-type, .cert-f4-white-vip:last-of-type {
           break-after: auto !important;
           page-break-after: auto !important;
         }
@@ -508,15 +544,17 @@ window.printAllNarasumberCerts = function() {
           height: auto !important;
           min-height: auto !important;
         }
-        .cert-f4-landscape {
+        .cert-f4-landscape, .cert-f4-white-vip {
           flex-shrink: 0 !important;
           width: 330mm !important;
           height: 215mm !important;
           min-height: 215mm !important;
           max-height: 215mm !important;
           margin: 0 !important;
+          background: #ffffff !important;
           box-shadow: none !important;
           border: none !important;
+          outline: none !important;
           break-after: page;
           page-break-after: always;
           break-inside: avoid;
@@ -524,7 +562,7 @@ window.printAllNarasumberCerts = function() {
           -webkit-print-color-adjust: exact;
           print-color-adjust: exact;
         }
-        .cert-f4-landscape:last-of-type {
+        .cert-f4-landscape:last-of-type, .cert-f4-white-vip:last-of-type {
           break-after: auto !important;
           page-break-after: auto !important;
         }

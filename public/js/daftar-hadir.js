@@ -129,10 +129,13 @@ function getNarasumberListForDH() {
 
 function getParticipantsByUnsur(unsurKey) {
   if (unsurKey === 'NARASUMBER') {
-    const list = getNarasumberListForDH();
+    const list = getNarasumberListForDH().filter(n => {
+      const peran = String(n.peran || 'Narasumber').toLowerCase();
+      return !peran.includes('penghargaan') && !peran.includes('anugerah') && !peran.includes('apresiasi');
+    });
     return list.map((n, i) => ({
       nomor_peserta: n.kode || `RKD-NRS-${String(i + 1).padStart(3, '0')}`,
-      nama_lengkap: n.nama || '',
+      nama_lengkap: n.nama_lengkap || n.nama || '',
       instansi: n.instansi || '',
       jabatan: n.jabatan || n.peran || 'Narasumber',
       kategori: n.peran || 'Narasumber'

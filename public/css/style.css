@@ -1531,6 +1531,194 @@ body {
 .cert-verify-code { font-family: monospace; font-size: 6pt; font-weight: 800; color: var(--primary-burgundy); margin-top: 0.8mm; letter-spacing: 0.4px; }
 .cert-verify-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 5pt; font-weight: 700; color: #64748b; margin-top: 0.3mm; }
 
+/* ============================================================================
+   SERTIFIKAT KHUSUS NARASUMBER & PENERIMA PENGHARGAAN
+   F4 LANDSCAPE (330mm x 215mm) — LATAR PUTIH POLOS TANPA GARIS PINGGIR
+   ============================================================================ */
+.cert-f4-white-vip {
+  width: 330mm;
+  height: 215mm;
+  background: #ffffff !important;
+  position: relative;
+  padding: 14mm 26mm 14mm 26mm;
+  border: none !important;
+  outline: none !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  color: #1e293b;
+  font-family: Georgia, "Times New Roman", serif;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.cert-vip-header {
+  text-align: center;
+  position: relative;
+  z-index: 5;
+}
+
+.cert-vip-logo {
+  height: 24mm !important;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 2.8mm auto;
+}
+
+.cert-vip-org {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 3mm;
+}
+
+.cert-vip-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 27pt;
+  font-weight: 700;
+  color: #4a0d1a;
+  letter-spacing: 4.5px;
+  line-height: 1.08;
+  margin-bottom: 2mm;
+}
+
+.cert-vip-role-pill {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 8.6pt;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #6b1426;
+  background: #fdf8eb;
+  border: 1px solid #d4af37;
+  border-radius: 999px;
+  padding: 1.3mm 6.5mm;
+  margin-bottom: 2.2mm;
+}
+
+.cert-vip-divider {
+  width: 66mm;
+  height: 0.7mm;
+  background: linear-gradient(90deg, transparent, #c9a227, #6b1426, #c9a227, transparent);
+  margin: 0 auto 2mm auto;
+}
+
+.cert-vip-number {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 9pt;
+  color: #64748b;
+  letter-spacing: 1.2px;
+  font-weight: 600;
+}
+
+.cert-vip-body {
+  text-align: center;
+  position: relative;
+  z-index: 5;
+  margin: 1mm 0;
+}
+
+.cert-vip-given {
+  font-size: 10.5pt;
+  font-style: italic;
+  color: #475569;
+  margin-bottom: 1.8mm;
+}
+
+.cert-vip-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23.5pt;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  padding: 0 8mm 1.5mm 8mm;
+  border-bottom: 1.5px solid #c9a227;
+  margin-bottom: 2mm;
+}
+
+.cert-vip-meta {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 9.8pt;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 2.8mm;
+}
+
+.cert-vip-desc {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 10pt;
+  line-height: 1.5;
+  max-width: 242mm;
+  margin: 0 auto;
+  color: #334155;
+}
+
+.cert-vip-highlight-box {
+  display: inline-block;
+  margin: 2mm auto 1.4mm auto;
+  padding: 1.8mm 6.5mm;
+  background: #f8fafc;
+  border-left: 3px solid #c9a227;
+  border-right: 3px solid #c9a227;
+  border-radius: 2mm;
+  font-size: 10.2pt;
+  font-weight: 800;
+  color: #4a0d1a;
+  max-width: 225mm;
+}
+
+.cert-vip-event {
+  font-weight: 800;
+  color: #6b1426;
+  font-size: 11.4pt;
+  margin-top: 1.2mm;
+  letter-spacing: 0.4px;
+}
+
+.cert-vip-theme {
+  font-style: italic;
+  color: #64748b;
+  font-size: 8.8pt;
+  margin-top: 0.9mm;
+}
+
+.cert-vip-date-loc {
+  font-weight: 700;
+  color: #1e293b;
+  margin-top: 1.1mm;
+  font-size: 9.2pt;
+}
+
+.cert-vip-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  position: relative;
+  z-index: 5;
+  padding: 0 18mm;
+}
+
+.cert-vip-qr-wrap {
+  width: 19mm;
+  height: 19mm;
+  background: #ffffff;
+  padding: 0.6mm;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.5mm;
+}
+.cert-vip-qr-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
 /* MODALS */
 .modal-backdrop {
   position: fixed;
