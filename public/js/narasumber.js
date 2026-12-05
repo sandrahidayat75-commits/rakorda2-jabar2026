@@ -359,7 +359,7 @@ function generateNarasumberCertHTML(n) {
     <div class="cert-f4-white-vip" id="cert-nrs-${n.id}">
       <!-- HEADER PUTIH POLOS TANPA GARIS PINGGIR + LOGO RAKORDA -->
       <div class="cert-vip-header">
-        <img src="/assets/logo-rakorda-official.png?v=3" alt="Logo RAKORDA II 2026" class="cert-vip-logo">
+        <img src="/assets/logo-rakorda-official.png?v=4" alt="Logo RAKORDA II 2026" class="cert-vip-logo">
         <div class="cert-vip-org">BADAN AKREDITASI NASIONAL PENDIDIKAN ANAK USIA DINI, PENDIDIKAN DASAR, DAN PENDIDIKAN MENENGAH • PROVINSI JAWA BARAT</div>
         <div class="cert-vip-title">${mainHeading}</div>
         <div class="cert-vip-role-pill">${rolePillText}</div>

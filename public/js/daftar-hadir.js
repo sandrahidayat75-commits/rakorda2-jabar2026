@@ -425,7 +425,7 @@ function buildSingleUnsurPrintSection(cfg, opts, isFirstSection) {
   return `
     <section class="dh-section ${isFirstSection ? '' : 'page-break'}">
       <div class="kop-header">
-        <img src="${window.location.origin}/assets/logo-rakorda-official.png?v=3" alt="Logo RAKORDA II" class="kop-logo">
+        <img src="${window.location.origin}/assets/logo-rakorda-official.png?v=4" alt="Logo RAKORDA II" class="kop-logo">
         <div class="kop-text">
           <h2>BADAN AKREDITASI NASIONAL PENDIDIKAN ANAK USIA DINI, PENDIDIKAN DASAR, DAN PENDIDIKAN MENENGAH (BAN-PDM)</h2>
           <h3>PROVINSI JAWA BARAT</h3>

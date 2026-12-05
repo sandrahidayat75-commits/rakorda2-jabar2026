@@ -455,7 +455,7 @@ function generatePortraitCardHTML(p) {
       <div class="card-lanyard-slot"></div>
 
       <!-- BIG OFFICIAL RAKORDA BRAND LOGO -->
-      <img src="/assets/logo-rakorda-official.png?v=3" alt="RAKORDA II 2026 BAN-PDM" class="card-top-official-logo">
+      <img src="/assets/logo-rakorda-official.png?v=4" alt="RAKORDA II 2026 BAN-PDM" class="card-top-official-logo">
       <div class="card-ban-text-line">PROVINSI JAWA BARAT</div>
       <div class="card-gold-divider"></div>
 
@@ -805,7 +805,7 @@ function generateCertHTML(p) {
       <!-- HEADER -->
       <div class="cert-header">
         <div class="cert-logos-line" style="justify-content:center;">
-          <img src="/assets/logo-rakorda-official.png?v=3" alt="RAKORDA II 2026" class="cert-logo-official">
+          <img src="/assets/logo-rakorda-official.png?v=4" alt="RAKORDA II 2026" class="cert-logo-official">
         </div>
         <div class="cert-title-main">SERTIFIKAT</div>
         <div class="cert-number">Nomor : ${certNumber}</div>
