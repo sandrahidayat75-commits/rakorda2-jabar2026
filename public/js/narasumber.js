@@ -5,24 +5,161 @@
  */
 
 const NARASUMBER_STORAGE_KEY = 'RAKORDA2026_NARASUMBER_LIST';
+const AWARDS_SEEDED_FLAG = 'RAKORDA2026_AWARDS_SEEDED_V1';
 let narasumberList = [];
 let editingNarasumberId = null;
 let currentSelectedNarasumber = null;
 
+const DESK_PENDAMPINGAN_MANDIRI =
+  'Atas komitmen dan peran aktif dalam memberikan pendampingan akreditasi secara mandiri kepada satuan pendidikan, sebagai upaya memperkuat budaya mutu dan meningkatkan kesiapan satuan pendidikan dalam pelaksanaan akreditasi.';
+
+const DESK_KOLABORASI_ORMIT =
+  'Atas dukungan, kolaborasi, dan sinergi yang nyata bersama BAN-PDM Provinsi Jawa Barat dalam memperkuat penjaminan dan peningkatan mutu pendidikan.';
+
+const DEFAULT_AWARDS_2026 = [
+  {
+    id: 'award_2026_01',
+    kode: 'RKD-PHG-001',
+    qr_code: 'RKD26-RKD-PHG-001',
+    nama_lengkap: 'DINAS PENDIDIKAN KABUPATEN BOGOR',
+    jabatan: '',
+    instansi: 'Dinas Pendidikan Kabupaten Bogor',
+    peran: 'Penerima Penghargaan / Anugerah',
+    materi: 'PENDAMPINGAN AKREDITASI MANDIRI',
+    deskripsi: DESK_PENDAMPINGAN_MANDIRI,
+    nomor_sertifikat: '821.1/BAN-PDM-JBR/RKD-II/PHG/XII/2026/001'
+  },
+  {
+    id: 'award_2026_02',
+    kode: 'RKD-PHG-002',
+    qr_code: 'RKD26-RKD-PHG-002',
+    nama_lengkap: 'DINAS PENDIDIKAN KOTA BEKASI',
+    jabatan: '',
+    instansi: 'Dinas Pendidikan Kota Bekasi',
+    peran: 'Penerima Penghargaan / Anugerah',
+    materi: 'PENDAMPINGAN AKREDITASI MANDIRI',
+    deskripsi: DESK_PENDAMPINGAN_MANDIRI,
+    nomor_sertifikat: '821.1/BAN-PDM-JBR/RKD-II/PHG/XII/2026/002'
+  },
+  {
+    id: 'award_2026_03',
+    kode: 'RKD-PHG-003',
+    qr_code: 'RKD26-RKD-PHG-003',
+    nama_lengkap: 'DINAS PENDIDIKAN KOTA CIMAHI',
+    jabatan: '',
+    instansi: 'Dinas Pendidikan Kota Cimahi',
+    peran: 'Penerima Penghargaan / Anugerah',
+    materi: 'PENDAMPINGAN AKREDITASI MANDIRI',
+    deskripsi: DESK_PENDAMPINGAN_MANDIRI,
+    nomor_sertifikat: '821.1/BAN-PDM-JBR/RKD-II/PHG/XII/2026/003'
+  },
+  {
+    id: 'award_2026_04',
+    kode: 'RKD-PHG-004',
+    qr_code: 'RKD26-RKD-PHG-004',
+    nama_lengkap: 'DINAS PENDIDIKAN KABUPATEN SUMEDANG',
+    jabatan: '',
+    instansi: 'Dinas Pendidikan Kabupaten Sumedang',
+    peran: 'Penerima Penghargaan / Anugerah',
+    materi: 'PENDAMPINGAN AKREDITASI MANDIRI',
+    deskripsi: DESK_PENDAMPINGAN_MANDIRI,
+    nomor_sertifikat: '821.1/BAN-PDM-JBR/RKD-II/PHG/XII/2026/004'
+  },
+  {
+    id: 'award_2026_05',
+    kode: 'RKD-PHG-005',
+    qr_code: 'RKD26-RKD-PHG-005',
+    nama_lengkap: 'DINAS PENDIDIKAN KOTA SUKABUMI',
+    jabatan: '',
+    instansi: 'Dinas Pendidikan Kota Sukabumi',
+    peran: 'Penerima Penghargaan / Anugerah',
+    materi: 'PENDAMPINGAN AKREDITASI MANDIRI',
+    deskripsi: DESK_PENDAMPINGAN_MANDIRI,
+    nomor_sertifikat: '821.1/BAN-PDM-JBR/RKD-II/PHG/XII/2026/005'
+  },
+  {
+    id: 'award_2026_06',
+    kode: 'RKD-PHG-006',
+    qr_code: 'RKD26-RKD-PHG-006',
+    nama_lengkap: 'DINAS PENDIDIKAN KABUPATEN BANDUNG',
+    jabatan: '',
+    instansi: 'Dinas Pendidikan Kabupaten Bandung',
+    peran: 'Penerima Penghargaan / Anugerah',
+    materi: 'PENDAMPINGAN AKREDITASI MANDIRI',
+    deskripsi: DESK_PENDAMPINGAN_MANDIRI,
+    nomor_sertifikat: '821.1/BAN-PDM-JBR/RKD-II/PHG/XII/2026/006'
+  },
+  {
+    id: 'award_2026_07',
+    kode: 'RKD-PHG-007',
+    qr_code: 'RKD26-RKD-PHG-007',
+    nama_lengkap: 'DINAS PENDIDIKAN KOTA BANDUNG',
+    jabatan: '',
+    instansi: 'Dinas Pendidikan Kota Bandung',
+    peran: 'Penerima Penghargaan / Anugerah',
+    materi: 'PENDAMPINGAN AKREDITASI MANDIRI',
+    deskripsi: DESK_PENDAMPINGAN_MANDIRI,
+    nomor_sertifikat: '821.1/BAN-PDM-JBR/RKD-II/PHG/XII/2026/007'
+  },
+  {
+    id: 'award_2026_08',
+    kode: 'RKD-PHG-008',
+    qr_code: 'RKD26-RKD-PHG-008',
+    nama_lengkap: 'BBPMP PROVINSI JAWA BARAT',
+    jabatan: '',
+    instansi: 'BBPMP Provinsi Jawa Barat',
+    peran: 'Penerima Penghargaan / Anugerah',
+    materi: 'KOLABORASI DAN SINERGI TERBAIK',
+    deskripsi: DESK_KOLABORASI_ORMIT,
+    nomor_sertifikat: '821.1/BAN-PDM-JBR/RKD-II/PHG/XII/2026/008'
+  },
+  {
+    id: 'award_2026_09',
+    kode: 'RKD-PHG-009',
+    qr_code: 'RKD26-RKD-PHG-009',
+    nama_lengkap: 'PGRI PROVINSI JAWA BARAT',
+    jabatan: '',
+    instansi: 'PGRI Provinsi Jawa Barat',
+    peran: 'Penerima Penghargaan / Anugerah',
+    materi: 'ORGANISASI MITRA DENGAN KOLABORASI DAN SINERGI TERBAIK',
+    deskripsi: DESK_KOLABORASI_ORMIT,
+    nomor_sertifikat: '821.1/BAN-PDM-JBR/RKD-II/PHG/XII/2026/009'
+  }
+];
+
 function loadNarasumberFromStorage() {
+  narasumberList = [];
   try {
     const raw = localStorage.getItem(NARASUMBER_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
         narasumberList = parsed;
-        return;
       }
     }
   } catch (e) {
     console.error("Gagal membaca data narasumber:", e);
   }
-  narasumberList = [];
+
+  // Seed 9 data resmi Penerima Penghargaan / Anugerah RAKORDA II 2026 otomatis sekali
+  try {
+    const alreadySeeded = localStorage.getItem(AWARDS_SEEDED_FLAG);
+    if (!alreadySeeded || narasumberList.length === 0) {
+      const existingIds = new Set(narasumberList.map(x => String(x.id)));
+      const existingNames = new Set(narasumberList.map(x => String(x.nama_lengkap || '').trim().toUpperCase()));
+      let added = false;
+      DEFAULT_AWARDS_2026.forEach(item => {
+        if (!existingIds.has(item.id) && !existingNames.has(item.nama_lengkap.toUpperCase())) {
+          narasumberList.push({ ...item, created_at: new Date().toISOString() });
+          added = true;
+        }
+      });
+      localStorage.setItem(AWARDS_SEEDED_FLAG, '1');
+      if (added) saveNarasumberToStorage();
+    }
+  } catch (e) {
+    console.warn("Gagal seed data penghargaan bawaan:", e);
+  }
 }
 
 function saveNarasumberToStorage() {
@@ -222,7 +359,14 @@ window.deleteNarasumber = function(id) {
 function renderNarasumberTable() {
   const tbody = document.getElementById('narasumber-table-body');
   const countBadge = document.getElementById('narasumber-total-badge');
-  if (countBadge) countBadge.textContent = `Total: ${narasumberList.length} Data`;
+  const awardCount = narasumberList.filter(n => isPenghargaanRole(n.peran)).length;
+  const nrsCount = narasumberList.length - awardCount;
+  if (countBadge) countBadge.textContent = `Total: ${narasumberList.length} Data (${awardCount} Penghargaan • ${nrsCount} Narasumber)`;
+
+  const btnPrintAwards = document.getElementById('btn-print-all-awards');
+  const btnPrintNrs = document.getElementById('btn-print-all-nrs');
+  if (btnPrintAwards) btnPrintAwards.textContent = `🏆 Cetak Semua Penghargaan (${awardCount})`;
+  if (btnPrintNrs) btnPrintNrs.textContent = `🎤 Cetak Semua Narasumber (${nrsCount})`;
   if (!tbody) return;
 
   if (narasumberList.length === 0) {
@@ -335,25 +479,58 @@ function generateNarasumberCertHTML(n) {
   const peranLabel = n.peran || 'Narasumber';
   const isAward = isPenghargaanRole(peranLabel);
   const certNumber = n.nomor_sertifikat || generateDefaultCertNumber(n.kode, peranLabel);
-  const certTheme = "Memperkuat SIGAP Jabar (Bersinergi, Gerak adaptif, Akuntable dan Profesional) guna menjaga Mutu Pendidikan di Provinsi Jawa Barat";
+  const certTheme = "PERKUAT SIGAP JABAR: BERSINERGI, GERAK ADAPTIF, AKUNTABEL DAN PROFESIONAL UNTUK PENJAMINAN MUTU PENDIDIKAN";
   const signer1Title = "Ketua BAN-PDM Provinsi Jawa Barat";
   const signer1Name = "Tata Sumitra Wirasasmita, S.Sgt., M.Mgt.";
   const signer2Title = "Ketua Pelaksana RAKORDA II<br>BAN PDM Prov. Jawa Barat 2026";
   const signer2Name = "Dr. Sandra Taufik Hidayat, M.Ag.";
 
-  const metaLine = [n.jabatan, n.instansi].filter(Boolean).join(' • ');
-  const mainHeading = isAward ? 'SERTIFIKAT PENGHARGAAN' : 'SERTIFIKAT';
+  // Hindari pengulangan instansi jika nama penerima sudah berupa nama instansi
+  const namaUpper = String(n.nama_lengkap || '').trim().toUpperCase();
+  const instUpper = String(n.instansi || '').trim().toUpperCase();
+  const metaParts = [];
+  if (n.jabatan) metaParts.push(n.jabatan);
+  if (n.instansi && instUpper !== namaUpper) metaParts.push(n.instansi);
+  const metaLine = metaParts.join(' • ');
+
+  const mainHeading = 'PENGHARGAAN DAN APRESIASI';
   const rolePillText = isAward
-    ? `${peranLabel.toUpperCase()} • RAKORDA II 2026`
-    : `${peranLabel.toUpperCase()} • RAKORDA II 2026`;
+    ? 'MALAM ANUGERAH • RAKORDA II BAN-PDM JABAR 2026'
+    : `${peranLabel.toUpperCase()} • RAKORDA II BAN-PDM JABAR 2026`;
 
-  const introLine = isAward
-    ? `Atas dedikasi, prestasi, dan kontribusi terbaik sebagai <strong>${peranLabel}</strong> pada kegiatan:`
-    : `Atas kontribusi pemikiran dan partisipasi aktif sebagai <strong>${peranLabel}</strong> dalam kegiatan:`;
-
-  const highlightHtml = n.materi
-    ? `<div class="cert-vip-highlight-box">${isAward ? 'Kategori Penghargaan' : 'Materi'}: &ldquo;${n.materi}&rdquo;</div>`
-    : '';
+  let bodyDescHtml = '';
+  if (isAward) {
+    const customDesk = n.deskripsi || (
+      String(n.materi || '').toLowerCase().includes('kolaborasi')
+        ? DESK_KOLABORASI_ORMIT
+        : DESK_PENDAMPINGAN_MANDIRI
+    );
+    const awardTitle = n.materi || 'PENGHARGAAN DAN APRESIASI RAKORDA II 2026';
+    bodyDescHtml = `
+      <div style="max-width:242mm; margin:0 auto; line-height:1.52;">${customDesk}</div>
+      <div style="font-size:9.2pt; font-weight:700; color:#475569; margin-top:2.2mm; letter-spacing:0.6px; text-transform:uppercase;">Dengan Anugerah :</div>
+      <div class="cert-vip-highlight-box">${awardTitle}</div>
+      <div class="cert-vip-date-loc" style="font-weight:600; color:#334155; margin-top:1.5mm;">
+        Dalam rangkaian kegiatan <strong>Rapat Koordinasi Daerah (RAKORDA) II BAN-PDM Provinsi Jawa Barat Tahun 2026</strong>.
+      </div>
+      <div class="cert-vip-date-loc" style="margin-top:0.8mm;">
+        Bandung, 6–8 Desember 2026
+      </div>
+    `;
+  } else {
+    const materiBox = n.materi
+      ? `<div class="cert-vip-highlight-box">Materi: &ldquo;${n.materi}&rdquo;</div>`
+      : '';
+    bodyDescHtml = `
+      Atas kontribusi, dukungan, dan kesediaannya menjadi <strong>${peranLabel.toUpperCase()}</strong> dalam kegiatan:
+      <div class="cert-vip-event">RAPAT KOORDINASI DAERAH (RAKORDA) II BAN-PDM PROVINSI JAWA BARAT TAHUN 2026</div>
+      ${materiBox}
+      <div class="cert-vip-theme">Tema: &ldquo;${certTheme}&rdquo;</div>
+      <div class="cert-vip-date-loc">
+        Bandung, 6–8 Desember 2026 • HARRIS Hotel &amp; Conventions Festival Citylink, Bandung
+      </div>
+    `;
+  }
 
   return `
     <div class="cert-f4-white-vip" id="cert-nrs-${n.id}">
@@ -369,18 +546,12 @@ function generateNarasumberCertHTML(n) {
 
       <!-- BODY -->
       <div class="cert-vip-body">
-        <div class="cert-vip-given">Diberikan dengan hormat kepada :</div>
+        <div class="cert-vip-given">Diberikan kepada :</div>
         <div><span class="cert-vip-name">${n.nama_lengkap}</span></div>
         ${metaLine ? `<div class="cert-vip-meta">${metaLine}</div>` : ''}
 
         <div class="cert-vip-desc">
-          ${introLine}
-          <div class="cert-vip-event">RAPAT KOORDINASI DAERAH (RAKORDA) II BAN-PDM PROVINSI JAWA BARAT TAHUN 2026</div>
-          ${highlightHtml}
-          <div class="cert-vip-theme">Tema: &ldquo;${certTheme}&rdquo;</div>
-          <div class="cert-vip-date-loc">
-            Diselenggarakan pada tanggal 6 – 8 Desember 2026 di HARRIS Hotel &amp; Conventions Festival Citylink, Bandung.
-          </div>
+          ${bodyDescHtml}
         </div>
       </div>
 
@@ -399,7 +570,7 @@ function generateNarasumberCertHTML(n) {
             <canvas class="cert-qr-canvas" width="220" height="220"></canvas>
           </div>
           <div class="cert-verify-code">${n.kode}</div>
-          <div class="cert-verify-label">${peranLabel.toUpperCase()} RAKORDA II BAN PDM JABAR 2026</div>
+          <div class="cert-verify-label">${isAward ? 'PENERIMA ANUGERAH' : peranLabel.toUpperCase()} RAKORDA II BAN PDM JABAR 2026</div>
         </div>
 
         <div class="cert-sig-block">
@@ -504,21 +675,33 @@ window.printSingleNarasumberCert = function(id) {
   printWindow.document.close();
 };
 
-window.printAllNarasumberCerts = function() {
-  if (narasumberList.length === 0) {
-    if (window.showToast) showToast("Belum ada data narasumber untuk dicetak.", "warning");
+window.printAllNarasumberCerts = function(filterType) {
+  let targetList = narasumberList;
+  let docTitle = 'Cetak Seluruh Sertifikat Narasumber & Penghargaan (F4) - RAKORDA II JABAR 2026';
+
+  if (filterType === 'PENGHARGAAN') {
+    targetList = narasumberList.filter(n => isPenghargaanRole(n.peran));
+    docTitle = 'Cetak Seluruh Sertifikat Penghargaan & Anugerah (F4) - RAKORDA II JABAR 2026';
+  } else if (filterType === 'NARASUMBER') {
+    targetList = narasumberList.filter(n => !isPenghargaanRole(n.peran));
+    docTitle = 'Cetak Seluruh Sertifikat Narasumber (F4) - RAKORDA II JABAR 2026';
+  }
+
+  if (targetList.length === 0) {
+    const label = filterType === 'NARASUMBER' ? 'narasumber' : (filterType === 'PENGHARGAAN' ? 'penerima penghargaan' : 'data');
+    if (window.showToast) showToast(`Belum ada data ${label} untuk dicetak.`, "warning");
     return;
   }
 
   const printWindow = window.open('', '_blank');
   if (!printWindow) {
-    alert("Popup diblokir browser. Izinkan popup untuk mencetak sertifikat narasumber.");
+    alert("Popup diblokir browser. Izinkan popup untuk mencetak sertifikat.");
     return;
   }
 
   let certsHtml = '';
   const qrPayloads = {};
-  narasumberList.forEach(n => {
+  targetList.forEach(n => {
     certsHtml += generateNarasumberCertHTML(n);
     qrPayloads[n.id] = buildNarasumberQRText(n);
   });
@@ -527,7 +710,7 @@ window.printAllNarasumberCerts = function() {
     <!DOCTYPE html>
     <html>
     <head>
-      <title>Cetak Seluruh Sertifikat Narasumber (A4 Landscape) - RAKORDA II JABAR 2026</title>
+      <title>${docTitle}</title>
       <link rel="stylesheet" href="/css/style.css">
       <script src="/js/qrcode.js"><\/script>
       <style>
@@ -572,7 +755,7 @@ window.printAllNarasumberCerts = function() {
       ${certsHtml}
       <script>
         window.onload = function() {
-          const list = ${JSON.stringify(narasumberList)};
+          const list = ${JSON.stringify(targetList)};
           const payloads = ${JSON.stringify(qrPayloads)};
           list.forEach(n => {
             const certEl = document.getElementById('cert-nrs-' + n.id);

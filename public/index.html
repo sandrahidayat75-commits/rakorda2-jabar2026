@@ -558,8 +558,9 @@
           <p>Format sertifikat khusus berbeda dari peserta: latar putih polos tanpa garis pinggir, logo RAKORDA, serta TTD &amp; cap resmi Ketua BAN-PDM &amp; Ketua Pelaksana.</p>
         </div>
         <div class="section-actions">
-          <button class="btn btn-gold btn-sm" onclick="printSingleNarasumberCert()">🖨️ Cetak Sertifikat Terpilih (F4)</button>
-          <button class="btn btn-primary btn-sm" onclick="printAllNarasumberCerts()">📑 Cetak Semua Sertifikat (F4)</button>
+          <button class="btn btn-gold btn-sm" onclick="printSingleNarasumberCert()">🖨️ Cetak Terpilih (F4)</button>
+          <button id="btn-print-all-awards" class="btn btn-primary btn-sm" style="background:#b45309; color:#fff;" onclick="printAllNarasumberCerts('PENGHARGAAN')">🏆 Cetak Semua Penghargaan (9)</button>
+          <button id="btn-print-all-nrs" class="btn btn-secondary btn-sm" onclick="printAllNarasumberCerts('NARASUMBER')">🎤 Cetak Semua Narasumber (0)</button>
         </div>
       </div>
 
@@ -591,6 +592,7 @@
               <label class="form-label">Jenis / Peran di Sertifikat *</label>
               <select id="nrs-peran" class="form-select" onchange="onNarasumberPeranChange()">
                 <option value="Narasumber">Narasumber</option>
+                <option value="Penerima Penghargaan / Anugerah">Penerima Penghargaan / Anugerah</option>
                 <option value="Penerima Penghargaan">Penerima Penghargaan</option>
                 <option value="Penerima Anugerah / Apresiasi">Penerima Anugerah / Apresiasi</option>
                 <option value="Pembicara Utama">Pembicara Utama</option>
@@ -648,9 +650,10 @@
       <div class="card" id="narasumber-cert-preview-card">
         <div class="card-title">
           <span>📜 Pratinjau Sertifikat Narasumber &amp; Penghargaan (F4 Landscape • Latar Putih Polos Tanpa Garis Pinggir • TTD &amp; Cap Resmi)</span>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-gold btn-sm" onclick="printSingleNarasumberCert()">🖨️ Cetak Sertifikat Ini (F4)</button>
-            <button class="btn btn-primary btn-sm" onclick="printAllNarasumberCerts()">📑 Cetak Semua Sertifikat</button>
+            <button class="btn btn-primary btn-sm" style="background:#b45309; color:#fff;" onclick="printAllNarasumberCerts('PENGHARGAAN')">🏆 Cetak Semua Penghargaan</button>
+            <button class="btn btn-primary btn-sm" onclick="printAllNarasumberCerts('ALL')">📑 Cetak Semua</button>
           </div>
         </div>
 
