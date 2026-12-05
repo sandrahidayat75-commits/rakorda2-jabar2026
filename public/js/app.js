@@ -111,6 +111,8 @@ window.switchTab = function(tabId) {
     if (window.initCardCertModule) window.initCardCertModule();
   } else if (tabId === 'tab-narasumber') {
     if (window.initNarasumberModule) window.initNarasumberModule();
+  } else if (tabId === 'tab-daftar-hadir') {
+    if (window.initDaftarHadirModule) window.initDaftarHadirModule();
   } else if (tabId === 'tab-laporan') {
     if (window.loadAttendanceReport) window.loadAttendanceReport();
   }

@@ -68,6 +68,10 @@
           <span class="icon">🎤</span>
           <span>Narasumber</span>
         </button>
+        <button class="nav-item" data-tab="tab-daftar-hadir">
+          <span class="icon">📝</span>
+          <span>Daftar Hadir</span>
+        </button>
         <button class="nav-item" data-tab="tab-laporan">
           <span class="icon">📑</span>
           <span>Laporan</span>
@@ -657,6 +661,111 @@
 
         <div class="certificate-preview-wrapper" id="single-narasumber-cert-preview">
           <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- MENU DAFTAR HADIR KOSONG (TTD 3 KALI - 5 UNSUR RESMI)          -->
+    <!-- ============================================================== -->
+    <section id="tab-daftar-hadir" class="tab-pane">
+      <div class="section-header">
+        <div class="section-title">
+          <h2>📝 Cetak Daftar Hadir Kosong (Tanda Tangan 3 Kali)</h2>
+          <p id="dh-total-peserta-badge">Daftar hadir manual siap tanda tangan 3 kali (Hari 1, Hari 2, Hari 3) berdasarkan 5 unsur resmi RAKORDA II 2026.</p>
+        </div>
+        <div class="section-actions">
+          <button class="btn btn-gold btn-sm" onclick="initDaftarHadirModule()">🔄 Segarkan Data</button>
+          <button class="btn btn-primary btn-sm" style="background:#6b1426; color:#fff;" onclick="printAllDaftarHadir()">🖨️ Cetak Semua 5 Unsur Sekaligus</button>
+        </div>
+      </div>
+
+      <!-- 5 KARTU UNSUR DAFTAR HADIR -->
+      <div id="dh-unsur-cards" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap:12px; margin-bottom:18px;">
+        <!-- Populated by daftar-hadir.js -->
+      </div>
+
+      <!-- PENGATURAN FORMAT CETAK -->
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-title">
+          <span>⚙️ Pengaturan Format Daftar Hadir (3 Kolom Tanda Tangan)</span>
+          <span style="font-size:0.78rem; font-weight:600; color:#64748b;">Header tabel berulang otomatis tiap halaman &amp; ruang tanda tangan zig-zag lega</span>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Mode Isi Daftar Hadir</label>
+            <select id="dh-mode-select" class="form-select" onchange="onDaftarHadirOptionChange()">
+              <option value="PREFILLED" selected>Terisi Nama + 3 Kolom TTD Kosong</option>
+              <option value="BLANK_ONLY">Blanko Kosong Total (Tanpa Nama)</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Ukuran Kertas Cetak</label>
+            <select id="dh-paper-size" class="form-select" onchange="onDaftarHadirOptionChange()">
+              <option value="F4_LANDSCAPE" selected>F4 Landscape (33 × 21,5 cm — Lega)</option>
+              <option value="A4_LANDSCAPE">A4 Landscape (29,7 × 21 cm)</option>
+              <option value="F4_PORTRAIT">F4 Portrait (21,5 × 33 cm)</option>
+              <option value="A4_PORTRAIT">A4 Portrait (21 × 29,7 cm)</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Baris Kosong Cadangan</label>
+            <select id="dh-extra-rows" class="form-select" onchange="onDaftarHadirOptionChange()">
+              <option value="0">0 Baris (Tanpa Cadangan)</option>
+              <option value="5" selected>+5 Baris Kosong</option>
+              <option value="10">+10 Baris Kosong</option>
+              <option value="15">+15 Baris Kosong</option>
+              <option value="20">+20 Baris Kosong</option>
+              <option value="30">+30 Baris Kosong</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-top:12px; padding-top:12px; border-top:1px dashed #e2e8f0;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Judul Kolom TTD ke-1</label>
+            <input type="text" id="dh-col1-label" class="form-input" value="Hari 1 (6 Des)" oninput="onDaftarHadirOptionChange()">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Judul Kolom TTD ke-2</label>
+            <input type="text" id="dh-col2-label" class="form-input" value="Hari 2 (7 Des)" oninput="onDaftarHadirOptionChange()">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Judul Kolom TTD ke-3</label>
+            <input type="text" id="dh-col3-label" class="form-input" value="Hari 3 (8 Des)" oninput="onDaftarHadirOptionChange()">
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE PREVIEW TABEL DAFTAR HADIR UNSUR TERPILIH -->
+      <div class="card">
+        <div class="card-title" style="flex-wrap:wrap; gap:10px;">
+          <div>
+            <div id="dh-preview-title" style="font-size:1rem; font-weight:800; color:#6b1426;">🏛️ DAFTAR HADIR PANITIA</div>
+            <div id="dh-preview-subtitle" style="font-size:0.78rem; color:#475569; font-weight:500; margin-top:2px;">Memuat data...</div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span id="dh-preview-count" style="font-size:0.78rem; font-weight:700; background:#f1f5f9; color:#334155; padding:5px 10px; border-radius:999px;">0 baris</span>
+            <button id="dh-btn-print-active" class="btn btn-gold btn-sm" onclick="printDaftarHadirUnsur('PANITIA')">🖨️ Cetak Unsur Ini</button>
+          </div>
+        </div>
+
+        <div class="filter-bar" style="margin-bottom:12px;">
+          <div class="search-input-group">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="dh-preview-search" placeholder="Cari nama, instansi, atau jabatan di unsur ini (hanya filter tampilan layar)..." oninput="onDaftarHadirOptionChange()">
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead id="dh-preview-thead">
+              <!-- Populated by daftar-hadir.js -->
+            </thead>
+            <tbody id="dh-preview-tbody">
+              <tr><td colspan="7" style="text-align:center; padding:24px; color:#64748b;">Memuat data daftar hadir...</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -1369,6 +1478,7 @@
   <script src="/js/scanner.js"></script>
   <script src="/js/card-cert.js"></script>
   <script src="/js/narasumber.js"></script>
+  <script src="/js/daftar-hadir.js"></script>
   <script src="/js/whatsapp.js"></script>
   <script src="/js/report.js"></script>
 </body>
