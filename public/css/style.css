@@ -1559,12 +1559,47 @@ body {
   z-index: 5;
 }
 
-.cert-vip-logo {
-  height: 24mm !important;
+.cert-vip-logo-ban-only {
+  height: 25mm !important;
   width: auto;
   object-fit: contain;
   display: block;
   margin: 0 auto 2.8mm auto;
+}
+
+.cert-vip-footer-single {
+  justify-content: space-between;
+  padding: 0 32mm;
+}
+
+.cert-vip-logos-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8mm;
+  margin: 0 auto 3mm auto;
+}
+
+.cert-vip-logo-ban {
+  height: 22mm !important;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.cert-vip-logo-sep {
+  width: 0.6mm;
+  height: 17mm;
+  background: linear-gradient(180deg, transparent, #c9a227, #6b1426, #c9a227, transparent);
+  flex-shrink: 0;
+}
+
+.cert-vip-logo {
+  height: 23mm !important;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0;
 }
 
 .cert-vip-org {

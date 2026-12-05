@@ -534,9 +534,9 @@ function generateNarasumberCertHTML(n) {
 
   return `
     <div class="cert-f4-white-vip" id="cert-nrs-${n.id}">
-      <!-- HEADER PUTIH POLOS TANPA GARIS PINGGIR + LOGO RAKORDA -->
+      <!-- HEADER PUTIH POLOS TANPA GARIS PINGGIR + HANYA LOGO BAN-PDM PROVINSI JAWA BARAT -->
       <div class="cert-vip-header">
-        <img src="/assets/logo-rakorda-official.png?v=4" alt="Logo RAKORDA II 2026" class="cert-vip-logo">
+        <img src="/assets/logo-banpdm-jabar.png?v=1" alt="Logo BAN-PDM Provinsi Jawa Barat" class="cert-vip-logo-ban-only">
         <div class="cert-vip-org">BADAN AKREDITASI NASIONAL PENDIDIKAN ANAK USIA DINI, PENDIDIKAN DASAR, DAN PENDIDIKAN MENENGAH • PROVINSI JAWA BARAT</div>
         <div class="cert-vip-title">${mainHeading}</div>
         <div class="cert-vip-role-pill">${rolePillText}</div>
@@ -555,22 +555,14 @@ function generateNarasumberCertHTML(n) {
         </div>
       </div>
 
-      <!-- FOOTER / TTD KETUA PELAKSANA + QR + TTD & CAP KETUA BAN-PDM -->
-      <div class="cert-vip-footer">
-        <div class="cert-sig-block">
-          <div class="cert-sig-title">${signer2Title}</div>
-          <div class="cert-sig-space">
-            <img src="/assets/ttd-ketua-pelaksana.png?v=1" alt="TTD Ketua Pelaksana" class="cert-sig-img-ketua-pelaksana">
-          </div>
-          <div class="cert-sig-name">${signer2Name}</div>
-        </div>
-
+      <!-- FOOTER / QR VERIFIKASI (KIRI) + HANYA TTD & CAP KETUA BAN-PDM JABAR (KANAN) -->
+      <div class="cert-vip-footer cert-vip-footer-single">
         <div class="cert-security-seal">
           <div class="cert-vip-qr-wrap">
             <canvas class="cert-qr-canvas" width="220" height="220"></canvas>
           </div>
           <div class="cert-verify-code">${n.kode}</div>
-          <div class="cert-verify-label">${isAward ? 'PENERIMA ANUGERAH' : peranLabel.toUpperCase()} RAKORDA II BAN PDM JABAR 2026</div>
+          <div class="cert-verify-label">${isAward ? 'PENERIMA ANUGERAH' : peranLabel.toUpperCase()} BAN-PDM JABAR 2026</div>
         </div>
 
         <div class="cert-sig-block">
