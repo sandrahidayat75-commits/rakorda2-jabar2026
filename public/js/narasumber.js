@@ -610,7 +610,7 @@ window.printSingleNarasumberCert = function(id) {
     <html>
     <head>
       <title>Sertifikat ${target.peran || 'Narasumber'} - ${target.nama_lengkap} - RAKORDA II JABAR 2026</title>
-      <link rel="stylesheet" href="/css/style.css">
+      <link rel="stylesheet" href="/css/style.css?v=2">
       <script src="/js/qrcode.js"><\/script>
       <style>
         @page {
@@ -633,6 +633,7 @@ window.printSingleNarasumberCert = function(id) {
           min-height: 215mm !important;
           max-height: 215mm !important;
           margin: 0 !important;
+          padding: 20mm 26mm 20mm 26mm !important;
           background: #ffffff !important;
           box-shadow: none !important;
           border: none !important;
@@ -703,7 +704,7 @@ window.printAllNarasumberCerts = function(filterType) {
     <html>
     <head>
       <title>${docTitle}</title>
-      <link rel="stylesheet" href="/css/style.css">
+      <link rel="stylesheet" href="/css/style.css?v=2">
       <script src="/js/qrcode.js"><\/script>
       <style>
         @page {
@@ -726,6 +727,7 @@ window.printAllNarasumberCerts = function(filterType) {
           min-height: 215mm !important;
           max-height: 215mm !important;
           margin: 0 !important;
+          padding: 20mm 26mm 20mm 26mm !important;
           background: #ffffff !important;
           box-shadow: none !important;
           border: none !important;

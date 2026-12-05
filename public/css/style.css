@@ -1540,7 +1540,7 @@ body {
   height: 215mm;
   background: #ffffff !important;
   position: relative;
-  padding: 14mm 26mm 14mm 26mm;
+  padding: 20mm 26mm 20mm 26mm;
   border: none !important;
   outline: none !important;
   box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
@@ -1560,11 +1560,11 @@ body {
 }
 
 .cert-vip-logo-ban-only {
-  height: 25mm !important;
+  height: 23mm !important;
   width: auto;
   object-fit: contain;
   display: block;
-  margin: 0 auto 2.8mm auto;
+  margin: 0 auto 2.4mm auto;
 }
 
 .cert-vip-footer-single {
