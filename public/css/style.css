@@ -1491,9 +1491,30 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-.cert-sig-title { font-size: 8.8pt; font-weight: 700; color: #1e293b; line-height: 1.32; }
-.cert-sig-space { height: 19mm; position: relative; display: flex; align-items: center; justify-content: center; }
-.cert-sig-name { font-size: 9.5pt; font-weight: 800; color: var(--primary-burgundy); text-decoration: underline; }
+.cert-sig-title { font-size: 8.8pt; font-weight: 700; color: #1e293b; line-height: 1.32; position: relative; z-index: 1; }
+.cert-sig-space { height: 20mm; position: relative; display: flex; align-items: center; justify-content: center; overflow: visible; }
+.cert-sig-img-ketua-pelaksana {
+  height: 17.5mm;
+  width: auto;
+  max-width: 48mm;
+  object-fit: contain;
+  pointer-events: none;
+  position: relative;
+  z-index: 2;
+}
+.cert-sig-img-ketua-ban {
+  position: absolute;
+  height: 29mm;
+  width: auto;
+  max-width: 68mm;
+  top: 50%;
+  left: 50%;
+  transform: translate(-55%, -48%);
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 2;
+}
+.cert-sig-name { font-size: 9.5pt; font-weight: 800; color: var(--primary-burgundy); text-decoration: underline; position: relative; z-index: 1; }
 .cert-sig-nip { font-size: 8pt; color: #64748b; margin-top: 0.5mm; }
 
 .cert-security-seal { display: flex; flex-direction: column; align-items: center; justify-content: center; }

@@ -828,11 +828,13 @@ function generateCertHTML(p) {
         </div>
       </div>
 
-      <!-- FOOTER / TANDA TANGAN & CAP KOSONG (TANPA NIP) + QR IDENTITAS -->
+      <!-- FOOTER / TANDA TANGAN & CAP RESMI (TANPA NIP) + QR IDENTITAS -->
       <div class="cert-footer">
         <div class="cert-sig-block">
           <div class="cert-sig-title">${signer2Title}</div>
-          <div class="cert-sig-space"></div>
+          <div class="cert-sig-space">
+            <img src="/assets/ttd-ketua-pelaksana.png?v=1" alt="TTD Ketua Pelaksana" class="cert-sig-img-ketua-pelaksana">
+          </div>
           <div class="cert-sig-name">${signer2Name}</div>
         </div>
 
@@ -846,7 +848,9 @@ function generateCertHTML(p) {
 
         <div class="cert-sig-block">
           <div class="cert-sig-title">Bandung, 8 Desember 2026<br>${signer1Title}</div>
-          <div class="cert-sig-space"></div>
+          <div class="cert-sig-space">
+            <img src="/assets/ttd-cap-ketua-ban.png?v=1" alt="TTD dan Cap Ketua BAN-PDM Jawa Barat" class="cert-sig-img-ketua-ban">
+          </div>
           <div class="cert-sig-name">${signer1Name}</div>
         </div>
       </div>
