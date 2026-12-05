@@ -577,9 +577,7 @@ function generateNarasumberCertHTML(n) {
 
         <div class="cert-sig-block">
           <div class="cert-sig-title">Bandung, 8 Desember 2026<br>${signer1Title}</div>
-          <div class="cert-sig-space" ${isAward ? 'style="height:24mm;"' : ''}>
-            ${isAward ? '' : '<img src="/assets/ttd-cap-ketua-ban.png?v=1" alt="TTD dan Cap Ketua BAN-PDM Jawa Barat" class="cert-sig-img-ketua-ban">'}
-          </div>
+          <div class="cert-sig-space" style="height:24mm;"></div>
           <div class="cert-sig-name">${signer1Name}</div>
         </div>
       </div>
